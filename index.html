@@ -351,6 +351,19 @@
     }
     .mini-btn.active { background: var(--aurora); }
 
+    /* FX Rate Status */
+    .fx-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: -4px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     /* Countdown */
     .countdown-box {
       background: var(--dragonfly);
@@ -869,6 +882,10 @@
           <label style="font-size:12px;font-weight:700;">匯率 1 JPY ≈</label>
           <input type="number" step="0.001" id="fxRateInput" style="width:90px;" />
           <span style="font-size:12px;font-weight:700;">TWD</span>
+          <button type="button" class="mini-btn" id="fxAutoBtn" title="切換回每日自動抓取最新匯率">🔄 自動更新</button>
+        </div>
+        <div class="fx-status">
+          <span id="fxStatusTxt">正在讀取最新匯率…</span>
         </div>
         <div class="input-row">
           <input type="text" id="expTitleInput" class="flex-1" placeholder="項目名稱（如：拉麵、藥妝）" />
@@ -1015,8 +1032,7 @@
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // ★ 請把您的 Firebase firebaseConfig 貼在這裡（從 Firebase Console 複製）
-    // 還沒填入前會自動使用 localStorage 離線模式運作
+    // ★ Firebase firebaseConfig（已保留您填寫的設定）
     // =========================================================================
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyByCbZgY1GOlFlQZ0dpFOlPjd5aIuu1TfM",
@@ -1025,7 +1041,7 @@
       storageBucket: "tokyo-2030.firebasestorage.app",
       messagingSenderId: "951469696647",
       appId: "1:951469696647:web:231132fa47d1030a653a22",
-                measurementId: "G-LYXH8ZGWX3"
+      measurementId: "G-LYXH8ZGWX3"
     };
     const GROUP_PASSCODE = "2030"; // 群組通行碼（可自行修改）
     const TRIP_DOC_ID = "tokyo-disney-2030-shared"; // 共同編輯的雲端文件 ID
@@ -1126,6 +1142,8 @@
 
     const DEFAULT_STATE = {
       fxRate: 0.215,
+      fxRateManual: false,
+      fxRateDate: "",
       doneItems: {},
       dailyExpenses: { 1: [], 2: [], 3: [], 4: [], 5: [] },
       days: DEFAULT_DAYS,
@@ -1189,6 +1207,63 @@
       }
     }
 
+    // ===== Auto Daily JPY -> TWD Exchange Rate =====
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function updateFxStatusUI(extraMsg = "") {
+      const el = document.getElementById("fxStatusTxt");
+      if (!el) return;
+      if (extraMsg) {
+        el.textContent = extraMsg;
+      } else if (state.fxRateManual) {
+        el.textContent = `🔒 已手動鎖定匯率（1 JPY ≈ ${state.fxRate} TWD）`;
+      } else if (state.fxRateDate) {
+        el.textContent = `🌐 自動參考匯率（${state.fxRateDate} 更新）`;
+      } else {
+        el.textContent = `💾 離線預設匯率（1 JPY ≈ ${state.fxRate} TWD）`;
+      }
+    }
+
+    async function fetchDailyFxRate(force = false) {
+      const today = getTodayStr();
+      // 若使用者已手動鎖定且非強制按鈕，則不自動覆蓋
+      if (state.fxRateManual && !force) {
+        updateFxStatusUI();
+        return;
+      }
+      // 同一天已經自動抓過且非強制重新抓取，直接使用快取
+      if (!force && state.fxRateDate === today && state.fxRate > 0) {
+        updateFxStatusUI();
+        return;
+      }
+      updateFxStatusUI("🔄 正在抓取今日最新日圓匯率…");
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/JPY");
+        if (!res.ok) throw new Error("FX API error");
+        const data = await res.json();
+        const twd = data?.rates?.TWD;
+        if (!twd || isNaN(twd)) throw new Error("Invalid rate");
+        const rounded = Math.round(twd * 10000) / 10000;
+        state.fxRate = rounded;
+        state.fxRateManual = false;
+        state.fxRateDate = today;
+        saveState();
+        renderDailyExpenses();
+        renderBudgets();
+        updateFxStatusUI(`🌐 今日最新匯率已更新（${today}）`);
+      } catch (e) {
+        console.warn("匯率抓取失敗，使用離線備援值：", e);
+        updateFxStatusUI(
+          state.fxRateDate
+            ? `💾 無法連線，沿用 ${state.fxRateDate} 快取匯率`
+            : `💾 無法連線，使用預設匯率 ${state.fxRate}`
+        );
+      }
+    }
+
     // ===== Firebase Initialization =====
     function initFirebase() {
       const badge = document.getElementById("syncBadge");
@@ -1216,7 +1291,6 @@
             badge.textContent = `☁️ 已同步${remote.updatedBy ? "・" + remote.updatedBy : ""}`;
             badge.className = "status-pill cloud";
           } else {
-            // 雲端尚無資料，將預設資料寫入
             saveState();
             badge.textContent = "☁️ 雲端已建立";
           }
@@ -1414,7 +1488,18 @@
     // ===== Expenses =====
     document.getElementById("fxRateInput").addEventListener("change", e => {
       const v = parseFloat(e.target.value);
-      if (v > 0) { state.fxRate = v; saveState(); renderDailyExpenses(); renderBudgets(); }
+      if (v > 0) {
+        state.fxRate = v;
+        state.fxRateManual = true; // 手動修改後自動鎖定
+        saveState();
+        renderDailyExpenses();
+        renderBudgets();
+        updateFxStatusUI();
+      }
+    });
+    document.getElementById("fxAutoBtn").addEventListener("click", () => {
+      state.fxRateManual = false;
+      fetchDailyFxRate(true);
     });
     document.getElementById("addExpBtn").addEventListener("click", () => {
       const title = document.getElementById("expTitleInput").value.trim();
@@ -1436,6 +1521,7 @@
     };
     function renderDailyExpenses() {
       document.getElementById("fxRateInput").value = state.fxRate;
+      updateFxStatusUI();
       const list = state.dailyExpenses[activeDay] || [];
       let sum = 0;
       document.getElementById("dailyExpList").innerHTML = list.length
@@ -1659,6 +1745,7 @@
     if (!currentRole) openRoleModal();
     renderAll();
     fetchTokyoWeather();
+    fetchDailyFxRate(false);
     initFirebase();
   </script>
 </body>
