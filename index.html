@@ -1,1752 +1,1858 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2030東京迪士尼親子之旅｜TOKYO DISNEY FAMILY TRIP</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      /* Pantone Connect Palette (Updated) */
-      --pink: #F7969E;         /* PANTONE 15-1821 TCX Flamingo Pink */
-      --pink-light: #FEEAED;
-      --aqua: #85CED1;         /* PANTONE 14-4812 TCX Aqua Splash */
-      --aqua-light: #E4F5F6;
-      --aurora: #EDDD59;       /* PANTONE 12-0642 TCX Aurora */
-      --aurora-light: #FCF8D3;
-      --cosmic: #AAAAC4;       /* PANTONE 15-3909 TCX Cosmic Sky */
-      --cosmic-light: #EDEDF4;
-      --dragonfly: #2A5C6A;    /* PANTONE 19-4826 TCX Dragonfly */
-      --dragonfly-dark: #1E444F;
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>2030東京迪士尼親子之旅｜10大2小</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  /* Theme Colors */
+  --dragonfly: #2A5C6A;
+  --dragonfly-dark: #1E444F;
+  --aqua: #85CED1;
+  --aqua-light: #E6F6F7;
+  --aurora: #EDDD59;
+  --aurora-light: #FCF8D2;
+  --pink: #F7969E;
+  --pink-light: #FDECEF;
+  --cosmic: #8E8EA8;
+  --cosmic-light: #EFEFF6;
+  /* Neutral & Outline */
+  --paper: #FFFDF8;
+  --card-bg: #FFFFFF;
+  --neutral-bg: #F3F2ED;
+  --ink: #2C3333;
+  --muted: #5C6767;
+  --border: #2C3333;
+  --stroke: 2.4px;
+  --radius: 20px;
+  --radius-sm: 14px;
+}
 
-      /* Neutral & Outline */
-      --paper: #FFFDF8;
-      --card-bg: #FFFFFF;
-      --neutral-bg: #F3F2ED;
-      --ink: #2C3333;
-      --muted: #5C6767;
-      --border: #2C3333;
-      --stroke: 2.4px;
-      --radius: 20px;
-      --radius-sm: 14px;
-    }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(42, 92, 106, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(237, 221, 89, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  color: var(--ink);
+  font-family: "Zen Maru Gothic", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(rgba(42, 92, 106, 0.06) 1px, transparent 1px),
-        radial-gradient(rgba(237, 221, 89, 0.09) 1px, transparent 1px);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
-      color: var(--ink);
-      font-family: "Zen Maru Gothic", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-      overflow-x: hidden;
-    }
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 12px 14px calc(98px + env(safe-area-inset-bottom));
+}
 
-    .app {
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 12px 14px calc(98px + env(safe-area-inset-bottom));
-    }
+/* Top Status Bar */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.status-pill {
+  font-size: 11px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.8px solid var(--border);
+  background: #FFF;
+  color: var(--dragonfly-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.status-pill.cloud { background: var(--aqua-light); }
+.status-pill.local { background: var(--neutral-bg); color: var(--muted); }
 
-    /* Top Status Bar (Role + Sync) */
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .status-pill {
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1.8px solid var(--border);
-      background: #FFF;
-      color: var(--dragonfly-dark);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-    }
-    .status-pill.cloud { background: var(--aqua-light); }
-    .status-pill.local { background: var(--neutral-bg); color: var(--muted); }
+/* Header */
+.hero-header {
+  text-align: center;
+  padding: 4px 4px 12px;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #FFFFFF;
+  background: var(--pink);
+  border: var(--stroke) solid var(--border);
+  border-radius: 999px;
+  padding: 3px 12px;
+  margin-bottom: 8px;
+}
+.hero-title {
+  font-size: 24px;
+  font-weight: 900;
+  margin: 0;
+  color: var(--dragonfly-dark);
+  letter-spacing: 0.02em;
+}
+.hero-sub {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+  margin: 4px 0 0;
+}
 
-    /* Header */
-    .hero-header {
-      text-align: center;
-      padding: 4px 4px 12px;
-    }
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      color: #FFFFFF;
-      background: var(--pink);
-      border: var(--stroke) solid var(--border);
-      border-radius: 999px;
-      padding: 3px 12px;
-      margin-bottom: 8px;
-    }
-    .hero-title {
-      font-size: 24px;
-      font-weight: 900;
-      margin: 0;
-      color: var(--dragonfly-dark);
-      letter-spacing: 0.02em;
-    }
-    .hero-sub {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 700;
-      margin: 4px 0 0;
-    }
+/* Fixed Bottom Navigation */
+.main-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 253, 248, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: var(--stroke) solid var(--border);
+  box-shadow: 0 -4px 14px rgba(44, 51, 51, 0.08);
+}
+.nav-btn {
+  min-height: 64px;
+  padding: 6px 2px;
+  border-radius: 16px;
+  border: 2.2px solid var(--border);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--border);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.2s;
+}
+.nav-btn .nav-ico {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+}
+.nav-btn.active {
+  background: var(--aurora);
+  color: var(--dragonfly-dark);
+  transform: translateY(-5px);
+  box-shadow: 0 7px 0 var(--border);
+}
+.nav-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--border); }
 
-    /* Fixed Bottom Navigation */
-    .main-nav {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 520px;
-      z-index: 100;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
-      background: rgba(255, 253, 248, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: var(--stroke) solid var(--border);
-      box-shadow: 0 -4px 14px rgba(44, 51, 51, 0.08);
-    }
-    .nav-btn {
-      min-height: 64px;
-      padding: 6px 2px;
-      border-radius: 16px;
-      border: 2.2px solid var(--border);
-      background: var(--card-bg);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 900;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 var(--border);
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.2s;
-    }
-    .nav-btn .nav-ico {
-      width: 26px;
-      height: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 23px;
-      line-height: 1;
-    }
-    .nav-btn.active {
-      background: var(--aurora);
-      color: var(--dragonfly-dark);
-      transform: translateY(-5px);
-      box-shadow: 0 7px 0 var(--border);
-    }
-    .nav-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--border); }
+/* Sections */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
 
-    /* Sections */
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+/* Generic Card */
+.card {
+  background: var(--card-bg);
+  border: var(--stroke) solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 0 rgba(44, 51, 51, 0.12);
+}
+.card-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--dragonfly-dark);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.demo-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--dragonfly-dark);
+  background: var(--aurora-light);
+  border: 1.8px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
 
-    /* Generic Card */
-    .card {
-      background: var(--card-bg);
-      border: var(--stroke) solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 0 rgba(44, 51, 51, 0.12);
-    }
-    .card-title {
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--dragonfly-dark);
-      margin: 0 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .demo-badge {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--dragonfly-dark);
-      background: var(--aurora-light);
-      border: 1.8px solid var(--border);
-      border-radius: 999px;
-      padding: 2px 8px;
-      white-space: nowrap;
-    }
+/* Helper Alert Card (Disney Split Helper) */
+.helper-box {
+  background: var(--aurora-light);
+  border: 2.2px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+}
+.helper-box-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--dragonfly-dark);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.helper-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.helper-subcard {
+  background: #FFF;
+  border: 1.8px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  font-size: 11.5px;
+}
 
-    /* Role Login Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(30, 68, 79, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--paper);
-      border: 2.8px solid var(--border);
-      border-radius: 24px;
-      padding: 20px 18px;
-      box-shadow: 0 8px 0 var(--border);
-      text-align: center;
-    }
-    .role-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-    .role-btn {
-      padding: 10px 8px;
-      border-radius: 14px;
-      border: 2.2px solid var(--border);
-      background: #FFF;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 900;
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: 0 3px 0 rgba(44,51,51,0.12);
-    }
-    .role-btn.selected {
-      background: var(--aurora);
-      color: var(--dragonfly-dark);
-      box-shadow: 0 4px 0 var(--border);
-    }
-    .modal-err {
-      color: #C92A2A;
-      font-size: 12px;
-      font-weight: 700;
-      min-height: 18px;
-      margin: 4px 0 8px;
-    }
+/* Role Login Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 68, 79, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--paper);
+  border: 2.8px solid var(--border);
+  border-radius: 24px;
+  padding: 20px 18px;
+  box-shadow: 0 8px 0 var(--border);
+  text-align: center;
+}
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.role-btn {
+  padding: 9px 8px;
+  border-radius: 14px;
+  border: 2.2px solid var(--border);
+  background: #FFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(44,51,51,0.12);
+}
+.role-btn.selected {
+  background: var(--aurora);
+  color: var(--dragonfly-dark);
+  box-shadow: 0 4px 0 var(--border);
+}
+.modal-err {
+  color: #C92A2A;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 18px;
+  margin: 4px 0 8px;
+}
 
-    /* Illustration Frame */
-    .illus-wrap {
-      position: relative;
-      border: var(--stroke) solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      background: linear-gradient(180deg, #9EE2F5 0%, #DDF6FB 55%, #FFF4CC 100%);
-      margin-bottom: 14px;
-      box-shadow: 0 5px 0 var(--border);
-    }
-    .illus-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(44, 51, 51, 0.045) 1px, transparent 1px);
-      background-size: 6px 6px;
-    }
-    .illus-svg { display: block; width: 100%; height: auto; }
+/* Illustration Frame */
+.illus-wrap {
+  position: relative;
+  border: var(--stroke) solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #9EE2F5 0%, #DDF6FB 55%, #FFF4CC 100%);
+  margin-bottom: 14px;
+  box-shadow: 0 5px 0 var(--border);
+}
+.illus-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(44, 51, 51, 0.045) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+.illus-svg { display: block; width: 100%; height: auto; }
 
-    /* Weather & Disney Animations inside SVG */
-    .wx-layer { display: none; }
-    .illus-wrap[data-weather="sunny"] .wx-sunny { display: inline; }
-    .illus-wrap[data-weather="cloudy"] .wx-cloudy { display: inline; }
-    .illus-wrap[data-weather="rainy"] .wx-rainy { display: inline; }
+/* Weather & Disney Animations inside SVG */
+.wx-layer { display: none; }
+.illus-wrap[data-weather="sunny"] .wx-sunny { display: inline; }
+.illus-wrap[data-weather="cloudy"] .wx-cloudy { display: inline; }
+.illus-wrap[data-weather="rainy"] .wx-rainy { display: inline; }
 
-    .spin-slow { transform-origin: 318px 46px; animation: spin 18s linear infinite; }
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .ferris-spin { transform-origin: 42px 118px; animation: spin 26s linear infinite; }
-    .plane-fly { animation: flyAcross 11s linear infinite; }
-    @keyframes flyAcross {
-      0% { transform: translate(-55px, 8px); opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { transform: translate(420px, -12px); opacity: 0; }
-    }
-    .cloud-drift { animation: drift 12s ease-in-out infinite alternate; }
-    .cloud-drift-2 { animation: drift 15s ease-in-out infinite alternate-reverse; }
-    @keyframes drift { from { transform: translateX(-12px); } to { transform: translateX(18px); } }
-    .rain-drop { animation: rainFall 0.9s linear infinite; }
-    .rain-drop.d2 { animation-delay: -0.3s; }
-    .rain-drop.d3 { animation-delay: -0.6s; }
-    @keyframes rainFall {
-      0% { transform: translate(0, 0); opacity: 0.9; }
-      100% { transform: translate(-18px, 68px); opacity: 0; }
-    }
-    .balloon-float { animation: bFloat 3.6s ease-in-out infinite alternate; }
-    .balloon-float.b2 { animation-delay: -1.5s; }
-    @keyframes bFloat { from { transform: translateY(0); } to { transform: translateY(-7px); } }
-    .sparkle-twinkle { animation: twinkle 2.2s ease-in-out infinite alternate; }
-    .sparkle-twinkle.s2 { animation-delay: -1.1s; }
-    @keyframes twinkle { from { opacity: 0.35; transform: scale(0.85); } to { opacity: 1; transform: scale(1.1); } }
-    .win-glow { animation: wGlow 2.8s ease-in-out infinite alternate; }
-    @keyframes wGlow { from { opacity: 0.82; } to { opacity: 1; } }
-    .steam-rise { animation: steam 2.8s ease-in-out infinite; }
-    .steam-rise.s2 { animation-delay: -1.4s; }
-    @keyframes steam {
-      0% { transform: translateY(0); opacity: 0.78; }
-      100% { transform: translateY(-14px); opacity: 0; }
-    }
-    .wave-move { animation: wave 4s ease-in-out infinite alternate; }
-    @keyframes wave { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+.spin-slow { transform-origin: 318px 46px; animation: spin 18s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ferris-spin { transform-origin: 42px 118px; animation: spin 26s linear infinite; }
+.plane-fly { animation: flyAcross 11s linear infinite; }
+@keyframes flyAcross {
+  0% { transform: translate(-55px, 8px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate(420px, -12px); opacity: 0; }
+}
+.cloud-drift { animation: drift 12s ease-in-out infinite alternate; }
+.cloud-drift-2 { animation: drift 15s ease-in-out infinite alternate-reverse; }
+@keyframes drift { from { transform: translateX(-12px); } to { transform: translateX(18px); } }
+.rain-drop { animation: rainFall 0.9s linear infinite; }
+.rain-drop.d2 { animation-delay: -0.3s; }
+.rain-drop.d3 { animation-delay: -0.6s; }
+@keyframes rainFall {
+  0% { transform: translate(0, 0); opacity: 0.9; }
+  100% { transform: translate(-18px, 68px); opacity: 0; }
+}
+.balloon-float { animation: bFloat 3.6s ease-in-out infinite alternate; }
+.balloon-float.b2 { animation-delay: -1.5s; }
+@keyframes bFloat { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+.sparkle-twinkle { animation: twinkle 2.2s ease-in-out infinite alternate; }
+.sparkle-twinkle.s2 { animation-delay: -1.1s; }
+@keyframes twinkle { from { opacity: 0.35; transform: scale(0.85); } to { opacity: 1; transform: scale(1.1); } }
+.win-glow { animation: wGlow 2.8s ease-in-out infinite alternate; }
+@keyframes wGlow { from { opacity: 0.82; } to { opacity: 1; } }
+.steam-rise { animation: steam 2.8s ease-in-out infinite; }
+.steam-rise.s2 { animation-delay: -1.4s; }
+@keyframes steam {
+  0% { transform: translateY(0); opacity: 0.78; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+.wave-move { animation: wave 4s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
 
-    /* Weather Bar */
-    .wx-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--aqua-light);
-      border: var(--stroke) solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-    .wx-main { display: flex; align-items: center; gap: 10px; }
-    .wx-temp { font-size: 22px; font-weight: 900; color: var(--dragonfly-dark); line-height: 1.1; }
-    .wx-meta { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .wx-note { font-size: 11px; color: var(--muted); margin: -6px 2px 12px; }
-    .wx-preview-btns { display: flex; gap: 4px; }
-    .mini-btn {
-      border: 1.8px solid var(--border);
-      background: #FFF;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 999px;
-      padding: 3px 8px;
-      cursor: pointer;
-    }
-    .mini-btn.active { background: var(--aurora); }
+/* Weather Bar */
+.wx-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--aqua-light);
+  border: var(--stroke) solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.wx-main { display: flex; align-items: center; gap: 10px; }
+.wx-temp { font-size: 22px; font-weight: 900; color: var(--dragonfly-dark); line-height: 1.1; }
+.wx-meta { font-size: 12px; color: var(--muted); font-weight: 700; }
+.wx-note { font-size: 11px; color: var(--muted); margin: -6px 2px 12px; }
+.wx-preview-btns { display: flex; gap: 4px; }
+.mini-btn {
+  border: 1.8px solid var(--border);
+  background: #FFF;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.mini-btn.active { background: var(--aurora); }
 
-    /* FX Rate Status */
-    .fx-status {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin: -4px 0 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+/* FX Rate Status */
+.fx-status {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: -4px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 
-    /* Countdown */
-    .countdown-box {
-      background: var(--dragonfly);
-      color: #FFF;
-      border: var(--stroke) solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 0 var(--border);
-    }
-    .countdown-label { font-size: 12px; font-weight: 700; color: var(--aurora); }
-    .countdown-val { font-size: 26px; font-weight: 900; margin: 2px 0; letter-spacing: 0.03em; }
-    .countdown-sub { font-size: 12px; opacity: 0.92; }
+/* Countdown */
+.countdown-box {
+  background: var(--dragonfly);
+  color: #FFF;
+  border: var(--stroke) solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 0 var(--border);
+}
+.countdown-label { font-size: 12px; font-weight: 700; color: var(--aurora); }
+.countdown-val { font-size: 26px; font-weight: 900; margin: 2px 0; letter-spacing: 0.03em; }
+.countdown-sub { font-size: 12px; opacity: 0.92; }
 
-    /* Boarding Pass */
-    .boarding-pass {
-      background: #FFF;
-      border: var(--stroke) solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 0 rgba(44, 51, 51, 0.12);
-    }
-    .bp-head {
-      background: var(--pink-light);
-      border-bottom: 2px dashed var(--border);
-      padding: 8px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--ink);
-    }
-    .bp-head.return { background: var(--cosmic-light); }
-    .bp-body { padding: 12px 14px; }
-    .bp-route {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .bp-code { font-size: 24px; font-weight: 900; color: var(--dragonfly-dark); line-height: 1; }
-    .bp-time { font-size: 13px; font-weight: 700; margin-top: 2px; }
-    .bp-term { font-size: 11px; color: var(--muted); }
-    .bp-mid { text-align: center; flex: 1; font-size: 11px; font-weight: 700; color: var(--muted); }
-    .bp-line { border-top: 2px dashed var(--cosmic); margin: 4px 0; }
-    .bp-foot { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+/* Boarding Pass */
+.boarding-pass {
+  background: #FFF;
+  border: var(--stroke) solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 0 rgba(44, 51, 51, 0.12);
+}
+.bp-head {
+  background: var(--pink-light);
+  border-bottom: 2px dashed var(--border);
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.bp-head.return { background: var(--cosmic-light); }
+.bp-body { padding: 12px 14px; }
+.bp-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.bp-code { font-size: 24px; font-weight: 900; color: var(--dragonfly-dark); line-height: 1; }
+.bp-time { font-size: 13px; font-weight: 700; margin-top: 2px; }
+.bp-term { font-size: 11px; color: var(--muted); }
+.bp-mid { text-align: center; flex: 1; font-size: 11px; font-weight: 700; color: var(--muted); }
+.bp-line { border-top: 2px dashed var(--cosmic); margin: 4px 0; }
+.bp-foot { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 
-    /* Day Selector */
-    .day-pills {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .day-pill {
-      padding: 8px 4px;
-      border-radius: 14px;
-      border: var(--stroke) solid var(--border);
-      background: #FFF;
-      font-family: inherit;
-      text-align: center;
-      cursor: pointer;
-      color: var(--ink);
-      box-shadow: 0 3px 0 rgba(44,51,51,0.12);
-      transition: transform 0.16s, background 0.16s;
-    }
-    .day-pill .d-num { font-size: 11px; font-weight: 900; color: var(--dragonfly); }
-    .day-pill .d-date { font-size: 13px; font-weight: 900; }
-    .day-pill .d-wk { font-size: 10.5px; color: var(--muted); font-weight: 700; }
-    .day-pill.active {
-      background: var(--aurora);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 0 var(--border);
-    }
+/* Accordion for backup flights */
+details.flight-acc {
+  margin-top: 10px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--neutral-bg);
+  overflow: hidden;
+}
+details.flight-acc summary {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--dragonfly-dark);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+details.flight-acc summary::-webkit-details-marker { display: none; }
+.acc-body {
+  padding: 0 10px 10px;
+  font-size: 11.5px;
+  display: grid;
+  gap: 6px;
+}
+.alt-flight-item {
+  background: #FFF;
+  border: 1.6px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
 
-    /* Sticky Daily Summary */
-    .daily-sticky {
-      position: sticky;
-      top: 6px;
-      z-index: 20;
-      background: rgba(255, 253, 248, 0.96);
-      backdrop-filter: blur(4px);
-      border: var(--stroke) solid var(--border);
-      border-radius: 16px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 0 rgba(44, 51, 51, 0.14);
-      font-size: 12px;
-    }
-    .daily-sticky-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .daily-sticky a { color: var(--dragonfly); font-weight: 900; text-decoration: none; border-bottom: 2px solid var(--aqua); }
+/* Day Selector */
+.day-pills {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.day-pill {
+  padding: 8px 4px;
+  border-radius: 14px;
+  border: var(--stroke) solid var(--border);
+  background: #FFF;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgba(44,51,51,0.12);
+  transition: transform 0.16s, background 0.16s;
+}
+.day-pill .d-num { font-size: 11px; font-weight: 900; color: var(--dragonfly); }
+.day-pill .d-date { font-size: 13px; font-weight: 900; }
+.day-pill .d-wk { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.day-pill.active {
+  background: var(--aurora);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--border);
+}
 
-    /* Weather mode toggle */
-    .mode-toggle {
-      display: inline-flex;
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      background: #FFF;
-      margin-bottom: 12px;
-    }
-    .mode-toggle button {
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 14px;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .mode-toggle button.active { background: var(--dragonfly); color: #FFF; }
+/* Sticky Daily Summary */
+.daily-sticky {
+  position: sticky;
+  top: 6px;
+  z-index: 20;
+  background: rgba(255, 253, 248, 0.96);
+  backdrop-filter: blur(4px);
+  border: var(--stroke) solid var(--border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 0 rgba(44, 51, 51, 0.14);
+  font-size: 12px;
+}
+.daily-sticky-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.daily-sticky a { color: var(--dragonfly); font-weight: 900; text-decoration: none; border-bottom: 2px solid var(--aqua); }
 
-    /* Timeline cards */
-    .tl-item {
-      border: var(--stroke) solid var(--border);
-      border-radius: 18px;
-      padding: 12px 13px;
-      box-shadow: 0 4px 0 rgba(44, 51, 51, 0.12);
-      position: relative;
-      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .tl-item.cat-sight { background: var(--aqua-light); }
-    .tl-item.cat-food { background: var(--pink-light); }
-    .tl-item.cat-shop { background: var(--cosmic-light); }
-    .tl-item.cat-hotel { background: var(--neutral-bg); }
-    .tl-item.done { opacity: 0.62; }
-    .tl-item.done .tl-name { text-decoration: line-through; }
+/* Weather mode toggle */
+.mode-toggle {
+  display: inline-flex;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  background: #FFF;
+  margin-bottom: 12px;
+}
+.mode-toggle button {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.mode-toggle button.active { background: var(--dragonfly); color: #FFF; }
 
-    .tl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .tl-time {
-      font-size: 12px; font-weight: 900; color: var(--dragonfly-dark);
-      background: #FFF; border: 1.8px solid var(--border);
-      border-radius: 999px; padding: 1px 8px; display: inline-block; margin-bottom: 4px;
-    }
-    .tl-tag {
-      font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
-      border: 1.6px solid var(--border); background: #FFF; margin-left: 4px;
-    }
-    .tl-must { background: var(--pink); color: #FFFFFF; }
-    .tl-name { font-size: 15px; font-weight: 900; margin: 2px 0 4px; color: var(--ink); }
-    .tl-detail { font-size: 12.5px; color: #394242; margin: 2px 0; }
-    .tl-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+/* Timeline cards */
+.tl-item {
+  border: var(--stroke) solid var(--border);
+  border-radius: 18px;
+  padding: 12px 13px;
+  box-shadow: 0 4px 0 rgba(44, 51, 51, 0.12);
+  position: relative;
+  animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.tl-item.cat-sight { background: var(--aqua-light); }
+.tl-item.cat-food { background: var(--pink-light); }
+.tl-item.cat-shop { background: var(--cosmic-light); }
+.tl-item.cat-hotel { background: var(--neutral-bg); }
+.tl-item.done { opacity: 0.62; }
+.tl-item.done .tl-name { text-decoration: line-through; }
 
-    .btn-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      border: 2px solid var(--border); border-radius: 999px;
-      background: #FFF; color: var(--ink);
-      font-family: inherit; font-size: 11.5px; font-weight: 700;
-      padding: 4px 10px; text-decoration: none; cursor: pointer;
-    }
-    .btn-pill.primary { background: var(--dragonfly); color: #FFF; }
+.tl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.tl-time {
+  font-size: 12px; font-weight: 900; color: var(--dragonfly-dark);
+  background: #FFF; border: 1.8px solid var(--border);
+  border-radius: 999px; padding: 1px 8px; display: inline-block; margin-bottom: 4px;
+}
+.tl-tag {
+  font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+  border: 1.6px solid var(--border); background: #FFF; margin-left: 4px;
+}
+.tl-must { background: var(--pink); color: #FFFFFF; }
+.tl-name { font-size: 15px; font-weight: 900; margin: 2px 0 4px; color: var(--ink); }
+.tl-detail { font-size: 12.5px; color: #394242; margin: 2px 0; }
+.tl-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
 
-    .transit-bar {
-      margin: 8px 0 8px 18px;
-      padding: 6px 10px;
-      border-left: 3px dashed var(--dragonfly);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--dragonfly-dark);
-      background: rgba(255,255,255,0.65);
-      border-radius: 0 10px 10px 0;
-    }
+.btn-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 2px solid var(--border); border-radius: 999px;
+  background: #FFF; color: var(--ink);
+  font-family: inherit; font-size: 11.5px; font-weight: 700;
+  padding: 4px 10px; text-decoration: none; cursor: pointer;
+}
+.btn-pill.primary { background: var(--dragonfly); color: #FFF; }
+.btn-pill.danger { color: #C92A2A; border-color: #C92A2A; }
 
-    /* Forms & Inputs */
-    .input-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
-    input, select, textarea {
-      font-family: inherit; font-size: 13px;
-      border: 2px solid var(--border); border-radius: 12px;
-      padding: 8px 10px; background: #FFF; color: var(--ink);
-      outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
-    .flex-1 { flex: 1; min-width: 110px; }
+.transit-bar {
+  margin: 8px 0 8px 18px;
+  padding: 6px 10px;
+  border-left: 3px dashed var(--dragonfly);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dragonfly-dark);
+  background: rgba(255,255,255,0.65);
+  border-radius: 0 10px 10px 0;
+}
 
-    /* Progress bar */
-    .progress-track {
-      height: 14px; border: 2px solid var(--border);
-      border-radius: 999px; background: var(--neutral-bg); overflow: hidden; margin: 6px 0 12px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--pink) 0%, var(--aurora) 50%, var(--aqua) 100%);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
+/* Forms & Inputs */
+.input-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+input, select, textarea {
+  font-family: inherit; font-size: 13px;
+  border: 2px solid var(--border); border-radius: 12px;
+  padding: 8px 10px; background: #FFF; color: var(--ink);
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
+.flex-1 { flex: 1; min-width: 110px; }
 
-    /* Check list item */
-    .chk-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px; border: 1.8px solid var(--border);
-      border-radius: 12px; background: #FFF; margin-bottom: 7px; font-size: 13px; font-weight: 700;
-    }
-    .chk-left { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
-    .chk-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--dragonfly); }
-    .chk-item.done span { text-decoration: line-through; color: var(--muted); }
+/* Progress bar */
+.progress-track {
+  height: 14px; border: 2px solid var(--border);
+  border-radius: 999px; background: var(--neutral-bg); overflow: hidden; margin: 6px 0 12px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink) 0%, var(--aurora) 50%, var(--aqua) 100%);
+  width: 0%;
+  transition: width 0.25s ease;
+}
 
-    /* Filter chips */
-    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .chip {
-      border: 1.8px solid var(--border); border-radius: 999px;
-      padding: 4px 11px; font-family: inherit; font-size: 12px; font-weight: 700;
-      background: #FFF; cursor: pointer; color: var(--ink);
-    }
-    .chip.active { background: var(--dragonfly); color: #FFF; }
+/* Dual Budget Bar */
+.budget-meter {
+  background: var(--neutral-bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.budget-track {
+  position: relative;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: #FFF;
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+.budget-fill {
+  height: 100%;
+  background: var(--aqua);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+.budget-fill.warn { background: var(--aurora); }
+.budget-fill.over { background: var(--pink); }
+.budget-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  background: var(--dragonfly-dark);
+}
+.budget-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
 
-    /* Expense table */
-    .exp-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 8px 0; border-bottom: 1.5px dashed rgba(44,51,51,0.2); font-size: 13px;
-    }
-    .exp-row:last-child { border-bottom: none; }
-    .who-tag {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--dragonfly);
-      background: var(--aqua-light);
-      border-radius: 6px;
-      padding: 1px 5px;
-      margin-left: 4px;
-    }
+/* Check list item */
+.chk-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; border: 1.8px solid var(--border);
+  border-radius: 12px; background: #FFF; margin-bottom: 7px; font-size: 13px; font-weight: 700;
+}
+.chk-left { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+.chk-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--dragonfly); }
+.chk-item.done span { text-decoration: line-through; color: var(--muted); }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-      }
-    }
-  </style>
+/* Filter chips */
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip {
+  border: 1.8px solid var(--border); border-radius: 999px;
+  padding: 4px 11px; font-family: inherit; font-size: 12px; font-weight: 700;
+  background: #FFF; cursor: pointer; color: var(--ink);
+}
+.chip.active { background: var(--dragonfly); color: #FFF; }
+
+/* Expense table */
+.exp-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px 0; border-bottom: 1.5px dashed rgba(44,51,51,0.2); font-size: 13px;
+}
+.exp-row:last-child { border-bottom: none; }
+.who-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--dragonfly);
+  background: var(--aqua-light);
+  border-radius: 6px;
+  padding: 1px 5px;
+  margin-left: 4px;
+}
+.fund-tag {
+  font-size: 10px;
+  font-weight: 900;
+  border-radius: 6px;
+  padding: 1px 5px;
+  margin-left: 4px;
+  border: 1px solid var(--border);
+}
+.fund-tag.public { background: var(--aurora-light); color: var(--dragonfly-dark); }
+.fund-tag.private { background: var(--pink-light); color: #A61E4D; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+</style>
 </head>
 <body>
-  <!-- Role Selection Modal -->
-  <div class="modal-backdrop" id="roleModal" role="dialog" aria-modal="true" aria-labelledby="roleModalTitle">
-    <div class="modal-card">
-      <div class="hero-eyebrow" style="margin-bottom:6px;">WELCOME TO TOKYO</div>
-      <h2 id="roleModalTitle" style="margin:0 0 4px;font-size:19px;color:var(--dragonfly-dark);">請選擇您的同行角色</h2>
-      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);font-weight:700;">選擇後將記住您的身分，方便多人共同紀錄花費與清單</p>
 
-      <div class="role-grid" id="roleGrid">
-        <button type="button" class="role-btn" data-role="媽媽">👩 媽媽</button>
-        <button type="button" class="role-btn" data-role="爸爸">👨 爸爸</button>
-        <button type="button" class="role-btn" data-role="阿公">👴 阿公</button>
-        <button type="button" class="role-btn" data-role="阿嬤">👵 阿嬤</button>
-        <button type="button" class="role-btn" data-role="姨丈/姑丈">🧑 親友 A</button>
-        <button type="button" class="role-btn" data-role="阿姨/姑姑">👩 親友 B</button>
-      </div>
+<!-- 角色登入彈窗 -->
+<div class="modal-backdrop" id="roleModal">
+  <div class="modal-card">
+    <div style="font-size:28px;margin-bottom:4px;">🏰</div>
+    <h2 style="margin:0;font-size:19px;color:var(--dragonfly-dark);">歡迎加入東京親子之旅</h2>
+    <p style="font-size:12px;color:var(--muted);margin:4px 0 8px;">10大2小（共12人）・請選擇您的身分</p>
 
-      <input type="text" id="customRoleInput" placeholder="或自行輸入暱稱（選填）" style="width:100%;margin-bottom:8px;text-align:center;" />
-      <input type="password" id="passcodeInput" placeholder="輸入群組通行碼（預設 2030）" style="width:100%;text-align:center;" />
-      <div class="modal-err" id="roleModalErr"></div>
-      <button type="button" class="btn-pill primary" id="confirmRoleBtn" style="width:100%;justify-content:center;padding:10px;font-size:14px;">進入旅程 ✨</button>
+    <div class="role-grid" id="roleGrid">
+      <button type="button" class="role-btn" data-role="媽媽">👩 媽媽</button>
+      <button type="button" class="role-btn" data-role="爸爸">👨 爸爸</button>
+      <button type="button" class="role-btn" data-role="阿公">👴 阿公</button>
+      <button type="button" class="role-btn" data-role="阿嬤">👵 阿嬤</button>
+      <button type="button" class="role-btn" data-role="親友A">🧑 親友 A</button>
+      <button type="button" class="role-btn" data-role="親友B">👩 親友 B</button>
+      <button type="button" class="role-btn" data-role="親友C">🧑 親友 C</button>
+      <button type="button" class="role-btn" data-role="親友D">👩 親友 D</button>
     </div>
+
+    <input type="text" id="customRoleInput" placeholder="或自行輸入暱稱（選填）" style="width:100%;margin-bottom:8px;text-align:center;" />
+    <input type="password" id="passcodeInput" placeholder="輸入群組通行碼（預設 2030）" style="width:100%;text-align:center;" />
+    <div class="modal-err" id="roleModalErr"></div>
+    <button type="button" class="btn-pill primary" id="confirmRoleBtn" style="width:100%;justify-content:center;padding:10px;font-size:14px;">進入旅程 ✨</button>
+  </div>
+</div>
+
+<div class="app">
+  <!-- 頂部狀態列 -->
+  <div class="status-bar">
+    <button type="button" class="status-pill" id="currentRolePill">👤 切換身分</button>
+    <div class="status-pill local" id="syncStatusPill">💾 本機儲存模式</div>
   </div>
 
-  <div class="app" id="topAnchor">
-    <!-- Top Role & Cloud Sync Bar -->
-    <div class="status-bar">
-      <button type="button" class="status-pill" id="switchRoleBtn" title="點此切換角色">👤 未選擇角色</button>
-      <div class="status-pill local" id="syncBadge">💾 離線模式</div>
+  <header class="hero-header">
+    <div class="hero-eyebrow">TOKYO DISNEY FAMILY TRIP</div>
+    <h1 class="hero-title">2030東京迪士尼親子之旅</h1>
+    <p class="hero-sub">2030/5/13 (一) – 5/17 (五) ・ 5天4夜 ・ 10大2小</p>
+  </header>
+
+  <!-- 1. 總覽 -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="illus-wrap" id="heroIllus" data-weather="sunny">
+      <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繽紛東京迪士尼親子之旅繪本風插畫">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8FD8F7"/>
+            <stop offset="60%" stop-color="#DDF6FB"/>
+            <stop offset="100%" stop-color="#FFF2C6"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="380" height="215" fill="url(#skyGrad)"/>
+        <path d="M58 158 A132 132 0 0 1 322 158" fill="none" stroke="#F7969E" stroke-width="6" opacity="0.45"/>
+        <path d="M64 158 A126 126 0 0 1 316 158" fill="none" stroke="#EDDD59" stroke-width="6" opacity="0.45"/>
+        <path d="M70 158 A120 120 0 0 1 310 158" fill="none" stroke="#85CED1" stroke-width="6" opacity="0.45"/>
+        <path d="M0 154 Q85 130 185 152 T380 144 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M0 174 Q95 160 190 176 T380 168 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
+        <g class="wave-move" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+          <line x1="25" y1="189" x2="72" y2="189"/>
+          <line x1="145" y1="198" x2="210" y2="198"/>
+          <line x1="280" y1="187" x2="342" y2="187"/>
+        </g>
+        <g class="wx-layer wx-sunny">
+          <g class="spin-slow" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round">
+            <line x1="318" y1="12" x2="318" y2="22"/><line x1="318" y1="70" x2="318" y2="80"/>
+            <line x1="284" y1="46" x2="294" y2="46"/><line x1="342" y1="46" x2="352" y2="46"/>
+            <line x1="294" y1="22" x2="301" y2="29"/><line x1="335" y1="63" x2="342" y2="70"/>
+            <line x1="294" y1="70" x2="301" y2="63"/><line x1="335" y1="29" x2="342" y2="22"/>
+          </g>
+          <circle cx="318" cy="46" r="18" fill="#EDDD59" stroke="#2C3333" stroke-width="2.5"/>
+        </g>
+        <g class="wx-layer wx-cloudy">
+          <g class="cloud-drift">
+            <path d="M250 56 C248 44 264 38 273 45 C278 33 298 33 304 45 C315 44 322 54 316 62 L254 62 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
+          </g>
+          <g class="cloud-drift-2">
+            <path d="M48 64 C46 53 60 48 68 54 C74 42 93 43 97 54 C108 53 114 63 108 70 L52 70 Z" fill="#EDEDF4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g class="wx-layer wx-rainy">
+          <path d="M242 54 C240 41 256 35 266 42 C272 28 296 29 302 42 C315 41 323 53 316 61 L246 61 Z" fill="#AAAAC4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
+          <g stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round">
+            <line class="rain-drop" x1="255" y1="68" x2="250" y2="82"/>
+            <line class="rain-drop d2" x1="276" y1="70" x2="271" y2="84"/>
+            <line class="rain-drop d3" x1="298" y1="68" x2="293" y2="82"/>
+          </g>
+        </g>
+        <g class="sparkle-twinkle" fill="#EDDD59" stroke="#2C3333" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M128 46 L131 53 L138 56 L131 59 L128 66 L125 59 L118 56 L125 53 Z"/>
+        </g>
+        <g class="plane-fly">
+          <path d="M0 32 L22 28 L34 32 L20 35 L8 39 L4 35 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+          <path d="M12 29 L18 22 L22 28 Z" fill="#F7969E" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+        <g stroke="#2C3333" stroke-width="2">
+          <line x1="28" y1="154" x2="42" y2="118"/><line x1="56" y1="154" x2="42" y2="118"/>
+          <g class="ferris-spin">
+            <circle cx="42" cy="118" r="24" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+            <circle cx="42" cy="118" r="24" fill="none" stroke="#2C3333" stroke-width="2"/>
+            <circle cx="42" cy="94" r="4" fill="#F7969E"/><circle cx="66" cy="118" r="4" fill="#EDDD59"/>
+            <circle cx="42" cy="142" r="4" fill="#85CED1"/><circle cx="18" cy="118" r="4" fill="#AAAAC4"/>
+          </g>
+          <circle cx="42" cy="118" r="4.5" fill="#EDDD59"/>
+        </g>
+        <g stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round">
+          <polygon points="82,158 90,78 96,78 104,158" fill="#FFFFFF"/>
+          <line x1="93" y1="50" x2="93" y2="78" stroke-linecap="round"/>
+          <rect x="85" y="108" width="16" height="6" rx="3" fill="#85CED1"/>
+          <rect x="88" y="90" width="10" height="5" rx="2.5" fill="#F7969E"/>
+        </g>
+        <g stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round">
+          <rect x="148" y="108" width="84" height="56" rx="4" fill="#FFF7FB"/>
+          <rect x="134" y="122" width="22" height="42" fill="#FEEAED"/><rect x="224" y="122" width="22" height="42" fill="#FEEAED"/>
+          <polygon points="145,94 132,122 158,122" fill="#85CED1"/><polygon points="235,94 222,122 248,122" fill="#85CED1"/>
+          <rect x="158" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="166,64 155,88 177,88" fill="#F7969E"/>
+          <rect x="206" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="214,64 203,88 225,88" fill="#F7969E"/>
+          <rect x="172" y="76" width="36" height="38" fill="#FFFDF8"/><polygon points="190,30 166,78 214,78" fill="#2A5C6A"/>
+          <line x1="190" y1="16" x2="190" y2="31"/><polygon points="190,16 205,21 190,26" fill="#EDDD59"/>
+          <path d="M177 164 L177 139 A13 13 0 0 1 203 139 L203 164 Z" fill="#2A5C6A"/>
+          <circle cx="190" cy="94" r="6" fill="#EDDD59"/><circle cx="182" cy="87" r="3" fill="#EDDD59"/><circle cx="198" cy="87" r="3" fill="#EDDD59"/>
+        </g>
+        <g class="balloon-float" stroke="#2C3333" stroke-width="2">
+          <line x1="126" y1="126" x2="122" y2="152" stroke-width="1.6"/>
+          <circle cx="126" cy="116" r="10" fill="#F7969E"/><circle cx="120" cy="106" r="4.5" fill="#F7969E"/><circle cx="132" cy="106" r="4.5" fill="#F7969E"/>
+        </g>
+        <g class="balloon-float b2" stroke="#2C3333" stroke-width="2">
+          <line x1="258" y1="122" x2="262" y2="148" stroke-width="1.6"/>
+          <circle cx="258" cy="112" r="9.5" fill="#EDDD59"/><circle cx="252" cy="102" r="4" fill="#EDDD59"/><circle cx="264" cy="102" r="4" fill="#EDDD59"/>
+        </g>
+        <g transform="translate(278, 114)">
+          <rect x="0" y="20" width="72" height="32" rx="5" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.4"/>
+          <polygon points="-6,20 78,20 69,5 3,5" fill="#F7969E" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
+          <g class="win-glow" stroke="#2C3333" stroke-width="2">
+            <rect x="10" y="27" width="22" height="16" rx="4" fill="#EDDD59"/>
+            <rect x="40" y="27" width="22" height="16" rx="4" fill="#EDDD59"/>
+          </g>
+          <path class="steam-rise" d="M26 2 Q23 -4 28 -10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="steam-rise s2" d="M46 2 Q49 -4 44 -10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+      </svg>
     </div>
 
-    <header class="hero-header">
-      <div class="hero-eyebrow">TOKYO DISNEY FAMILY TRIP</div>
-      <h1 class="hero-title">2030東京迪士尼親子之旅</h1>
-      <p class="hero-sub">2030/5/19 (日) – 5/23 (四) ・ 5天4夜 ・ 8大2小</p>
-    </header>
-
-    <!-- 1. 總覽 -->
-    <section id="tab-overview" class="tab-panel active">
-      <div class="illus-wrap" id="heroIllus" data-weather="sunny">
-        <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繽紛東京迪士尼親子之旅繪本風插畫">
-          <defs>
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#8FD8F7"/>
-              <stop offset="60%" stop-color="#DDF6FB"/>
-              <stop offset="100%" stop-color="#FFF2C6"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="380" height="215" fill="url(#skyGrad)"/>
-          <path d="M58 158 A132 132 0 0 1 322 158" fill="none" stroke="#F7969E" stroke-width="6" opacity="0.45"/>
-          <path d="M64 158 A126 126 0 0 1 316 158" fill="none" stroke="#EDDD59" stroke-width="6" opacity="0.45"/>
-          <path d="M70 158 A120 120 0 0 1 310 158" fill="none" stroke="#85CED1" stroke-width="6" opacity="0.45"/>
-          <path d="M0 154 Q85 130 185 152 T380 144 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M0 174 Q95 160 190 176 T380 168 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-          <g class="wave-move" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
-            <line x1="25" y1="189" x2="72" y2="189"/>
-            <line x1="145" y1="198" x2="210" y2="198"/>
-            <line x1="280" y1="187" x2="342" y2="187"/>
-          </g>
-          <g class="wx-layer wx-sunny">
-            <g class="spin-slow" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round">
-              <line x1="318" y1="12" x2="318" y2="22"/>
-              <line x1="318" y1="70" x2="318" y2="80"/>
-              <line x1="284" y1="46" x2="294" y2="46"/>
-              <line x1="342" y1="46" x2="352" y2="46"/>
-              <line x1="294" y1="22" x2="301" y2="29"/>
-              <line x1="335" y1="63" x2="342" y2="70"/>
-              <line x1="294" y1="70" x2="301" y2="63"/>
-              <line x1="335" y1="29" x2="342" y2="22"/>
-            </g>
-            <circle cx="318" cy="46" r="18" fill="#EDDD59" stroke="#2C3333" stroke-width="2.5"/>
-          </g>
-          <g class="wx-layer wx-cloudy">
-            <g class="cloud-drift">
-              <path d="M250 56 C248 44 264 38 273 45 C278 33 298 33 304 45 C315 44 322 54 316 62 L254 62 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
-            </g>
-            <g class="cloud-drift-2">
-              <path d="M48 64 C46 53 60 48 68 54 C74 42 93 43 97 54 C108 53 114 63 108 70 L52 70 Z" fill="#EDEDF4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
-            </g>
-          </g>
-          <g class="wx-layer wx-rainy">
-            <path d="M242 54 C240 41 256 35 266 42 C272 28 296 29 302 42 C315 41 323 53 316 61 L246 61 Z" fill="#AAAAC4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
-            <g stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round">
-              <line class="rain-drop" x1="255" y1="68" x2="250" y2="82"/>
-              <line class="rain-drop d2" x1="276" y1="70" x2="271" y2="84"/>
-              <line class="rain-drop d3" x1="298" y1="68" x2="293" y2="82"/>
-              <line class="rain-drop d2" x1="85" y1="62" x2="80" y2="76"/>
-              <line class="rain-drop" x1="110" y1="66" x2="105" y2="80"/>
-            </g>
-          </g>
-          <g class="sparkle-twinkle" fill="#EDDD59" stroke="#2C3333" stroke-width="1.6" stroke-linejoin="round">
-            <path d="M128 46 L131 53 L138 56 L131 59 L128 66 L125 59 L118 56 L125 53 Z"/>
-          </g>
-          <g class="sparkle-twinkle s2" fill="#F7969E" stroke="#2C3333" stroke-width="1.6" stroke-linejoin="round">
-            <path d="M258 34 L260 39 L265 41 L260 43 L258 48 L256 43 L251 41 L256 39 Z"/>
-          </g>
-          <g class="plane-fly">
-            <path d="M0 32 L22 28 L34 32 L20 35 L8 39 L4 35 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
-            <path d="M12 29 L18 22 L22 28 Z" fill="#F7969E" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
-          </g>
-          <g stroke="#2C3333" stroke-width="2">
-            <line x1="28" y1="154" x2="42" y2="118"/>
-            <line x1="56" y1="154" x2="42" y2="118"/>
-            <g class="ferris-spin">
-              <circle cx="42" cy="118" r="24" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-              <circle cx="42" cy="118" r="24" fill="none" stroke="#2C3333" stroke-width="2"/>
-              <circle cx="42" cy="94" r="4" fill="#F7969E"/>
-              <circle cx="66" cy="118" r="4" fill="#EDDD59"/>
-              <circle cx="42" cy="142" r="4" fill="#85CED1"/>
-              <circle cx="18" cy="118" r="4" fill="#AAAAC4"/>
-            </g>
-            <circle cx="42" cy="118" r="4.5" fill="#EDDD59"/>
-          </g>
-          <g stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round">
-            <polygon points="82,158 90,78 96,78 104,158" fill="#FFFFFF"/>
-            <line x1="93" y1="50" x2="93" y2="78" stroke-linecap="round"/>
-            <rect x="85" y="108" width="16" height="6" rx="3" fill="#85CED1"/>
-            <rect x="88" y="90" width="10" height="5" rx="2.5" fill="#F7969E"/>
-          </g>
-          <g stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round">
-            <rect x="148" y="108" width="84" height="56" rx="4" fill="#FFF7FB"/>
-            <rect x="134" y="122" width="22" height="42" fill="#FEEAED"/>
-            <rect x="224" y="122" width="22" height="42" fill="#FEEAED"/>
-            <polygon points="145,94 132,122 158,122" fill="#85CED1"/>
-            <polygon points="235,94 222,122 248,122" fill="#85CED1"/>
-            <rect x="158" y="88" width="16" height="32" fill="#FFFDF8"/>
-            <polygon points="166,64 155,88 177,88" fill="#F7969E"/>
-            <rect x="206" y="88" width="16" height="32" fill="#FFFDF8"/>
-            <polygon points="214,64 203,88 225,88" fill="#F7969E"/>
-            <rect x="172" y="76" width="36" height="38" fill="#FFFDF8"/>
-            <polygon points="190,30 166,78 214,78" fill="#2A5C6A"/>
-            <line x1="190" y1="16" x2="190" y2="31"/>
-            <polygon points="190,16 205,21 190,26" fill="#EDDD59"/>
-            <path d="M177 164 L177 139 A13 13 0 0 1 203 139 L203 164 Z" fill="#2A5C6A"/>
-            <circle cx="190" cy="94" r="6" fill="#EDDD59"/>
-            <circle cx="182" cy="87" r="3" fill="#EDDD59"/>
-            <circle cx="198" cy="87" r="3" fill="#EDDD59"/>
-            <rect x="142" y="132" width="6" height="10" rx="3" fill="#EDDD59"/>
-            <rect x="232" y="132" width="6" height="10" rx="3" fill="#EDDD59"/>
-          </g>
-          <g class="balloon-float" stroke="#2C3333" stroke-width="2">
-            <line x1="126" y1="126" x2="122" y2="152" stroke-width="1.6"/>
-            <circle cx="126" cy="116" r="10" fill="#F7969E"/>
-            <circle cx="120" cy="106" r="4.5" fill="#F7969E"/>
-            <circle cx="132" cy="106" r="4.5" fill="#F7969E"/>
-          </g>
-          <g class="balloon-float b2" stroke="#2C3333" stroke-width="2">
-            <line x1="258" y1="122" x2="262" y2="148" stroke-width="1.6"/>
-            <circle cx="258" cy="112" r="9.5" fill="#EDDD59"/>
-            <circle cx="252" cy="102" r="4" fill="#EDDD59"/>
-            <circle cx="264" cy="102" r="4" fill="#EDDD59"/>
-          </g>
-          <g transform="translate(278, 114)">
-            <rect x="0" y="20" width="72" height="32" rx="5" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.4"/>
-            <polygon points="-6,20 78,20 69,5 3,5" fill="#F7969E" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-            <line x1="16" y1="5" x2="12" y2="20" stroke="#FFFDF8" stroke-width="5"/>
-            <line x1="36" y1="5" x2="36" y2="20" stroke="#FFFDF8" stroke-width="5"/>
-            <line x1="56" y1="5" x2="60" y2="20" stroke="#FFFDF8" stroke-width="5"/>
-            <polygon points="-6,20 78,20 69,5 3,5" fill="none" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-            <g class="win-glow" stroke="#2C3333" stroke-width="2">
-              <rect x="10" y="27" width="22" height="16" rx="4" fill="#EDDD59"/>
-              <line x1="21" y1="27" x2="21" y2="43"/>
-              <rect x="40" y="27" width="22" height="16" rx="4" fill="#EDDD59"/>
-              <line x1="51" y1="27" x2="51" y2="43"/>
-            </g>
-            <path class="steam-rise" d="M26 2 Q23 -4 28 -10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-            <path class="steam-rise s2" d="M46 2 Q49 -4 44 -10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="wx-bar">
-        <div class="wx-main">
-          <div style="font-size:28px" id="wxIcon">☀️</div>
-          <div>
-            <div class="wx-temp" id="wxTemp">--°C</div>
-            <div class="wx-meta" id="wxRange">東京即時天氣載入中…</div>
-          </div>
-        </div>
+    <div class="wx-bar">
+      <div class="wx-main">
+        <div style="font-size:28px" id="wxIcon"☀️</div>
         <div>
-          <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:right;margin-bottom:3px;">動畫預覽</div>
-          <div class="wx-preview-btns">
-            <button class="mini-btn" data-wx="sunny">晴</button>
-            <button class="mini-btn" data-wx="cloudy">陰</button>
-            <button class="mini-btn" data-wx="rainy">雨</button>
-          </div>
+          <div class="wx-temp" id="wxTemp">--°C</div>
+          <div class="wx-meta" id="wxRange">東京即時天氣載入中…</div>
         </div>
       </div>
-      <div class="wx-note">※ 5 月東京歷年平均約 18–23°C，出發前將自動對應當週預報。</div>
-
-      <div class="countdown-box" id="countdownBox">
-        <div class="countdown-label">距離出發還有</div>
-        <div class="countdown-val" id="countdownVal">計算中…</div>
-        <div class="countdown-sub" id="countdownSub">2030/5/19 (日) 出發前往東京迪士尼</div>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title">✈️ 航班資訊（登機證）<span class="demo-badge">示範資料</span></h2>
-        <div class="boarding-pass">
-          <div class="bp-head">
-            <span>去程 ・ 2030/5/19 (日)</span>
-            <span>BR198（示範）</span>
-          </div>
-          <div class="bp-body">
-            <div class="bp-route">
-              <div>
-                <div class="bp-code">TPE</div>
-                <div class="bp-time">08:50</div>
-                <div class="bp-term">桃園 T2 (UTC+8)</div>
-              </div>
-              <div class="bp-mid">
-                <div>約 3小時25分</div>
-                <div class="bp-line"></div>
-                <div>直飛・時差 +1hr</div>
-              </div>
-              <div style="text-align:right;">
-                <div class="bp-code">NRT</div>
-                <div class="bp-time">13:15</div>
-                <div class="bp-term">成田 T1 (UTC+9)</div>
-              </div>
-            </div>
-            <div class="bp-foot">
-              <span>長榮航空（示範）</span>
-              <span>建議 06:20 前抵達機場</span>
-            </div>
-          </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:right;margin-bottom:3px;">動畫預覽</div>
+        <div class="wx-preview-btns">
+          <button class="mini-btn" data-wx="sunny">晴</button>
+          <button class="mini-btn" data-wx="cloudy">陰</button>
+          <button class="mini-btn" data-wx="rainy">雨</button>
         </div>
+      </div>
+    </div>
+    <div class="wx-note">※ 5 月東京歷年平均約 18–23°C；本次避開黃金週、勞動節與母親節，平日旅遊較舒適。</div>
 
-        <div class="boarding-pass" style="margin-bottom:0;">
-          <div class="bp-head return">
-            <span>回程 ・ 2030/5/23 (四)</span>
-            <span>BR197（示範）</span>
-          </div>
-          <div class="bp-body">
-            <div class="bp-route">
-              <div>
-                <div class="bp-code">NRT</div>
-                <div class="bp-time">14:15</div>
-                <div class="bp-term">成田 T1 (UTC+9)</div>
-              </div>
-              <div class="bp-mid">
-                <div>約 3小時45分</div>
-                <div class="bp-line"></div>
-                <div>直飛・時差 -1hr</div>
-              </div>
-              <div style="text-align:right;">
-                <div class="bp-code">TPE</div>
-                <div class="bp-time">17:00</div>
-                <div class="bp-term">桃園 T2 (UTC+8)</div>
-              </div>
+    <div class="countdown-box" id="countdownBox">
+      <div class="countdown-label">距離出發還有</div>
+      <div class="countdown-val" id="countdownVal">計算中…</div>
+      <div class="countdown-sub" id="countdownSub">2030/5/13 (一) 出發前往東京迪士尼（10大2小）</div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">✈️ 航班資訊（登機證）<span class="demo-badge">推薦首選</span></h2>
+      <div class="boarding-pass">
+        <div class="bp-head">
+          <span>去程 ・ 2030/5/13 (一)</span>
+          <span>星宇航空 JX800</span>
+        </div>
+        <div class="bp-body">
+          <div class="bp-route">
+            <div>
+              <div class="bp-code">TPE</div>
+              <div class="bp-time">08:25</div>
+              <div class="bp-term">桃園 T1 (UTC+8)</div>
             </div>
-            <div class="bp-foot">
-              <span>長榮航空（示範）</span>
-              <span>建議 11:30 前抵達機場</span>
+            <div class="bp-mid">
+              <div>約 4小時10分</div>
+              <div class="bp-line"></div>
+              <div>直飛・時差 +1hr</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="bp-code">NRT</div>
+              <div class="bp-time">12:35</div>
+              <div class="bp-term">成田 T2 (UTC+9)</div>
             </div>
           </div>
+          <div class="bp-foot">
+            <span>成人參考 NT$14,412 起</span>
+            <span>建議 05:30–06:00 抵達機場</span>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- 2. 每日行程 -->
-    <section id="tab-itinerary" class="tab-panel">
-      <div class="day-pills" id="dayPills"></div>
-      <div class="daily-sticky" id="dailySticky"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <div class="mode-toggle" id="planModeToggle">
-          <button data-mode="sunny" class="active">☀️ 晴天行程</button>
-          <button data-mode="rainy">☔ 雨天替代</button>
+      <div class="boarding-pass" style="margin-bottom:0;">
+        <div class="bp-head return">
+          <span>回程 ・ 2030/5/17 (五)</span>
+          <span>傍晚直飛回程（參考）</span>
         </div>
-        <span style="font-size:11.5px;font-weight:700;color:var(--muted);" id="dayProgressTxt">已完成 0/0</span>
-      </div>
-      <div id="timelineContainer"></div>
-
-      <div class="card" style="margin-top:16px;">
-        <h2 class="card-title">💴 當日花費紀錄</h2>
-        <div class="input-row" style="align-items:center;">
-          <label style="font-size:12px;font-weight:700;">匯率 1 JPY ≈</label>
-          <input type="number" step="0.001" id="fxRateInput" style="width:90px;" />
-          <span style="font-size:12px;font-weight:700;">TWD</span>
-          <button type="button" class="mini-btn" id="fxAutoBtn" title="切換回每日自動抓取最新匯率">🔄 自動更新</button>
-        </div>
-        <div class="fx-status">
-          <span id="fxStatusTxt">正在讀取最新匯率…</span>
-        </div>
-        <div class="input-row">
-          <input type="text" id="expTitleInput" class="flex-1" placeholder="項目名稱（如：拉麵、藥妝）" />
-          <input type="number" id="expJpyInput" style="width:105px;" placeholder="日圓 ¥" />
-          <button class="btn-pill primary" id="addExpBtn">＋ 新增</button>
-        </div>
-        <div id="dailyExpList"></div>
-        <div style="margin-top:8px;font-size:13px;font-weight:900;color:var(--dragonfly-dark);text-align:right;" id="dailyExpTotal"></div>
-      </div>
-    </section>
-
-    <!-- 3. 準備清單 -->
-    <section id="tab-prep" class="tab-panel">
-      <div class="card">
-        <h2 class="card-title">✅ 準備進度 <span id="prepPct" class="demo-badge">0%</span></h2>
-        <div style="font-size:12.5px;font-weight:700;color:var(--muted);" id="prepCountTxt">已完成 0 / 0 項</div>
-        <div class="progress-track"><div class="progress-fill" id="prepFill"></div></div>
-        <button class="btn-pill primary" id="exportIcsBtn" style="width:100%;justify-content:center;padding:9px;">
-          📅 加入手機提醒（匯出 .ics 行事曆檔）
-        </button>
-      </div>
-      <div class="card">
-        <h2 class="card-title">📋 行前待辦</h2>
-        <div class="input-row">
-          <input type="text" id="todoInput" class="flex-1" placeholder="新增行前待辦…" />
-          <button class="btn-pill primary" onclick="addPrepItem('todo')">＋ 新增</button>
-        </div>
-        <div id="todoList"></div>
-      </div>
-      <div class="card">
-        <h2 class="card-title">🧳 行李準備</h2>
-        <div class="input-row">
-          <input type="text" id="packInput" class="flex-1" placeholder="新增行李項目…" />
-          <button class="btn-pill primary" onclick="addPrepItem('pack')">＋ 新增</button>
-        </div>
-        <div id="packList"></div>
-      </div>
-    </section>
-
-    <!-- 4. 實用資訊 -->
-    <section id="tab-info" class="tab-panel">
-      <div class="card">
-        <h2 class="card-title">🏨 住宿資訊 <span class="demo-badge">示範資料</span></h2>
-        <div id="hotelList"></div>
-      </div>
-      <div class="card">
-        <h2 class="card-title">🎁 伴手禮推薦與退稅提醒</h2>
-        <p style="font-size:12.5px;margin:0 0 8px;"><strong>退稅重點：</strong>單店當日消費滿 5,000 日圓（未稅）即可辦理免稅，請隨身攜帶護照正本；消耗品封袋後於日本境內不可拆封。</p>
-        <div style="font-size:12.5px;display:grid;gap:8px;">
-          <div><strong>• 上野 / 阿美橫丁：</strong>二木之菓子零食、松本清/大國藥妝、唐吉訶德上野店。</div>
-          <div><strong>• 銀座 / 有樂町：</strong>銀座 LOFT 文具雜貨、UNIQLO 銀座旗艦店客製刺繡、資生堂/百貨專櫃伴手禮。</div>
-          <div><strong>• 淺草 / 晴空塔：</strong>人形燒、舟和芋羊羹、晴空街道東京香蕉（Tokyo Banana）、寶可夢與橡子共和國限定商品。</div>
+        <div class="bp-body">
+          <div class="bp-route">
+            <div>
+              <div class="bp-code">NRT</div>
+              <div class="bp-time">16:30–17:30</div>
+              <div class="bp-term">成田 T2 (UTC+9)</div>
+            </div>
+            <div class="bp-mid">
+              <div>直飛返台</div>
+              <div class="bp-line"></div>
+              <div>時差 -1hr</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="bp-code">TPE</div>
+              <div class="bp-time">19:30–20:30</div>
+              <div class="bp-term">桃園 T1 (UTC+8)</div>
+            </div>
+          </div>
+          <div class="bp-foot">
+            <span>兒童/幼兒預估 NT$11,000–13,000</span>
+            <span>建議起飛前 2.5–3 小時報到</span>
+          </div>
         </div>
       </div>
-      <div class="card">
-        <h2 class="card-title">🆘 旅遊資訊速查與緊急聯絡</h2>
-        <div style="font-size:13px;display:grid;gap:6px;">
-          <div><strong>日本警察：</strong><a href="tel:110">110</a></div>
-          <div><strong>消防／救護車：</strong><a href="tel:119">119</a></div>
-          <div><strong>台北駐日經濟文化代表處（急難救助）：</strong><a href="tel:+81-80-1009-7179">+81-80-1009-7179</a></div>
-          <div><strong>餐廳訂位編號（示範）：</strong>房家上野六丁目店 — <code>#BK-20300519</code></div>
-          <div><strong>旅平險保單（示範）：</strong>富邦產險（待填寫保單號碼）</div>
+
+      <details class="flight-acc">
+        <summary>
+          <span>📂 查看其他備選傳統航空（星宇 / 長榮 / 華航）</span>
+          <span>▼</span>
+        </summary>
+        <div class="acc-body">
+          <div class="alt-flight-item">
+            <strong>星宇 JX802（備選）</strong>｜去程 10:10–14:20 (TPE T1 → NRT T2)<br/>
+            成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
+          </div>
+          <div class="alt-flight-item">
+            <strong>長榮 BR184</strong>｜去程 07:55–12:00 (TPE T2 → NRT T1)<br/>
+            成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
+          </div>
+          <div class="alt-flight-item">
+            <strong>長榮 BR198（備選）</strong>｜去程 08:50–13:15 (TPE T2 → NRT T1)<br/>
+            成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
+          </div>
+          <div class="alt-flight-item">
+            <strong>華航 CI100</strong>｜去程 09:30–13:30 (TPE T2 → NRT T2)<br/>
+            成人預估：約 NT$15,300｜兒童：NT$11,000–13,000
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 2. 每日行程 -->
+  <section id="tab-itinerary" class="tab-panel">
+    <div class="day-pills" id="dayPills"></div>
+    <div class="daily-sticky" id="dailySticky"></div>
+
+    <!-- Day 2 專屬：迪士尼拆單小幫手 -->
+    <div class="helper-box" id="disneyHelperCard" style="display:none;">
+      <div class="helper-box-title">🎫 12人迪士尼搶票與拆單速查（Day 2）</div>
+      <div>門票單筆上限 <strong>10 張</strong>，12 人需拆 <strong>2 個帳號同時購票</strong>，入園後再用 App 綁定全團買 DPA 與點餐。</div>
+      <div class="helper-grid">
+        <div class="helper-subcard">
+          <strong>帳號 A（主帳號）</strong><br/>
+          成人 6 位 ＋ 兒童 1 位 (6歲)<br/>
+          共 7 張（或上限 10 張）
+        </div>
+        <div class="helper-subcard">
+          <strong>帳號 B（副帳號）</strong><br/>
+          成人 4 位 ＋ 幼兒 1 位 (4歲)<br/>
+          共 5 張（4歲起需兒童票）
         </div>
       </div>
-      <div class="card">
-        <h2 class="card-title">💰 總支出彙整 <span class="demo-badge">示範資料・可編輯</span></h2>
-        <p style="font-size:11.5px;color:var(--muted);margin:0 0 8px;">含已付/預估項目與「每日行程」中新增的日圓花費，會自動同步。</p>
-        <div class="input-row">
-          <input type="text" id="budgetNameInput" class="flex-1" placeholder="項目（如：包車尾款）" />
-          <input type="number" id="budgetAmtInput" style="width:110px;" placeholder="台幣 NT$" />
-          <button class="btn-pill primary" id="addBudgetBtn">＋ 新增</button>
-        </div>
-        <div id="budgetList"></div>
-        <div style="margin-top:10px;padding-top:8px;border-top:2px solid var(--border);font-size:15px;font-weight:900;color:var(--dragonfly-dark);display:flex;justify-content:space-between;" id="grandTotalRow"></div>
+      <div style="margin-top:6px;font-size:11px;color:var(--muted);">
+        ※ 交通票種：4歲11個月幼兒搭 JR/地鐵<strong>免費</strong>；6歲兒童<strong>半價</strong>。
       </div>
-    </section>
+    </div>
 
-    <!-- 5. 願望清單 -->
-    <section id="tab-wishlist" class="tab-panel">
-      <div class="card">
-        <h2 class="card-title">➕ 新增願望項目</h2>
-        <div class="input-row">
-          <input type="text" id="wishName" class="flex-1" placeholder="地點 / 美食 / 商店名稱" />
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <div class="mode-toggle" id="planModeToggle">
+        <button data-mode="sunny" class="active">☀️ 晴天行程</button>
+        <button data-mode="rainy">☔ 雨天替代</button>
+      </div>
+      <span style="font-size:11.5px;font-weight:700;color:var(--muted);" id="dayProgressTxt">已完成 0/0</span>
+    </div>
+    <div id="timelineContainer"></div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2 class="card-title">💴 當日花費紀錄（公費／自費）</h2>
+      <div class="input-row" style="align-items:center;">
+        <label style="font-size:12px;font-weight:700;">匯率 1 JPY ≈</label>
+        <input type="number" step="0.0001" id="fxRateInput" style="width:92px;" />
+        <span style="font-size:12px;font-weight:700;">TWD</span>
+        <button type="button" class="mini-btn" id="fxAutoBtn" title="切換回每日自動抓取最新匯率">🔄 自動更新</button>
+      </div>
+      <div class="fx-status">
+        <span id="fxStatusTxt">預設參考匯率 0.2048 (2026-12-23)</span>
+      </div>
+      <div class="input-row">
+        <select id="expFundType" style="width:105px;">
+          <option value="public">💰 公費</option>
+          <option value="private">🧾 自費</option>
+        </select>
+        <input type="text" id="expGroupNote" class="flex-1" placeholder="付款人/組別（例：大房、爸媽組）" />
+      </div>
+      <div class="input-row">
+        <input type="text" id="expTitleInput" class="flex-1" placeholder="項目名稱（如：太昌園燒肉、藥妝）" />
+        <input type="number" id="expJpyInput" style="width:105px;" placeholder="日圓 ¥" />
+        <button class="btn-pill primary" id="addExpBtn">＋ 新增</button>
+      </div>
+      <div id="dailyExpList"></div>
+      <div style="margin-top:8px;font-size:12.5px;font-weight:900;color:var(--dragonfly-dark);text-align:right;" id="dailyExpTotal"></div>
+    </div>
+  </section>
+
+  <!-- 3. 準備清單 -->
+  <section id="tab-prep" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">✅ 準備進度 <span id="prepPct" class="demo-badge">0%</span></h2>
+      <div style="font-size:12.5px;font-weight:700;color:var(--muted);" id="prepCountTxt">已完成 0 / 0 項</div>
+      <div class="progress-track"><div class="progress-fill" id="prepFill"></div></div>
+      <button class="btn-pill primary" id="exportIcsBtn" style="width:100%;justify-content:center;padding:9px;">
+        📅 加入手機提醒（匯出 .ics 行事曆檔）
+      </button>
+    </div>
+
+    <div class="helper-box">
+      <div class="helper-box-title">🎫 12人同行重要提醒</div>
+      <div style="font-size:12px;">
+        • <strong>迪士尼門票</strong>：入園前 2 個月開賣，單筆上限 10 張，請拆 <strong>2 個帳號</strong> 同時購票。<br/>
+        • <strong>交通 IC 卡</strong>：4歲幼兒搭 JR/地鐵免費；6歲兒童購半價兒童卡。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📋 行前預約與待辦</h2>
+      <div class="input-row">
+        <input type="text" id="todoInput" class="flex-1" placeholder="新增行前待辦…" />
+        <button class="btn-pill primary" id="addTodoBtn">＋ 新增</button>
+      </div>
+      <div id="todoList"></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">🧳 行李準備</h2>
+      <div class="input-row">
+        <input type="text" id="packInput" class="flex-1" placeholder="新增行李項目…" />
+        <button class="btn-pill primary" id="addPackBtn">＋ 新增</button>
+      </div>
+      <div id="packList"></div>
+    </div>
+  </section>
+
+  <!-- 4. 實用資訊 -->
+  <section id="tab-info" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">🏨 住宿資訊 <span class="demo-badge">連住4晚</span></h2>
+      <div id="hotelList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">💰 總支出彙整（低／高標預算對照）</h2>
+      <div class="budget-meter">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;">
+          <span>目前累計：<span id="meterCurrentTxt">NT$0</span></span>
+          <span id="meterStatusBadge" style="color:var(--dragonfly);">低標內 ✅</span>
         </div>
-        <div class="input-row">
-          <select id="wishCat">
-            <option value="sight">景點</option>
-            <option value="food">美食</option>
-            <option value="shop">購物</option>
-          </select>
-          <select id="wishArea">
-            <option value="上野">上野</option>
-            <option value="銀座">銀座</option>
-            <option value="淺草／晴空塔">淺草／晴空塔</option>
-            <option value="舞濱／迪士尼">舞濱／迪士尼</option>
-            <option value="東京車站">東京車站</option>
-          </select>
+        <div class="budget-track">
+          <div class="budget-fill" id="budgetFill" style="width:0%;"></div>
+          <!-- 低標約佔高標之 75% (365557 / 486890) -->
+          <div class="budget-marker" style="left:75.1%;" title="低標 NT$365,557"></div>
         </div>
-        <div class="input-row">
-          <input type="text" id="wishNote" class="flex-1" placeholder="備註（招牌菜、推薦商品等）" />
+        <div class="budget-legend">
+          <span>NT$0</span>
+          <span>低標 NT$365,557</span>
+          <span>高標 NT$486,890</span>
         </div>
-        <div class="input-row">
-          <input type="url" id="wishMap" class="flex-1" placeholder="自訂 Google 地圖連結（選填）" />
-          <button class="btn-pill primary" id="saveWishBtn">儲存</button>
+        <div style="margin-top:8px;font-size:11.5px;color:var(--dragonfly-dark);font-weight:700;text-align:center;" id="perPersonAvgTxt">
+          平均每人分攤：NT$0（以 12 人計算）
         </div>
       </div>
-      <div class="chip-row" id="wishCatChips">
-        <button class="chip active" data-cat="all">全部</button>
-        <button class="chip" data-cat="sight">景點</button>
-        <button class="chip" data-cat="food">美食</button>
-        <button class="chip" data-cat="shop">購物</button>
+
+      <p style="font-size:11.5px;color:var(--muted);margin:0 0 8px;">已匯入 Google Sheet 預估固定項目（台幣），並自動加總「每日行程」中所有<strong>公費</strong>日圓花費。</p>
+      <div class="input-row">
+        <input type="text" id="budgetNameInput" class="flex-1" placeholder="項目（如：包車尾款）" />
+        <input type="number" id="budgetAmtInput" style="width:110px;" placeholder="台幣 NT$" />
+        <button class="btn-pill primary" id="addBudgetBtn">＋ 新增</button>
       </div>
-      <div class="chip-row" id="wishAreaChips"></div>
-      <div id="wishListContainer"></div>
-    </section>
-  </div>
+      <div id="budgetList"></div>
+      <div style="margin-top:10px;padding-top:8px;border-top:2px solid var(--border);font-size:15px;font-weight:900;color:var(--dragonfly-dark);display:flex;justify-content:space-between;" id="grandTotalRow"></div>
+    </div>
 
-  <!-- Fixed Bottom Main Nav -->
-  <nav class="main-nav" aria-label="主選單">
-    <button class="nav-btn active" data-tab="overview">
-      <span class="nav-ico" aria-hidden="true">🏰</span>
-      <span>總覽</span>
-    </button>
-    <button class="nav-btn" data-tab="itinerary">
-      <span class="nav-ico" aria-hidden="true">🎈</span>
-      <span>行程</span>
-    </button>
-    <button class="nav-btn" data-tab="prep">
-      <span class="nav-ico" aria-hidden="true">🎒</span>
-      <span>清單</span>
-    </button>
-    <button class="nav-btn" data-tab="info">
-      <span class="nav-ico" aria-hidden="true">🧭</span>
-      <span>資訊</span>
-    </button>
-    <button class="nav-btn" data-tab="wishlist">
-      <span class="nav-ico" aria-hidden="true">🌟</span>
-      <span>願望</span>
-    </button>
-  </nav>
+    <div class="card">
+      <h2 class="card-title">🎁 伴手禮推薦與退稅提醒</h2>
+      <p style="font-size:12.5px;margin:0 0 8px;"><strong>退稅重點：</strong>單店當日消費滿 5,000 日圓（未稅）即可辦理免稅，請隨身攜帶護照正本；消耗品封袋後於日本境內不可拆封。</p>
+      <div style="font-size:12.5px;display:grid;gap:8px;">
+        <div><strong>• 上野 / 御徒町：</strong>阿美橫丁、二木之菓子零食、唐吉訶德御徒町店、多慶屋、PARCO_ya。</div>
+        <div><strong>• 銀座 / 有樂町：</strong>銀座 LOFT（1–5樓，3樓退稅）、UNIQLO TOKYO、GU 旗艦店。</div>
+        <div><strong>• 淺草 / 晴空塔：</strong>晴空塔 LOFT、東京香蕉、寶可夢中心、淺草雷門周邊伴手禮。</div>
+      </div>
+    </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    <div class="card">
+      <h2 class="card-title">🆘 旅遊資訊速查與緊急聯絡</h2>
+      <div style="font-size:13px;display:grid;gap:6px;">
+        <div><strong>日本警察：</strong><a href="tel:110">110</a> ｜ <strong>消防／救護車：</strong><a href="tel:119">119</a></div>
+        <div><strong>台北駐日代表處（急難救助）：</strong><a href="tel:+81-80-1009-7179">+81-80-1009-7179</a></div>
+        <div><strong>餐廳預約提醒：</strong>太昌園燒肉、肉屋之台所和牛（上野公園前店）、溫野菜淺草店（建議提前 2–4 週訂位）</div>
+      </div>
+    </div>
+  </section>
 
-    // =========================================================================
-    // ★ Firebase firebaseConfig（已保留您填寫的設定）
-    // =========================================================================
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyByCbZgY1GOlFlQZ0dpFOlPjd5aIuu1TfM",
-      authDomain: "tokyo-2030.firebaseapp.com",
-      projectId: "tokyo-2030",
-      storageBucket: "tokyo-2030.firebasestorage.app",
-      messagingSenderId: "951469696647",
-      appId: "1:951469696647:web:231132fa47d1030a653a22",
-      measurementId: "G-LYXH8ZGWX3"
-    };
-    const GROUP_PASSCODE = "2030"; // 群組通行碼（可自行修改）
-    const TRIP_DOC_ID = "tokyo-disney-2030-shared"; // 共同編輯的雲端文件 ID
+  <!-- 5. 願望清單 -->
+  <section id="tab-wishlist" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">➕ 新增願望項目</h2>
+      <div class="input-row">
+        <input type="text" id="wishName" class="flex-1" placeholder="地點 / 美食 / 商店名稱" />
+      </div>
+      <div class="input-row">
+        <select id="wishCat">
+          <option value="sight">景點</option>
+          <option value="food">美食</option>
+          <option value="shop">購物</option>
+        </select>
+        <select id="wishArea">
+          <option value="上野／御徒町">上野／御徒町</option>
+          <option value="舞濱／迪士尼">舞濱／迪士尼</option>
+          <option value="飛鳥山／谷根千">飛鳥山／谷根千</option>
+          <option value="清澄白河／晴空塔／淺草">清澄白河／晴空塔／淺草</option>
+          <option value="銀座">銀座</option>
+        </select>
+      </div>
+      <div class="input-row">
+        <input type="text" id="wishNote" class="flex-1" placeholder="備註（招牌菜、推薦商品等）" />
+      </div>
+      <div class="input-row">
+        <input type="url" id="wishMap" class="flex-1" placeholder="自訂 Google 地圖連結（選填）" />
+        <button class="btn-pill primary" id="saveWishBtn">儲存</button>
+      </div>
+    </div>
+    <div class="chip-row" id="wishCatChips">
+      <button class="chip active" data-cat="all">全部</button>
+      <button class="chip" data-cat="sight">景點</button>
+      <button class="chip" data-cat="food">美食</button>
+      <button class="chip" data-cat="shop">購物</button>
+    </div>
+    <div class="chip-row" id="wishAreaChips"></div>
+    <div id="wishListContainer"></div>
+  </section>
+</div>
 
-    const STORAGE_KEY = "tokyo_disney_2030_v4";
-    const ROLE_KEY = "tokyo_disney_2030_role";
+<!-- 固定底部導覽列 -->
+<nav class="main-nav" aria-label="主導覽">
+  <button type="button" class="nav-btn active" data-tab="overview">
+    <span class="nav-ico">🏠</span><span>總覽</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="itinerary">
+    <span class="nav-ico">🗓️</span><span>行程</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="prep">
+    <span class="nav-ico">✅</span><span>清單</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="info">
+    <span class="nav-ico">💰</span><span>資訊</span>
+  </button>
+  <button type="button" class="nav-btn" data-tab="wishlist">
+    <span class="nav-ico">⭐</span><span>願望</span>
+  </button>
+</nav>
 
-    const HOTELS = [
-      {
-        name: "MIMARU 東京上野稻荷町（主要示範飯店）",
-        address: "東京都台東区東上野5-8-2",
-        station: "東京Metro 銀座線 稻荷町站",
-        walk: "步行約 3 分鐘",
-        checkin: "15:00",
-        checkout: "11:00",
-        bookingNo: "MM-20300519-DEMO",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=MIMARU+Tokyo+Ueno+Inaricho"
-      },
-      {
-        name: "備選：MIMARU 東京上野御徒町 / 上野東金屋酒店",
-        address: "東京都台東区上野周邊",
-        station: "JR 上野站 / 京成上野站",
-        walk: "步行約 3–6 分鐘",
-        checkin: "15:00",
-        checkout: "11:00",
-        bookingNo: "備選名單（尚未預訂）",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Ueno+Station+Tokyo"
-      }
-    ];
+<script type="module">
+/* =========================================================
+   1. Firebase 初始化（已整合您的 firebaseConfig）
+   ========================================================= */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const DEFAULT_DAYS = [
-      {
-        day: 1, date: "5/19", week: "日", iso: "2030-05-19",
-        wx: { icon: "☀️", high: 23, low: 16, rain: 10, outfit: "薄長袖或短袖搭配輕薄外套，好走運動鞋" },
-        hotel: HOTELS[0],
-        rainPlan: "若下雨可於飯店寄放行李後，轉往多慶屋與上野 0101 百貨室內逛街、用餐。",
-        items: [
-          { id: "d1-1", time: "14:30", cat: "hotel", name: "抵達上野飯店 Check-in、放行李", transit: "成田機場搭 Skyliner 直達京成上野（約 41 分）或預約 10 人座包車接機", duration: "1 小時", note: "若早班機抵達，可先寄放行李後直接去吃午餐", mapQuery: "MIMARU Tokyo Ueno Inaricho" },
-          { id: "d1-2", time: "15:30", cat: "shop", name: "阿美橫丁 ＆ 上野御徒町逛街", transit: "步行約 8–10 分鐘（約 650m）", duration: "2.5 小時", note: "藥妝採買、UNIQLO/GU、多慶屋。推薦商品：日本藥妝、零食；滿 5,000 日圓可退稅。", mapQuery: "Ameyoko Shopping District Ueno" },
-          { id: "d1-3", time: "18:00", cat: "food", name: "晚餐：燒肉 Like / 叙々苑 / 房家（上野六丁目店）", transit: "步行約 5 分鐘（約 350m）", duration: "1.5–2 小時", note: "料理：和牛燒肉｜預算：¥3,500–6,000/人｜訂位：10 人建議出發前 1 個月預約包廂或分兩桌。", mapQuery: "Bouya Ueno Rokuchome" },
-          { id: "d1-4", time: "20:00", cat: "shop", name: "唐吉訶德 上野店 採買零食與伴手禮", transit: "步行約 6 分鐘（約 450m）", duration: "1 小時", note: "24 小時營業（以現場公告為準），提供免稅櫃台，買完直接走回飯店放戰利品。", mapQuery: "Don Quijote Ueno" }
-        ]
-      },
-      {
-        day: 2, date: "5/20", week: "一", iso: "2030-05-20",
-        wx: { icon: "🌤️", high: 22, low: 15, rain: 20, outfit: "輕便好活動親子穿搭，帶薄外套備晚間看遊行" },
-        hotel: HOTELS[0],
-        rainPlan: "雨天優先排室內設施：美女與野獸、小小世界、幽靈公館、怪獸電力公司，並準備輕便雨衣。",
-        items: [
-          { id: "d2-1", time: "08:45", cat: "hotel", name: "飯店出發前往東京迪士尼樂園", transit: "預約 10 人座包車直達（約 30–40 分鐘）", duration: "約 40 分鐘", note: "10 人分攤包車費划算，免去早高峰擠電車與轉乘", mapQuery: "Tokyo Disneyland" },
-          { id: "d2-2", time: "09:30", cat: "sight", must: true, name: "東京迪士尼樂園（Land）全日暢玩", transit: "園區內步行", duration: "全日（至 20:30）", note: "必玩：美女與野獸、怪獸電力公司、幽靈公館、小小世界、巴斯光年。善用 App 抽免費預約券並可租推車。", mapQuery: "Tokyo Disneyland" },
-          { id: "d2-3", time: "12:30", cat: "food", name: "午餐：園區內餐廳", transit: "園區內步行", duration: "1 小時", note: "避開 12:00–13:00 尖峰；善用迪士尼 App Mobile Order 行動點餐免排隊。預算：¥1,500–2,500/人", mapQuery: "Tokyo Disneyland" },
-          { id: "d2-4", time: "18:00", cat: "food", name: "晚餐：園區內用餐 ＆ 等待夜間遊行《電子大遊行》", transit: "園區內步行", duration: "2 小時", note: "記得帶野餐墊，提早 30 分鐘卡位看遊行", mapQuery: "Tokyo Disneyland" },
-          { id: "d2-5", time: "20:30", cat: "hotel", name: "集合返回上野飯店", transit: "預約包車接送直達飯店門口（約 40 分鐘）", duration: "約 40 分鐘", note: "孩子若睡著可直接上車休息", mapQuery: "MIMARU Tokyo Ueno Inaricho" }
-        ]
-      },
-      {
-        day: 3, date: "5/21", week: "二", iso: "2030-05-21",
-        wx: { icon: "☀️", high: 24, low: 17, rain: 10, outfit: "透氣上衣與遮陽帽，銀座百貨內冷氣較強可帶開襟衫" },
-        hotel: HOTELS[0],
-        rainPlan: "雨天將上野公園改為室內「東京車站一番街（寶可夢中心、吉伊卡哇）」或銀座百貨連通道逛街。",
-        items: [
-          { id: "d3-1", time: "09:30", cat: "hotel", name: "飯店出發前往上野公園", transit: "步行約 10 分鐘（約 750m）", duration: "10 分鐘", note: "輕鬆出門，不用趕時間", mapQuery: "Ueno Park" },
-          { id: "d3-2", time: "09:45", cat: "sight", must: true, name: "上野恩賜公園 ＆ 上野動物園（視體力選一）", transit: "園區步行", duration: "2 小時", note: "適合小孩放電、大人拍親子團體照，推車與長輩走起來舒適", mapQuery: "Ueno Zoo" },
-          { id: "d3-3", time: "12:00", cat: "food", name: "午餐：しゃぶ葉 上野店 或 溫野菜", transit: "步行約 8 分鐘（或 JR/銀座線往銀座）", duration: "1.5 小時", note: "料理：平價吃到飽火鍋／涮涮鍋｜預算：¥2,200–3,500/人｜訂位：適合 10 人大家庭，建議先預約。", mapQuery: "Shabu-Yo Ueno" },
-          { id: "d3-4", time: "14:00", cat: "shop", must: true, name: "銀座 ＆ 有樂町逛街（LOFT / UNIQLO / GU 旗艦店）", transit: "Metro 銀座線（上野 → 銀座，約 12 分鐘免轉車）", duration: "3 小時", note: "三間旗艦店步行 5 分鐘內可達；提供退稅服務。累了可去日比谷公園休息。", mapQuery: "Ginza LOFT" },
-          { id: "d3-5", time: "18:00", cat: "food", name: "晚餐：鳥貴族 或 高CP值居酒屋／定食", transit: "步行約 6–10 分鐘（銀座/新橋周邊）", duration: "1.5 小時", note: "料理：串燒居酒屋／定食｜預算：¥2,500–3,500/人｜可分兩桌坐，或改選百貨美食街。", mapQuery: "Torikizoku Ginza" },
-          { id: "d3-6", time: "20:00", cat: "hotel", name: "返回上野飯店", transit: "Metro 銀座線（銀座 → 上野，約 12 分鐘）", duration: "15 分鐘", note: "可在飯店附近超商買宵夜與隔天早餐", mapQuery: "MIMARU Tokyo Ueno Inaricho" }
-        ]
-      },
-      {
-        day: 4, date: "5/22", week: "三", iso: "2030-05-22",
-        wx: { icon: "☁️", high: 21, low: 15, rain: 30, outfit: "薄外套＋好走鞋，晴空塔傍晚風較大" },
-        hotel: HOTELS[0],
-        rainPlan: "雨天縮短仲見世通停留時間，提早前往晴空塔「晴空街道（Solamachi）」與「墨田水族館」全室內行程。",
-        items: [
-          { id: "d4-1", time: "09:30", cat: "hotel", name: "飯店出發前往淺草", transit: "Metro 銀座線（上野 → 淺草，約 5 分鐘）", duration: "15 分鐘", note: "9:30 抵達人潮較少，適合拍雷門大合照", mapQuery: "Kaminarimon Asakusa" },
-          { id: "d4-2", time: "09:45", cat: "sight", must: true, name: "淺草寺、雷門 ＆ 仲見世通", transit: "步行", duration: "2 小時", note: "10 人若想體驗和服拍照，記得提前預約", mapQuery: "Senso-ji Temple" },
-          { id: "d4-3", time: "12:00", cat: "food", name: "午餐：淺草今半 / 文字燒 / 薩莉亞・大戶屋", transit: "步行約 5–8 分鐘", duration: "1.5 小時", note: "依預算選擇壽喜燒、文字燒或連鎖家庭餐廳。預算：¥1,200–5,000/人", mapQuery: "Asakusa Imahan" },
-          { id: "d4-4", time: "14:00", cat: "sight", must: true, name: "東京晴空塔 ＆ 晴空街道（Solamachi）、墨田水族館", transit: "東武晴空塔線（淺草 → 東京晴空塔，約 3 分鐘）", duration: "3.5 小時", note: "必逛寶可夢中心、橡子共和國、日系服飾；傍晚登塔看夕陽與夜景", mapQuery: "Tokyo Skytree" },
-          { id: "d4-5", time: "18:00", cat: "food", name: "晚餐：晴空街道樓上餐廳（利久牛舌／敘敘苑／迴轉壽司）", transit: "館內步行", duration: "1.5 小時", note: "吃完直接下樓搭車，免再移動", mapQuery: "Tokyo Solamachi" },
-          { id: "d4-6", time: "20:00", cat: "hotel", name: "返回上野飯店（整理行李）", transit: "叫 2–3 台計程車回上野（約 15 分鐘）或 Metro 半藏門/淺草線", duration: "20 分鐘", note: "10 人叫計程車回上野非常近且省力", mapQuery: "MIMARU Tokyo Ueno Inaricho" }
-        ]
-      },
-      {
-        day: 5, date: "5/23", week: "四", iso: "2030-05-23",
-        wx: { icon: "☀️", high: 23, low: 16, rain: 15, outfit: "輕鬆搭機服裝，隨身攜帶護照與行動電源" },
-        hotel: HOTELS[0],
-        rainPlan: "雨天直接到上野 0101 百貨與車站地下街補齊伴手禮，再提早前往成田機場免稅店採買。",
-        items: [
-          { id: "d5-1", time: "09:30", cat: "hotel", name: "退房（行李寄放飯店櫃台）", transit: "飯店大廳", duration: "30 分鐘", note: "確認護照、充電器與退稅品都收妥", mapQuery: "MIMARU Tokyo Ueno Inaricho" },
-          { id: "d5-2", time: "10:00", cat: "shop", name: "上野最後補貨 ＆ 自由活動", transit: "步行約 8–10 分鐘", duration: "2 小時", note: "阿美橫丁、0101百貨、Uniqlo 補齊藥妝、衣服、日本零食", mapQuery: "Ueno Marui 0101" },
-          { id: "d5-3", time: "12:00", cat: "food", name: "午餐：一蘭拉麵／迴轉壽司／日高屋（上野周邊）", transit: "步行約 5 分鐘", duration: "1.5 小時", note: "料理：拉麵／壽司｜預算：¥1,000–2,000/人", mapQuery: "Ichiran Atre Ueno" },
-          { id: "d5-4", time: "13:30", cat: "hotel", name: "回飯店拿行李，出發前往成田機場", transit: "Skyliner（京成上野 → 成田機場，約 41 分鐘）或預約包車送機", duration: "約 1 小時", note: "建議起飛前 2.5–3 小時抵達機場辦理 10 人登機與託運", mapQuery: "Narita International Airport" }
-        ]
-      }
-    ];
+const firebaseConfig = {
+  apiKey: "AIzaSyByCbZgY1GOlFlQZ0dpFOlPjd5aIuu1TfM",
+  authDomain: "tokyo-2030.firebaseapp.com",
+  projectId: "tokyo-2030",
+  storageBucket: "tokyo-2030.firebasestorage.app",
+  messagingSenderId: "951469696647",
+  appId: "1:951469696647:web:231132fa47d1030a653a22",
+  measurementId: "G-LYXH8ZGWX3"
+};
 
-    const DEFAULT_STATE = {
-      fxRate: 0.215,
-      fxRateManual: false,
-      fxRateDate: "",
-      doneItems: {},
-      dailyExpenses: { 1: [], 2: [], 3: [], 4: [], 5: [] },
-      days: DEFAULT_DAYS,
-      prepTodo: [
-        { id: "t1", text: "確認 10 人護照效期超過 6 個月", done: false },
-        { id: "t2", text: "預約迪士尼包車與機場接送（10人座）", done: false },
-        { id: "t3", text: "購買東京迪士尼樂園門票並綁定 App", done: false },
-        { id: "t4", text: "提前 1 個月預約燒肉／火鍋 10 人座位", done: false },
-        { id: "t5", text: "投保旅平險＋不便險與填寫 Visit Japan Web", done: false }
-      ],
-      prepPack: [
-        { id: "p1", text: "護照正本、信用卡、日幣現金", done: false },
-        { id: "p2", text: "網卡 / eSIM、行動電源（含充電線）", done: false },
-        { id: "p3", text: "野餐墊（看迪士尼夜間遊行必備）", done: false },
-        { id: "p4", text: "折疊傘、輕便雨衣、常備藥品", done: false },
-        { id: "p5", text: "小孩換洗衣物、薄外套、水壺", done: false }
-      ],
-      budgets: [
-        { id: "b1", name: "機票預估（示範・10人）", amount: 130000 },
-        { id: "b2", name: "住宿預估（示範・4晚）", amount: 88000 },
-        { id: "b3", name: "迪士尼門票預估（示範・8大2小）", amount: 22000 },
-        { id: "b4", name: "包車接送預估（示範・機場＋迪士尼）", amount: 26000 }
-      ],
-      wishlist: [
-        { id: "w1", name: "東京車站一番街（寶可夢中心、吉伊卡哇）", cat: "shop", area: "東京車站", note: "Day 3 備選室內景點", mapUrl: "" },
-        { id: "w2", name: "隅田公園", cat: "sight", area: "淺草／晴空塔", note: "Day 4 備選，可遠眺晴空塔拍照", mapUrl: "" },
-        { id: "w3", name: "伊克斯皮兒莉（IKSPIARI）", cat: "shop", area: "舞濱／迪士尼", note: "Day 2 備選購物美食商場", mapUrl: "" }
-      ]
-    };
+let db = null;
+let tripDocRef = null;
+let cloudEnabled = false;
+try {
+  const app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+  tripDocRef = doc(db, "trips", "tokyo-2030-family");
+  cloudEnabled = true;
+} catch (err) {
+  console.warn("Firebase 初始化失敗，切換至本機模式", err);
+}
 
-    let activeTab = "overview";
-    let activeDay = 1;
-    let planMode = "sunny";
-    let currentRole = localStorage.getItem(ROLE_KEY) || "";
-    let state = loadLocalState();
-    let editingWishId = null;
-    let wishFilterCat = "all";
-    let wishFilterArea = "all";
-    let db = null;
-    let tripDocRef = null;
-    let isRemoteUpdating = false;
+/* =========================================================
+   2. 預設資料（完全對齊 Google Sheet 2030/5/13–5/17 10大2小）
+   ========================================================= */
+const TRIP_START = new Date("2030-05-13T08:25:00+08:00");
+const LOW_BUDGET_TWD = 365557;
+const HIGH_BUDGET_TWD = 486890;
+const TOTAL_PEOPLE = 12;
+const DEFAULT_FX_RATE = 0.2048;
 
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        return Object.assign(structuredClone(DEFAULT_STATE), JSON.parse(raw));
-      } catch (e) {
-        return structuredClone(DEFAULT_STATE);
-      }
-    }
+const DAYS_META = [
+  { id: "d1", num: "D1", date: "5/13", wk: "一", title: "抵達東京・上野御徒町入住與下町夜購", stay: "MIMARU 東京 上野御徒町" },
+  { id: "d2", num: "D2", date: "5/14", wk: "二", title: "東京迪士尼樂園（Land）夢幻全日遊", stay: "MIMARU 東京 上野御徒町" },
+  { id: "d3", num: "D3", date: "5/15", wk: "三", title: "飛鳥山公園單軌車・谷根千懷舊散步", stay: "MIMARU 東京 上野御徒町" },
+  { id: "d4", num: "D4", date: "5/16", wk: "四", title: "清澄庭園・晴空塔水邊街・溫野菜淺草", stay: "MIMARU 東京 上野御徒町" },
+  { id: "d5", num: "D5", date: "5/17", wk: "五", title: "銀座日系服飾・LOFT旗艦店最後衝刺 → 返台", stay: "返抵溫暖的家" }
+];
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (tripDocRef && !isRemoteUpdating) {
-        setDoc(tripDocRef, {
-          ...state,
-          updatedBy: currentRole || "未知成員",
-          updatedAt: Date.now()
-        }).catch(err => console.warn("雲端同步失敗，已暫存於本機", err));
-      }
-    }
+const ITINERARY_DATA = {
+  d1: {
+    sunny: [
+      { id: "d1-1", time: "08:25-12:35", cat: "sight", must: true, name: "星宇 JX800（桃園T1 → 成田T2）", detail: "直飛約4h10m，建議提前2.5–3小時抵桃園機場報到；12人建議提前線上劃位。" },
+      { id: "d1-2", time: "12:35-15:00", cat: "hotel", must: false, name: "前往 MIMARU 東京 上野御徒町", detail: "Skyliner 至京成上野步行8分（約55分）或預約2台大型包車直達（最推薦）。15:00 Check-in。" },
+      { id: "d1-3", time: "15:30-16:45", cat: "shop", must: false, name: "阿美橫町商店街散步與藥妝採買", detail: "飯店步行約5分鐘，推車友善，先列清單比價購買日常藥妝。", map: "https://maps.google.com/?q=上野阿美橫町" },
+      { id: "d1-4", time: "17:00-18:45", cat: "food", must: true, name: "晚餐：燒肉上野太昌園 本店", detail: "（備選：燒肉房家 上野六丁目店）88席含包廂歡迎兒童，務必提前2–4週預約。", map: "https://maps.google.com/?q=燒肉上野太昌園+本店" },
+      { id: "d1-5", time: "19:00-20:15", cat: "shop", must: false, name: "唐吉訶德 御徒町店採買", detail: "營業09:00–01:00；帶小孩家庭可先回飯店休息，大人分批採買。", map: "https://maps.google.com/?q=唐吉訶德+御徒町店" }
+    ],
+    rainy: [
+      { id: "d1-r1", time: "08:25-15:00", cat: "hotel", must: true, name: "抵達並直奔 MIMARU 入住休息", detail: "雨天強烈建議使用機場包車直達飯店，減少推車與行李淋濕。" },
+      { id: "d1-r2", time: "15:30-16:45", cat: "shop", must: false, name: "PARCO_ya 上野／多慶屋室內逛街", detail: "室內商場與免稅超市避雨採買。", map: "https://maps.google.com/?q=PARCO_ya上野" },
+      { id: "d1-r3", time: "17:00-20:15", cat: "food", must: true, name: "燒肉上野太昌園 → 唐吉訶德", detail: "晚餐後視雨勢短程步行至唐吉訶德御徒町店採買。" }
+    ]
+  },
+  d2: {
+    sunny: [
+      { id: "d2-1", time: "08:15-09:00", cat: "sight", must: false, name: "上野御徒町 → 舞濱站", detail: "日比谷線（仲御徒町→八丁堀）轉 JR京葉線（→舞濱）約31–45分，或搭3台計程車約30分。" },
+      { id: "d2-2", time: "09:00-12:15", cat: "sight", must: true, name: "東京迪士尼樂園（Land）上午遊玩", detail: "09:00–21:00；入園後用 App 購買 DPA（每項約¥1,000–2,500），並預約抽籤秀。", map: "https://maps.google.com/?q=東京迪士尼樂園" },
+      { id: "d2-3", time: "12:15-13:15", cat: "food", must: false, name: "午餐：園內親子友善餐廳", detail: "建議分 2–3 小組行動，避開13:00尖峰並優先使用 App Mobile Order 點餐。" },
+      { id: "d2-4", time: "13:15-17:00", cat: "sight", must: true, name: "下午遊園、日間遊行、灰姑娘城堡", detail: "小孩累了可安排室內設施或旋轉木馬緩衝體力。" },
+      { id: "d2-5", time: "17:00-18:30", cat: "food", must: false, name: "晚餐：園內或 IKSPIARI 商場", detail: "12人若想同聚，舞濱站旁的 IKSPIARI 選擇較多。", map: "https://maps.google.com/?q=IKSPIARI" },
+      { id: "d2-6", time: "18:30-20:45", cat: "sight", must: false, name: "夜間遊行／煙火 → 返回飯店", detail: "小朋友想睡可 19:00 提前離園避人潮；原路線或計程車返回 MIMARU。" }
+    ],
+    rainy: [
+      { id: "d2-r1", time: "09:00-19:00", cat: "sight", must: true, name: "迪士尼雨天室內設施為主", detail: "優先攻略美女與野獸、怪獸電力公司、小熊維尼、小小世界等室內設施，備妥輕便雨衣。" },
+      { id: "d2-r2", time: "17:00-19:30", cat: "food", must: false, name: "IKSPIARI 商場室內晚餐與逛街", detail: "避開戶外雨勢，亦可順逛舞濱站旁 Bon Voyage 旅途愉快商店。" }
+    ]
+  },
+  d3: {
+    sunny: [
+      { id: "d3-1", time: "09:30-09:50", cat: "sight", must: false, name: "御徒町站 → 王子站", detail: "JR 京濱東北線直達（約15分，免轉乘），配合單軌車 10:00 開駛。" },
+      { id: "d3-2", time: "10:00-12:00", cat: "sight", must: true, name: "【私房】飛鳥山公園", detail: "免費蝸牛單軌車 アスカルゴ（10:00–16:00，可推推車）、三層樓城堡遊具、退役列車D51。", map: "https://maps.google.com/?q=飛鳥山公園" },
+      { id: "d3-3", time: "12:15-13:45", cat: "food", must: false, name: "午餐：APRON MARK 或王子站周邊", detail: "園內綠意景觀用餐，視 12 人座位狀況分桌。" },
+      { id: "d3-4", time: "14:00-16:00", cat: "sight", must: false, name: "【私房】谷根千散步（谷中銀座）", detail: "JR至日暮里站步行5分；昭和復古街景、雜貨小店、小孩吃點心。", map: "https://maps.google.com/?q=谷中銀座商店街" },
+      { id: "d3-5", time: "16:30-17:45", cat: "hotel", must: false, name: "回飯店休息放戰利品", detail: "JR山手線/京濱東北線回御徒町（約5分），小孩充電緩衝。" },
+      { id: "d3-6", time: "18:00-20:00", cat: "food", must: true, name: "晚餐：肉屋之台所（上野公園前店）", detail: "A4/A5和牛燒肉吃到飽（營業12:00–15:00、16:00–23:00），務必提前預約。", map: "https://maps.google.com/?q=肉屋の台所+上野公園前店" }
+    ],
+    rainy: [
+      { id: "d3-r1", time: "10:00-12:30", cat: "sight", must: true, name: "【雨天備案】紙之博物館／北區飛鳥山博物館", detail: "位於飛鳥山公園內，室內冷氣與親子展示友善。", map: "https://maps.google.com/?q=紙之博物館+東京" },
+      { id: "d3-r2", time: "14:00-16:30", cat: "shop", must: false, name: "上野丸井／Atre 上野室內逛街", detail: "雨天直接返回上野室內商場，避開谷根千戶外步行。" },
+      { id: "d3-r3", time: "18:00-20:00", cat: "food", must: true, name: "晚餐：肉屋之台所（上野公園前店）", detail: "A4/A5和牛燒肉吃到飽，務必提前預約。" }
+    ]
+  },
+  d4: {
+    sunny: [
+      { id: "d4-1", time: "09:30-11:30", cat: "sight", must: true, name: "【私房】清澄庭園＆下町拍照", detail: "都營大江戶線直達清澄白河站A3出口步行3分。大人¥150、小學生以下免費。", map: "https://maps.google.com/?q=清澄庭園" },
+      { id: "d4-2", time: "11:45-13:15", cat: "food", must: false, name: "午餐：清澄白河深川飯／咖啡廳", detail: "店家較小巧，12人建議分 2–3 小組體驗。" },
+      { id: "d4-3", time: "13:30-17:00", cat: "shop", must: true, name: "晴空塔商店街（含LOFT）＆隅田公園", detail: "半藏門線直達押上（7分）。LOFT營業10:00–21:00，拍晴空塔倒影＋小孩公園放電。", map: "https://maps.google.com/?q=東京晴空塔" },
+      { id: "d4-4", time: "17:30-19:15", cat: "food", must: true, name: "晚餐：しゃぶしゃぶ溫野菜 淺草店", detail: "走過隅田川步道橋（約15分）。涮涮鍋吃到飽適合親子大人數，務必提前預約。", map: "https://maps.google.com/?q=溫野菜+淺草店" },
+      { id: "d4-5", time: "19:30-20:15", cat: "sight", must: false, name: "淺草雷門拍夜景 → 返回御徒町", detail: "夜間雷門人少好拍，銀座線直達上野廣小路站（約7分）。", map: "https://maps.google.com/?q=淺草雷門" }
+    ],
+    rainy: [
+      { id: "d4-r1", time: "10:00-12:00", cat: "sight", must: true, name: "【雨天備案】深川江戶資料館", detail: "全室內重現江戶街景，非常適合親子拍照參觀。", map: "https://maps.google.com/?q=深川江戶資料館" },
+      { id: "d4-r2", time: "14:00-17:00", cat: "sight", must: true, name: "【雨天備案】墨田水族館＆晴空街道", detail: "晴空塔室內水族館，免淋雨看企鵝與水母。", map: "https://maps.google.com/?q=墨田水族館" },
+      { id: "d4-r3", time: "17:30-19:30", cat: "food", must: true, name: "晚餐：溫野菜 淺草店", detail: "可改搭計程車或地鐵前往淺草站，避免走步道橋淋雨。" }
+    ]
+  },
+  d5: {
+    sunny: [
+      { id: "d5-1", time: "09:30-10:00", cat: "hotel", must: false, name: "退房並於飯店寄放行李", detail: "MIMARU 大廳寄放（退房11:00），確認免稅單與護照皆在身上。" },
+      { id: "d5-2", time: "10:00-11:00", cat: "shop", must: false, name: "銀座 UNIQLO TOKYO／GU 旗艦店", detail: "銀座線直達約12分，多數旗艦店 10:00–11:00 開門。", map: "https://maps.google.com/?q=UNIQLO+TOKYO+銀座" },
+      { id: "d5-3", time: "11:00-12:30", cat: "shop", must: true, name: "銀座 LOFT 旗艦店（1–5樓免稅）", detail: "週一～六 11:00–21:00（3樓退稅櫃台）。", map: "https://maps.google.com/?q=銀座LOFT" },
+      { id: "d5-4", time: "12:30-13:45", cat: "food", must: false, name: "午餐：銀座百貨美食街", detail: "多人好入座；若回程選早班機則需提前直奔機場。" },
+      { id: "d5-5", time: "14:00-17:30", cat: "sight", must: true, name: "回飯店領行李 → 成田機場返台", detail: "銀座線回御徒町領行李後，包車直達或 Skyliner（45分）。液體藥妝請務必全數托運。" }
+    ],
+    rainy: [
+      { id: "d5-r1", time: "10:00-13:45", cat: "shop", must: true, name: "銀座地下街連通百貨與 LOFT", detail: "善用銀座地下連通道逛三越/松屋/LOFT與美食街。" },
+      { id: "d5-r2", time: "14:00-17:30", cat: "sight", must: true, name: "領行李 → 前往成田機場返台", detail: "雨天建議預約包車直達機場。" }
+    ]
+  }
+};
 
-    // ===== Auto Daily JPY -> TWD Exchange Rate =====
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
+const HOTELS_DATA = [
+  {
+    name: "MIMARU 東京 上野御徒町",
+    addr: "東京都台東区上野1-17-1",
+    stay: "連住 4 晚（2030/5/13 – 5/17）",
+    traffic: "銀座線「上野廣小路站」A4出口3分；JR「御徒町站」南口4分；京成上野站步行8分",
+    planA: "方案A：3間 4人公寓房（35–38㎡，含廚房與餐桌）｜房費參考 NT$120,000–168,000",
+    planB: "方案B：1間 75㎡ 頂級家庭/忍者房 ＋ 1間 38㎡ 4人房",
+    tax: "東京都住宿稅（2027/4/1起 3%，現場繳納）：約 NT$3,600–5,040",
+    url: "https://mimaruhotels.com/zh/hotel/ueno-okachimachi/"
+  }
+];
 
-    function updateFxStatusUI(extraMsg = "") {
-      const el = document.getElementById("fxStatusTxt");
-      if (!el) return;
-      if (extraMsg) {
-        el.textContent = extraMsg;
-      } else if (state.fxRateManual) {
-        el.textContent = `🔒 已手動鎖定匯率（1 JPY ≈ ${state.fxRate} TWD）`;
-      } else if (state.fxRateDate) {
-        el.textContent = `🌐 自動參考匯率（${state.fxRateDate} 更新）`;
-      } else {
-        el.textContent = `💾 離線預設匯率（1 JPY ≈ ${state.fxRate} TWD）`;
-      }
-    }
+const DEFAULT_STATE = {
+  doneSteps: {},
+  expenses: [],
+  fxRate: DEFAULT_FX_RATE,
+  fxAuto: true,
+  fxUpdatedAt: "2026-12-23（試算表預設）",
+  prep: {
+    todo: [
+      { id: "t1", text: "1. 傳統航空機票開票與劃位（出發前6–9個月，12人相鄰座位）", done: false },
+      { id: "t2", text: "2. 預訂 MIMARU 上野御徒町＋預約嬰兒床/床圍（前6–9個月）", done: false },
+      { id: "t3", text: "3. 購買迪士尼樂園門票（前2個月，單筆上限10張須拆2帳號）", done: false },
+      { id: "t4", text: "4. 預約機場包車接送 去/回程各2台（出發前1–2個月）", done: false },
+      { id: "t5", text: "5. 預約餐廳：太昌園燒肉、肉屋之台所、溫野菜淺草（前2–4週）", done: false },
+      { id: "t6", text: "6. 準備網卡/eSIM 與交通IC卡（4歲免費、6歲兒童半價）", done: false },
+      { id: "t7", text: "7. 填寫 Visit Japan Web 入境審查與海關 QR Code（前1週）", done: false }
+    ],
+    pack: [
+      { id: "p1", text: "護照正本（全團12人確認效期6個月以上）", done: false },
+      { id: "p2", text: "日圓現金、海外高回饋信用卡、行動電源", done: false },
+      { id: "p3", text: "推車、背巾、孩童常備藥與雨衣", done: false },
+      { id: "p4", text: "輕便折疊購物袋與免稅收納袋", done: false }
+    ]
+  },
+  budgetFixed: [
+    { id: "b1", name: "傳統航空來回機票（10大2小，低標預估）", amt: 157000 },
+    { id: "b2", name: "MIMARU 4晚房費（方案A，低標預估）", amt: 120000 },
+    { id: "b3", name: "東京都住宿稅 3%（現場繳納）", amt: 3600 },
+    { id: "b4", name: "迪士尼門票（12張平日預估）", amt: 22446 },
+    { id: "b5", name: "Skyliner／市區電車／庭園門票預估", amt: 16349 }
+  ],
+  wishlist: [
+    { id: "w1", name: "Bon Voyage 旅途愉快", cat: "shop", area: "舞濱／迪士尼", note: "舞濱站旁免門票迪士尼商品店", map: "https://maps.google.com/?q=Bon+Voyage+舞濱" },
+    { id: "w2", name: "銀座伊東屋 Itoya", cat: "shop", area: "銀座", note: "百年文具旗艦店", map: "https://maps.google.com/?q=銀座伊東屋" },
+    { id: "w3", name: "二木之菓子", cat: "shop", area: "上野／御徒町", note: "阿美橫丁零食伴手禮採買", map: "https://maps.google.com/?q=二木之菓子" }
+  ]
+};
 
-    async function fetchDailyFxRate(force = false) {
-      const today = getTodayStr();
-      // 若使用者已手動鎖定且非強制按鈕，則不自動覆蓋
-      if (state.fxRateManual && !force) {
-        updateFxStatusUI();
-        return;
-      }
-      // 同一天已經自動抓過且非強制重新抓取，直接使用快取
-      if (!force && state.fxRateDate === today && state.fxRate > 0) {
-        updateFxStatusUI();
-        return;
-      }
-      updateFxStatusUI("🔄 正在抓取今日最新日圓匯率…");
-      try {
-        const res = await fetch("https://open.er-api.com/v6/latest/JPY");
-        if (!res.ok) throw new Error("FX API error");
-        const data = await res.json();
-        const twd = data?.rates?.TWD;
-        if (!twd || isNaN(twd)) throw new Error("Invalid rate");
-        const rounded = Math.round(twd * 10000) / 10000;
-        state.fxRate = rounded;
-        state.fxRateManual = false;
-        state.fxRateDate = today;
-        saveState();
-        renderDailyExpenses();
-        renderBudgets();
-        updateFxStatusUI(`🌐 今日最新匯率已更新（${today}）`);
-      } catch (e) {
-        console.warn("匯率抓取失敗，使用離線備援值：", e);
-        updateFxStatusUI(
-          state.fxRateDate
-            ? `💾 無法連線，沿用 ${state.fxRateDate} 快取匯率`
-            : `💾 無法連線，使用預設匯率 ${state.fxRate}`
-        );
-      }
-    }
+let state = JSON.parse(localStorage.getItem("tokyo2030_v6_state") || "null") || structuredClone(DEFAULT_STATE);
+let currentRole = localStorage.getItem("tokyo2030_role") || "";
+let currentDay = "d1";
+let planMode = "sunny";
+let wishFilterCat = "all";
+let wishFilterArea = "all";
 
-    // ===== Firebase Initialization =====
-    function initFirebase() {
-      const badge = document.getElementById("syncBadge");
-      const isConfigured = FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
-      if (!isConfigured) {
-        badge.textContent = "💾 離線模式（未填 Config）";
-        badge.className = "status-pill local";
-        return;
-      }
-      try {
-        const app = initializeApp(FIREBASE_CONFIG);
-        db = getFirestore(app);
-        tripDocRef = doc(db, "trips", TRIP_DOC_ID);
-        badge.textContent = "☁️ 連線中…";
-        badge.className = "status-pill cloud";
-
-        onSnapshot(tripDocRef, (snap) => {
-          if (snap.exists()) {
-            const remote = snap.data();
-            isRemoteUpdating = true;
-            state = Object.assign(structuredClone(DEFAULT_STATE), remote);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            renderAll();
-            isRemoteUpdating = false;
-            badge.textContent = `☁️ 已同步${remote.updatedBy ? "・" + remote.updatedBy : ""}`;
-            badge.className = "status-pill cloud";
-          } else {
-            saveState();
-            badge.textContent = "☁️ 雲端已建立";
-          }
-        }, (err) => {
-          console.warn("Firestore 監聽錯誤：", err);
-          badge.textContent = "💾 離線模式（權限/網路）";
-          badge.className = "status-pill local";
-        });
-      } catch (e) {
-        badge.textContent = "💾 離線模式";
-        badge.className = "status-pill local";
-      }
-    }
-
-    // ===== Role Selection Modal =====
-    const roleModal = document.getElementById("roleModal");
-    let tempSelectedRole = currentRole;
-
-    function updateRoleUI() {
-      const btn = document.getElementById("switchRoleBtn");
-      btn.textContent = currentRole ? `👤 ${currentRole}` : "👤 未選擇角色";
-    }
-    function openRoleModal() {
-      tempSelectedRole = currentRole;
-      document.querySelectorAll(".role-btn").forEach(b => b.classList.toggle("selected", b.dataset.role === tempSelectedRole));
-      document.getElementById("customRoleInput").value = "";
-      document.getElementById("passcodeInput").value = currentRole ? GROUP_PASSCODE : "";
-      document.getElementById("roleModalErr").textContent = "";
-      roleModal.classList.add("open");
-    }
-    document.getElementById("switchRoleBtn").addEventListener("click", openRoleModal);
-    document.querySelectorAll(".role-btn").forEach(b => {
-      b.addEventListener("click", () => {
-        tempSelectedRole = b.dataset.role;
-        document.querySelectorAll(".role-btn").forEach(x => x.classList.toggle("selected", x === b));
-      });
+/* =========================================================
+   3. 狀態儲存與雲端同步
+   ========================================================= */
+const syncPill = document.getElementById("syncStatusPill");
+function saveState() {
+  localStorage.setItem("tokyo2030_v6_state", JSON.stringify(state));
+  if (cloudEnabled && tripDocRef) {
+    setDoc(tripDocRef, state, { merge: true }).then(() => {
+      syncPill.textContent = "☁️ Firebase 已同步";
+      syncPill.className = "status-pill cloud";
+    }).catch(() => {
+      syncPill.textContent = "💾 本機儲存（待連線）";
+      syncPill.className = "status-pill local";
     });
-    document.getElementById("confirmRoleBtn").addEventListener("click", () => {
-      const custom = document.getElementById("customRoleInput").value.trim();
-      const pass = document.getElementById("passcodeInput").value.trim();
-      const finalRole = custom || tempSelectedRole;
-      const err = document.getElementById("roleModalErr");
-      if (!finalRole) { err.textContent = "請先點選一個角色或輸入暱稱！"; return; }
-      if (pass !== GROUP_PASSCODE) { err.textContent = "通行碼錯誤（提示：預設 2030）"; return; }
-      currentRole = finalRole;
-      localStorage.setItem(ROLE_KEY, currentRole);
-      updateRoleUI();
-      roleModal.classList.remove("open");
-    });
+  }
+}
+if (cloudEnabled && tripDocRef) {
+  onSnapshot(tripDocRef, (snap) => {
+    if (snap.exists()) {
+      const cloudData = snap.data();
+      state = { ...structuredClone(DEFAULT_STATE), ...cloudData };
+      localStorage.setItem("tokyo2030_v6_state", JSON.stringify(state));
+      renderAll();
+    }
+    syncPill.textContent = "☁️ Firebase 雲端連線中";
+    syncPill.className = "status-pill cloud";
+  }, () => {
+    syncPill.textContent = "💾 本機儲存模式";
+    syncPill.className = "status-pill local";
+  });
+}
 
-    // ===== Navigation =====
-    function switchTab(tabId) {
-      activeTab = tabId;
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+/* =========================================================
+   4. 角色登入視窗
+   ========================================================= */
+const roleModal = document.getElementById("roleModal");
+const currentRolePill = document.getElementById("currentRolePill");
+let selectedRoleTmp = currentRole || "媽媽";
 
-    // ===== Weather =====
-    function setHeroWeather(kind, tempText, rangeText, icon) {
-      document.getElementById("heroIllus").setAttribute("data-weather", kind);
-      document.querySelectorAll(".wx-preview-btns .mini-btn").forEach(b => b.classList.toggle("active", b.dataset.wx === kind));
-      if (icon) document.getElementById("wxIcon").textContent = icon;
-      if (tempText) document.getElementById("wxTemp").textContent = tempText;
-      if (rangeText) document.getElementById("wxRange").textContent = rangeText;
-    }
-    async function fetchTokyoWeather() {
-      try {
-        const url = "https://api.open-meteo.com/v1/forecast?latitude=35.6762&longitude=139.6503&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo";
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("weather err");
-        const data = await res.json();
-        const cur = Math.round(data.current.temperature_2m);
-        const hi = Math.round(data.daily.temperature_2m_max[0]);
-        const lo = Math.round(data.daily.temperature_2m_min[0]);
-        const rain = data.daily.precipitation_probability_max[0] ?? 0;
-        const code = data.current.weather_code;
-        let kind = "sunny", icon = "☀️";
-        if (code >= 51) { kind = "rainy"; icon = "🌧️"; }
-        else if (code >= 2) { kind = "cloudy"; icon = "☁️"; }
-        setHeroWeather(kind, `${cur}°C`, `東京今日 ${lo}–${hi}°C ・ 降雨機率 ${rain}%`, icon);
-      } catch (e) {
-        setHeroWeather("sunny", "21°C", "東京參考 16–23°C ・ 離線預設晴天", "☀️");
-      }
-    }
-    document.querySelectorAll(".wx-preview-btns .mini-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const wx = btn.dataset.wx;
-        const iconMap = { sunny: "☀️", cloudy: "☁️", rainy: "🌧️" };
-        document.getElementById("heroIllus").setAttribute("data-weather", wx);
-        document.getElementById("wxIcon").textContent = iconMap[wx];
-        document.querySelectorAll(".wx-preview-btns .mini-btn").forEach(b => b.classList.toggle("active", b === btn));
-      });
-    });
+function updateRolePill() {
+  currentRolePill.textContent = currentRole ? `👤 ${currentRole}（切換）` : "👤 選擇身分";
+}
+if (!currentRole) roleModal.classList.add("open");
+updateRolePill();
 
-    // ===== Countdown =====
-    function updateCountdown() {
-      const now = new Date();
-      const start = new Date("2030-05-19T08:50:00+08:00");
-      const end = new Date("2030-05-23T17:00:00+08:00");
-      const label = document.querySelector("#countdownBox .countdown-label");
-      const val = document.getElementById("countdownVal");
-      const sub = document.getElementById("countdownSub");
-      if (now < start) {
-        const diffDays = Math.ceil((start - now) / 86400000);
-        label.textContent = "距離出發還有";
-        val.textContent = `${diffDays} 天`;
-        sub.textContent = "2030/5/19 (日) 桃園機場出發";
-      } else if (now <= end) {
-        const dayIdx = Math.min(5, Math.max(1, Math.floor((now - new Date("2030-05-19T00:00:00+09:00")) / 86400000) + 1));
-        const dObj = state.days.find(d => d.day === dayIdx);
-        const nextItem = dObj?.items.find(i => !state.doneItems[i.id]) || dObj?.items[0];
-        label.textContent = "旅程進行中 🎉";
-        val.textContent = `Day ${dayIdx}`;
-        sub.textContent = nextItem ? `下一個行程：${nextItem.time} ${nextItem.name}` : "盡情享受東京之旅！";
-      } else {
-        label.textContent = "美好回憶已收藏";
-        val.textContent = "旅程結束";
-        sub.textContent = "2030/5/19 – 5/23 東京迪士尼親子之旅";
-      }
-    }
+currentRolePill.addEventListener("click", () => roleModal.classList.add("open"));
+document.querySelectorAll(".role-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".role-btn").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    selectedRoleTmp = btn.dataset.role;
+    document.getElementById("customRoleInput").value = "";
+  });
+});
+document.getElementById("confirmRoleBtn").addEventListener("click", () => {
+  const pass = document.getElementById("passcodeInput").value.trim();
+  const custom = document.getElementById("customRoleInput").value.trim();
+  const err = document.getElementById("roleModalErr");
+  if (pass && pass !== "2030") {
+    err.textContent = "通行碼錯誤，預設為 2030";
+    return;
+  }
+  currentRole = custom || selectedRoleTmp;
+  localStorage.setItem("tokyo2030_role", currentRole);
+  updateRolePill();
+  err.textContent = "";
+  roleModal.classList.remove("open");
+});
 
-    // ===== Itinerary =====
-    function catLabel(cat) {
-      return { sight: "景點", food: "美食", shop: "購物", hotel: "飯店/交通" }[cat] || "行程";
+/* =========================================================
+   5. 導覽分頁、倒數計時、天氣與匯率 API
+   ========================================================= */
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+function updateCountdown() {
+  const diff = TRIP_START - new Date();
+  const el = document.getElementById("countdownVal");
+  if (diff <= 0) { el.textContent = "旅程進行中 🎉"; return; }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  el.textContent = `${d} 天 ${h} 小時`;
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+// 天氣預覽切換與即時抓取（Open-Meteo）
+document.querySelectorAll("[data-wx]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById("heroIllus").dataset.weather = btn.dataset.wx;
+    document.querySelectorAll("[data-wx]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+});
+fetch("https://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=139.6917&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo")
+  .then(r => r.json())
+  .then(d => {
+    if (!d.current_weather) return;
+    const t = Math.round(d.current_weather.temperature);
+    const max = Math.round(d.daily.temperature_2m_max[0]);
+    const min = Math.round(d.daily.temperature_2m_min[0]);
+    const code = d.current_weather.weathercode;
+    const icon = code >= 51 ? "🌧️" : code >= 2 ? "⛅" : "☀️";
+    const mode = code >= 51 ? "rainy" : code >= 2 ? "cloudy" : "sunny";
+    document.getElementById("wxIcon").textContent = icon;
+    document.getElementById("wxTemp").textContent = `${t}°C`;
+    document.getElementById("wxRange").textContent = `東京即時 ${min}–${max}°C`;
+    document.getElementById("heroIllus").dataset.weather = mode;
+  }).catch(() => {
+    document.getElementById("wxRange").textContent = "東京 5 月均溫 18–23°C";
+  });
+
+// 匯率自動更新
+function updateFxUI() {
+  document.getElementById("fxRateInput").value = state.fxRate;
+  document.getElementById("fxStatusTxt").textContent = `目前匯率：1 JPY ≈ ${state.fxRate} TWD（${state.fxUpdatedAt}）`;
+}
+async function fetchLiveFx() {
+  try {
+    const res = await fetch("https://api.exchangerate-api.com/v4/latest/JPY");
+    const data = await res.json();
+    if (data && data.rates && data.rates.TWD) {
+      state.fxRate = Number(data.rates.TWD.toFixed(4));
+      state.fxUpdatedAt = `即時更新 ${new Date().toLocaleDateString("zh-TW")}`;
+      saveState();
+      updateFxUI();
+      renderExpenses();
+      renderBudget();
     }
-    function renderDayPills() {
-      document.getElementById("dayPills").innerHTML = state.days.map(d => `
-        <button class="day-pill ${d.day === activeDay ? "active" : ""}" onclick="window.selectDay(${d.day})">
-          <div class="d-num">Day ${d.day}</div>
-          <div class="d-date">${d.date}</div>
-          <div class="d-wk">(${d.week})</div>
-        </button>
-      `).join("");
-    }
-    window.selectDay = (day) => { activeDay = day; renderDayPills(); renderItinerary(); };
-    document.querySelectorAll("#planModeToggle button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        planMode = btn.dataset.mode;
-        document.querySelectorAll("#planModeToggle button").forEach(b => b.classList.toggle("active", b === btn));
-        renderItinerary();
-      });
+  } catch (e) {
+    updateFxUI();
+  }
+}
+document.getElementById("fxRateInput").addEventListener("change", (e) => {
+  const v = parseFloat(e.target.value);
+  if (v > 0) {
+    state.fxRate = v;
+    state.fxAuto = false;
+    state.fxUpdatedAt = "手動設定";
+    saveState();
+    updateFxUI();
+    renderExpenses();
+    renderBudget();
+  }
+});
+document.getElementById("fxAutoBtn").addEventListener("click", () => {
+  state.fxAuto = true;
+  fetchLiveFx();
+});
+if (state.fxAuto) fetchLiveFx();
+
+/* =========================================================
+   6. 每日行程與公費／自費記帳渲染
+   ========================================================= */
+function renderDays() {
+  const pills = document.getElementById("dayPills");
+  pills.innerHTML = DAYS_META.map(d => `
+    <button type="button" class="day-pill ${d.id === currentDay ? "active" : ""}" data-day="${d.id}">
+      <div class="d-num">${d.num}</div>
+      <div class="d-date">${d.date}</div>
+      <div class="d-wk">(${d.wk})</div>
+    </button>
+  `).join("");
+  pills.querySelectorAll(".day-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentDay = btn.dataset.day;
+      renderDays();
+      renderTimeline();
+      renderExpenses();
     });
-    function renderItinerary() {
-      const d = state.days.find(x => x.day === activeDay);
-      if (!d) return;
-      document.getElementById("dailySticky").innerHTML = `
-        <div class="daily-sticky-row">
-          <div><strong>${d.wx.icon} ${d.wx.low}–${d.wx.high}°C</strong> ・ 降雨 ${d.wx.rain}%</div>
-          <div><a href="${d.hotel.mapUrl}" target="_blank" rel="noopener">📍 住宿地圖</a></div>
+  });
+
+  const meta = DAYS_META.find(d => d.id === currentDay);
+  document.getElementById("dailySticky").innerHTML = `
+    <div class="daily-sticky-row">
+      <strong>${meta.num} ${meta.date}(${meta.wk})｜${meta.title}</strong>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:2px;">🏨 ${meta.stay}</div>
+  `;
+  document.getElementById("disneyHelperCard").style.display = currentDay === "d2" ? "block" : "none";
+}
+
+document.querySelectorAll("#planModeToggle button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    planMode = btn.dataset.mode;
+    document.querySelectorAll("#planModeToggle button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTimeline();
+  });
+});
+
+function renderTimeline() {
+  const list = ITINERARY_DATA[currentDay][planMode] || [];
+  const doneCount = list.filter(item => state.doneSteps[item.id]).length;
+  document.getElementById("dayProgressTxt").textContent = `已完成 ${doneCount}/${list.length}`;
+
+  document.getElementById("timelineContainer").innerHTML = list.map((item, idx) => `
+    ${idx > 0 ? `<div class="transit-bar">⬇️ 接續移動</div>` : ""}
+    <div class="tl-item cat-${item.cat} ${state.doneSteps[item.id] ? "done" : ""}">
+      <div class="tl-top">
+        <div>
+          <span class="tl-time">${item.time}</span>
+          ${item.must ? `<span class="tl-tag tl-must">重點</span>` : ""}
         </div>
-        <div style="color:var(--muted);margin-top:2px;">穿搭：${d.wx.outfit}</div>
-        <div style="margin-top:2px;">飯店：<strong>${d.hotel.name}</strong>（${d.hotel.station}）</div>
+        <button type="button" class="mini-btn" onclick="window.toggleStep('${item.id}')">${state.doneSteps[item.id] ? "↩ 取消" : "✔ 完成"}</button>
+      </div>
+      <div class="tl-name">${item.name}</div>
+      <div class="tl-detail">${item.detail}</div>
+      ${item.map ? `<div class="tl-actions"><a href="${item.map}" target="_blank" rel="noopener" class="btn-pill">📍 Google 地圖</a></div>` : ""}
+    </div>
+  `).join("");
+}
+window.toggleStep = (id) => {
+  state.doneSteps[id] = !state.doneSteps[id];
+  saveState();
+  renderTimeline();
+};
+
+function renderExpenses() {
+  const dayList = state.expenses.filter(e => e.day === currentDay);
+  const el = document.getElementById("dailyExpList");
+  if (!dayList.length) {
+    el.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:6px 0;">當日尚未新增花費紀錄。</div>`;
+  } else {
+    el.innerHTML = dayList.map(e => {
+      const twd = Math.round(e.jpy * state.fxRate);
+      const isPub = e.fund !== "private";
+      return `
+        <div class="exp-row">
+          <div>
+            <strong>${e.title}</strong>
+            <span class="fund-tag ${isPub ? "public" : "private"}">${isPub ? "公費" : "自費"}</span>
+            ${e.group ? `<span class="who-tag">${e.group}</span>` : ""}
+            <span class="who-tag">${e.who || "成員"}</span>
+          </div>
+          <div style="text-align:right;">
+            <strong>¥${e.jpy.toLocaleString()}</strong> <span style="font-size:11px;color:var(--muted);">≈NT$${twd.toLocaleString()}</span>
+            <button type="button" class="mini-btn" style="margin-left:4px;" onclick="window.delExp('${e.id}')">✕</button>
+          </div>
+        </div>
       `;
-      const rainNote = planMode === "rainy"
-        ? `<div class="card" style="background:var(--cosmic-light);padding:10px 12px;font-size:12.5px;"><strong>☔ 當日雨天替代方案：</strong>${d.rainPlan}</div>`
-        : "";
-      let doneCount = 0;
-      const html = d.items.map((item, idx) => {
-        const isDone = !!state.doneItems[item.id];
-        if (isDone) doneCount++;
-        const mapHref = item.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery || item.name)}`;
-        const transitHtml = idx > 0 && item.transit
-          ? `<div class="transit-bar">🚃 ${item.transit}</div>`
-          : (idx === 0 && item.transit ? `<div class="transit-bar">✈️/🚃 ${item.transit}</div>` : "");
-        return `
-          ${transitHtml}
-          <div class="tl-item cat-${item.cat} ${isDone ? "done" : ""}" style="animation-delay:${idx * 0.05}s">
-            <div class="tl-top">
-              <div>
-                <span class="tl-time">${item.time}</span>
-                <span class="tl-tag">${catLabel(item.cat)}</span>
-                ${item.must ? `<span class="tl-tag tl-must">必去</span>` : ""}
-              </div>
-              <span style="font-size:11px;font-weight:700;color:var(--muted);">${item.duration || ""}</span>
-            </div>
-            <div class="tl-name">${item.name}</div>
-            ${item.note ? `<div class="tl-detail">${item.note}</div>` : ""}
-            <div class="tl-actions">
-              <button class="btn-pill ${isDone ? "primary" : ""}" onclick="window.toggleDone('${item.id}')">${isDone ? "✓ 已完成" : "○ 標記完成"}</button>
-              <a class="btn-pill" href="${mapHref}" target="_blank" rel="noopener">📍 Google 地圖</a>
-            </div>
-          </div>
-        `;
-      }).join("");
-      document.getElementById("dayProgressTxt").textContent = `已完成 ${doneCount}/${d.items.length}`;
-      document.getElementById("timelineContainer").innerHTML = rainNote + html;
-      renderDailyExpenses();
-    }
-    window.toggleDone = (id) => { state.doneItems[id] = !state.doneItems[id]; saveState(); renderItinerary(); updateCountdown(); };
+    }).join("");
+  }
+  const pubSum = dayList.filter(e => e.fund !== "private").reduce((a, b) => a + b.jpy, 0);
+  const priSum = dayList.filter(e => e.fund === "private").reduce((a, b) => a + b.jpy, 0);
+  document.getElementById("dailyExpTotal").innerHTML = `當日公費：¥${pubSum.toLocaleString()}（≈NT$${Math.round(pubSum * state.fxRate).toLocaleString()}）｜自費：¥${priSum.toLocaleString()}`;
+}
+window.delExp = (id) => {
+  state.expenses = state.expenses.filter(e => e.id !== id);
+  saveState();
+  renderExpenses();
+  renderBudget();
+};
+document.getElementById("addExpBtn").addEventListener("click", () => {
+  const title = document.getElementById("expTitleInput").value.trim();
+  const jpy = parseInt(document.getElementById("expJpyInput").value, 10);
+  const fund = document.getElementById("expFundType").value;
+  const group = document.getElementById("expGroupNote").value.trim();
+  if (!title || !jpy) return;
+  state.expenses.push({ id: "ex" + Date.now(), day: currentDay, title, jpy, fund, group, who: currentRole || "成員" });
+  document.getElementById("expTitleInput").value = "";
+  document.getElementById("expJpyInput").value = "";
+  saveState();
+  renderExpenses();
+  renderBudget();
+});
 
-    // ===== Expenses =====
-    document.getElementById("fxRateInput").addEventListener("change", e => {
-      const v = parseFloat(e.target.value);
-      if (v > 0) {
-        state.fxRate = v;
-        state.fxRateManual = true; // 手動修改後自動鎖定
-        saveState();
-        renderDailyExpenses();
-        renderBudgets();
-        updateFxStatusUI();
-      }
-    });
-    document.getElementById("fxAutoBtn").addEventListener("click", () => {
-      state.fxRateManual = false;
-      fetchDailyFxRate(true);
-    });
-    document.getElementById("addExpBtn").addEventListener("click", () => {
-      const title = document.getElementById("expTitleInput").value.trim();
-      const jpy = parseFloat(document.getElementById("expJpyInput").value);
-      if (!title || isNaN(jpy) || jpy <= 0) return;
-      if (!state.dailyExpenses[activeDay]) state.dailyExpenses[activeDay] = [];
-      state.dailyExpenses[activeDay].push({ id: "e" + Date.now(), title, jpy, by: currentRole || "" });
-      document.getElementById("expTitleInput").value = "";
-      document.getElementById("expJpyInput").value = "";
-      saveState();
-      renderDailyExpenses();
-      renderBudgets();
-    });
-    window.delDailyExp = (day, id) => {
-      state.dailyExpenses[day] = (state.dailyExpenses[day] || []).filter(x => x.id !== id);
-      saveState();
-      renderDailyExpenses();
-      renderBudgets();
-    };
-    function renderDailyExpenses() {
-      document.getElementById("fxRateInput").value = state.fxRate;
-      updateFxStatusUI();
-      const list = state.dailyExpenses[activeDay] || [];
-      let sum = 0;
-      document.getElementById("dailyExpList").innerHTML = list.length
-        ? list.map(x => {
-            sum += x.jpy;
-            return `<div class="exp-row"><span>${x.title}${x.by ? `<span class="who-tag">${x.by}</span>` : ""}</span><span><strong>¥${x.jpy.toLocaleString()}</strong> (≈ NT$${Math.round(x.jpy * state.fxRate).toLocaleString()}) <button class="mini-btn" onclick="window.delDailyExp(${activeDay}, '${x.id}')">✕</button></span></div>`;
-          }).join("")
-        : `<div style="font-size:12px;color:var(--muted);">尚無當日花費紀錄</div>`;
-      document.getElementById("dailyExpTotal").textContent = `當日小計：¥${sum.toLocaleString()}（約 NT$${Math.round(sum * state.fxRate).toLocaleString()}）`;
-    }
+/* =========================================================
+   7. 準備清單與 .ics 匯出
+   ========================================================= */
+function renderPrep() {
+  ["todo", "pack"].forEach(type => {
+    const el = document.getElementById(`${type}List`);
+    el.innerHTML = state.prep[type].map(item => `
+      <div class="chk-item ${item.done ? "done" : ""}">
+        <label class="chk-left">
+          <input type="checkbox" ${item.done ? "checked" : ""} onchange="window.togglePrep('${type}','${item.id}')" />
+          <span>${item.text}</span>
+        </label>
+        <button type="button" class="mini-btn" onclick="window.delPrep('${type}','${item.id}')">✕</button>
+      </div>
+    `).join("");
+  });
+  const all = [...state.prep.todo, ...state.prep.pack];
+  const done = all.filter(i => i.done).length;
+  const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+  document.getElementById("prepPct").textContent = `${pct}%`;
+  document.getElementById("prepCountTxt").textContent = `已完成 ${done} / ${all.length} 項`;
+  document.getElementById("prepFill").style.width = `${pct}%`;
+}
+window.togglePrep = (type, id) => {
+  const item = state.prep[type].find(i => i.id === id);
+  if (item) item.done = !item.done;
+  saveState();
+  renderPrep();
+};
+window.delPrep = (type, id) => {
+  state.prep[type] = state.prep[type].filter(i => i.id !== id);
+  saveState();
+  renderPrep();
+};
+function addPrep(type) {
+  const input = document.getElementById(`${type}Input`);
+  const text = input.value.trim();
+  if (!text) return;
+  state.prep[type].push({ id: type + Date.now(), text, done: false });
+  input.value = "";
+  saveState();
+  renderPrep();
+}
+document.getElementById("addTodoBtn").addEventListener("click", () => addPrep("todo"));
+document.getElementById("addPackBtn").addEventListener("click", () => addPrep("pack"));
 
-    // ===== Prep =====
-    function renderPrep() {
-      const renderList = (arr, type, targetId) => {
-        document.getElementById(targetId).innerHTML = arr.map(it => `
-          <div class="chk-item ${it.done ? "done" : ""}">
-            <label class="chk-left">
-              <input type="checkbox" ${it.done ? "checked" : ""} onchange="window.togglePrep('${type}', '${it.id}')" />
-              <span>${it.text}</span>
-            </label>
-            <button class="mini-btn" onclick="window.delPrep('${type}', '${it.id}')">✕</button>
-          </div>
-        `).join("");
-      };
-      renderList(state.prepTodo, "todo", "todoList");
-      renderList(state.prepPack, "pack", "packList");
-      const all = [...state.prepTodo, ...state.prepPack];
-      const done = all.filter(x => x.done).length;
-      const pct = all.length ? Math.round((done / all.length) * 100) : 0;
-      document.getElementById("prepPct").textContent = `${pct}%`;
-      document.getElementById("prepCountTxt").textContent = `已完成 ${done} / ${all.length} 項`;
-      document.getElementById("prepFill").style.width = `${pct}%`;
-    }
-    window.addPrepItem = (type) => {
-      const inp = document.getElementById(type === "todo" ? "todoInput" : "packInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      (type === "todo" ? state.prepTodo : state.prepPack).push({ id: type + Date.now(), text, done: false });
-      inp.value = "";
-      saveState();
-      renderPrep();
-    };
-    window.togglePrep = (type, id) => {
-      const item = (type === "todo" ? state.prepTodo : state.prepPack).find(x => x.id === id);
-      if (item) item.done = !item.done;
-      saveState();
-      renderPrep();
-    };
-    window.delPrep = (type, id) => {
-      if (type === "todo") state.prepTodo = state.prepTodo.filter(x => x.id !== id);
-      else state.prepPack = state.prepPack.filter(x => x.id !== id);
-      saveState();
-      renderPrep();
-    };
-    document.getElementById("exportIcsBtn").addEventListener("click", () => {
-      const ics = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TokyoDisney2030//ZH",
-        "BEGIN:VEVENT", "DTSTART;VALUE=DATE:20300512", "DTEND;VALUE=DATE:20300513",
-        "SUMMARY:【行前提醒】2030東京迪士尼親子之旅準備檢查",
-        "DESCRIPTION:確認護照、包車接送、迪士尼門票與行李清單！", "END:VEVENT",
-        "BEGIN:VEVENT", "DTSTART;VALUE=DATE:20300519", "DTEND;VALUE=DATE:20300524",
-        "SUMMARY:2030東京迪士尼親子之旅", "DESCRIPTION:5天4夜 8大2小 東京迪士尼自由行",
-        "END:VEVENT", "END:VCALENDAR"
-      ].join("\r\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-      a.download = "2030-tokyo-disney-reminder.ics";
-      a.click();
-    });
+document.getElementById("exportIcsBtn").addEventListener("click", () => {
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Tokyo2030//FamilyTrip//TW",
+    "BEGIN:VEVENT",
+    "DTSTART:20300513T002500Z",
+    "DTEND:20300517T123000Z",
+    "SUMMARY:2030東京迪士尼5天4夜親子之旅（10大2小）",
+    "DESCRIPTION:星宇航空 JX800 去程，住宿 MIMARU 東京 上野御徒町",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tokyo-2030-trip.ics";
+  a.click();
+});
 
-    // ===== Hotels & Budgets =====
-    function renderHotels() {
-      document.getElementById("hotelList").innerHTML = HOTELS.map(h => `
-        <div style="border:2px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--neutral-bg);font-size:12.5px;">
-          <div style="font-size:14px;font-weight:900;color:var(--dragonfly-dark);margin-bottom:4px;">${h.name}</div>
-          <div>地址：${h.address}</div>
-          <div>車站：${h.station}（${h.walk}）</div>
-          <div>入住/退房：${h.checkin} / ${h.checkout}</div>
-          <div>訂房編號：<code>${h.bookingNo}</code></div>
-          <div style="margin-top:6px;"><a class="btn-pill primary" href="${h.mapUrl}" target="_blank" rel="noopener">📍 開啟 Google 地圖</a></div>
+/* =========================================================
+   8. 實用資訊：住宿與「低／高標」總預算條
+   ========================================================= */
+function renderHotels() {
+  document.getElementById("hotelList").innerHTML = HOTELS_DATA.map(h => `
+    <div style="font-size:12.5px;display:grid;gap:5px;">
+      <div style="font-size:15px;font-weight:900;color:var(--dragonfly-dark);">${h.name}</div>
+      <div><strong>地址：</strong>${h.addr}</div>
+      <div><strong>入住：</strong>${h.stay}</div>
+      <div><strong>交通：</strong>${h.traffic}</div>
+      <div><strong>房型：</strong>${h.planA}<br/><span style="color:var(--muted);">${h.planB}</span></div>
+      <div><strong>稅費：</strong>${h.tax}</div>
+      <div style="margin-top:4px;">
+        <a href="${h.url}" target="_blank" rel="noopener" class="btn-pill">🌐 官方網站</a>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderBudget() {
+  const fixedSum = state.budgetFixed.reduce((a, b) => a + b.amt, 0);
+  const publicJpySum = state.expenses.filter(e => e.fund !== "private").reduce((a, b) => a + b.jpy, 0);
+  const publicTwdSum = Math.round(publicJpySum * state.fxRate);
+  const grandTotal = fixedSum + publicTwdSum;
+
+  document.getElementById("budgetList").innerHTML = state.budgetFixed.map(b => `
+    <div class="exp-row">
+      <span>${b.name}</span>
+      <div>
+        <strong>NT$${b.amt.toLocaleString()}</strong>
+        <button type="button" class="mini-btn" style="margin-left:4px;" onclick="window.delBudget('${b.id}')">✕</button>
+      </div>
+    </div>
+  `).join("") + `
+    <div class="exp-row" style="background:var(--aqua-light);padding:6px 8px;border-radius:8px;margin-top:4px;">
+      <span><strong>每日行程「公費」加總</strong>（¥${publicJpySum.toLocaleString()}）</span>
+      <strong>NT$${publicTwdSum.toLocaleString()}</strong>
+    </div>
+  `;
+
+  document.getElementById("grandTotalRow").innerHTML = `<span>全團總計（12人）</span><span>NT$${grandTotal.toLocaleString()}</span>`;
+  document.getElementById("meterCurrentTxt").textContent = `NT$${grandTotal.toLocaleString()}`;
+  document.getElementById("perPersonAvgTxt").textContent = `平均每人分攤：NT$${Math.round(grandTotal / TOTAL_PEOPLE).toLocaleString()}（以 12 人計算）`;
+
+  const pct = Math.min(100, Math.round((grandTotal / HIGH_BUDGET_TWD) * 100));
+  const fill = document.getElementById("budgetFill");
+  const badge = document.getElementById("meterStatusBadge");
+  fill.style.width = `${pct}%`;
+  if (grandTotal > HIGH_BUDGET_TWD) {
+    fill.className = "budget-fill over";
+    badge.textContent = "超過高標 ⚠️";
+    badge.style.color = "#C92A2A";
+  } else if (grandTotal > LOW_BUDGET_TWD) {
+    fill.className = "budget-fill warn";
+    badge.textContent = "介於低～高標間";
+    badge.style.color = "#D9480F";
+  } else {
+    fill.className = "budget-fill";
+    badge.textContent = "低標內 ✅";
+    badge.style.color = "var(--dragonfly)";
+  }
+}
+window.delBudget = (id) => {
+  state.budgetFixed = state.budgetFixed.filter(b => b.id !== id);
+  saveState();
+  renderBudget();
+};
+document.getElementById("addBudgetBtn").addEventListener("click", () => {
+  const name = document.getElementById("budgetNameInput").value.trim();
+  const amt = parseInt(document.getElementById("budgetAmtInput").value, 10);
+  if (!name || !amt) return;
+  state.budgetFixed.push({ id: "bf" + Date.now(), name, amt });
+  document.getElementById("budgetNameInput").value = "";
+  document.getElementById("budgetAmtInput").value = "";
+  saveState();
+  renderBudget();
+});
+
+/* =========================================================
+   9. 願望清單
+   ========================================================= */
+function renderWishlist() {
+  const areas = ["all", ...new Set(state.wishlist.map(w => w.area))];
+  document.getElementById("wishAreaChips").innerHTML = areas.map(a => `
+    <button type="button" class="chip ${wishFilterArea === a ? "active" : ""}" onclick="window.setWishArea('${a}')">${a === "all" ? "全區域" : a}</button>
+  `).join("");
+
+  const filtered = state.wishlist.filter(w =>
+    (wishFilterCat === "all" || w.cat === wishFilterCat) &&
+    (wishFilterArea === "all" || w.area === wishFilterArea)
+  );
+  const catLabel = { sight: "景點", food: "美食", shop: "購物" };
+  document.getElementById("wishListContainer").innerHTML = filtered.length ? filtered.map(w => `
+    <div class="card" style="margin-bottom:10px;">
+      <div class="tl-top">
+        <div>
+          <span class="tl-tag">${catLabel[w.cat] || w.cat}</span>
+          <span class="tl-tag">${w.area}</span>
+          <div class="tl-name" style="margin-top:4px;">${w.name}</div>
+          <div class="tl-detail">${w.note || ""}</div>
         </div>
-      `).join("");
-    }
-    function renderBudgets() {
-      let fixedSum = 0;
-      document.getElementById("budgetList").innerHTML = state.budgets.map(b => {
-        fixedSum += Number(b.amount) || 0;
-        return `<div class="exp-row"><span>${b.name}${b.by ? `<span class="who-tag">${b.by}</span>` : ""}</span><span><strong>NT$${Number(b.amount).toLocaleString()}</strong> <button class="mini-btn" onclick="window.delBudget('${b.id}')">✕</button></span></div>`;
-      }).join("");
-      let jpyTotal = 0;
-      Object.values(state.dailyExpenses).forEach(arr => arr.forEach(x => jpyTotal += x.jpy));
-      const dailyTwd = Math.round(jpyTotal * state.fxRate);
-      document.getElementById("grandTotalRow").innerHTML = `<span>總計（含記帳 ¥${jpyTotal.toLocaleString()}）</span><span>NT$${(fixedSum + dailyTwd).toLocaleString()}</span>`;
-    }
-    document.getElementById("addBudgetBtn").addEventListener("click", () => {
-      const name = document.getElementById("budgetNameInput").value.trim();
-      const amount = parseFloat(document.getElementById("budgetAmtInput").value);
-      if (!name || isNaN(amount)) return;
-      state.budgets.push({ id: "b" + Date.now(), name, amount, by: currentRole || "" });
-      document.getElementById("budgetNameInput").value = "";
-      document.getElementById("budgetAmtInput").value = "";
-      saveState();
-      renderBudgets();
-    });
-    window.delBudget = (id) => { state.budgets = state.budgets.filter(x => x.id !== id); saveState(); renderBudgets(); };
+        <button type="button" class="mini-btn" onclick="window.delWish('${w.id}')">✕</button>
+      </div>
+      ${w.map ? `<div class="tl-actions"><a href="${w.map}" target="_blank" rel="noopener" class="btn-pill">📍 地圖</a></div>` : ""}
+    </div>
+  `).join("") : `<div style="text-align:center;color:var(--muted);font-size:13px;padding:16px;">目前沒有符合條件的項目。</div>`;
+}
+window.setWishArea = (a) => { wishFilterArea = a; renderWishlist(); };
+window.delWish = (id) => { state.wishlist = state.wishlist.filter(w => w.id !== id); saveState(); renderWishlist(); };
+document.querySelectorAll("#wishCatChips .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    wishFilterCat = btn.dataset.cat;
+    document.querySelectorAll("#wishCatChips .chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderWishlist();
+  });
+});
+document.getElementById("saveWishBtn").addEventListener("click", () => {
+  const name = document.getElementById("wishName").value.trim();
+  if (!name) return;
+  state.wishlist.push({
+    id: "w" + Date.now(),
+    name,
+    cat: document.getElementById("wishCat").value,
+    area: document.getElementById("wishArea").value,
+    note: document.getElementById("wishNote").value.trim(),
+    map: document.getElementById("wishMap").value.trim()
+  });
+  document.getElementById("wishName").value = "";
+  document.getElementById("wishNote").value = "";
+  document.getElementById("wishMap").value = "";
+  saveState();
+  renderWishlist();
+});
 
-    // ===== Wishlist =====
-    function renderWishAreas() {
-      const areas = ["all", ...new Set(state.wishlist.map(w => w.area))];
-      document.getElementById("wishAreaChips").innerHTML = areas.map(a => `
-        <button class="chip ${wishFilterArea === a ? "active" : ""}" onclick="window.setWishArea('${a}')">${a === "all" ? "全部地區" : a}</button>
-      `).join("");
-    }
-    window.setWishArea = (area) => { wishFilterArea = area; renderWishAreas(); renderWishlist(); };
-    document.querySelectorAll("#wishCatChips .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        wishFilterCat = btn.dataset.cat;
-        document.querySelectorAll("#wishCatChips .chip").forEach(b => b.classList.toggle("active", b === btn));
-        renderWishlist();
-      });
-    });
-    document.getElementById("saveWishBtn").addEventListener("click", () => {
-      const name = document.getElementById("wishName").value.trim();
-      if (!name) return;
-      const obj = {
-        id: editingWishId || "w" + Date.now(),
-        name,
-        cat: document.getElementById("wishCat").value,
-        area: document.getElementById("wishArea").value,
-        note: document.getElementById("wishNote").value.trim(),
-        mapUrl: document.getElementById("wishMap").value.trim(),
-        by: currentRole || ""
-      };
-      if (editingWishId) {
-        const idx = state.wishlist.findIndex(x => x.id === editingWishId);
-        if (idx >= 0) state.wishlist[idx] = obj;
-        editingWishId = null;
-      } else {
-        state.wishlist.unshift(obj);
-      }
-      document.getElementById("wishName").value = "";
-      document.getElementById("wishNote").value = "";
-      document.getElementById("wishMap").value = "";
-      document.getElementById("saveWishBtn").textContent = "儲存";
-      saveState();
-      renderWishAreas();
-      renderWishlist();
-    });
-    window.editWish = (id) => {
-      const w = state.wishlist.find(x => x.id === id);
-      if (!w) return;
-      editingWishId = id;
-      document.getElementById("wishName").value = w.name;
-      document.getElementById("wishCat").value = w.cat;
-      document.getElementById("wishArea").value = w.area;
-      document.getElementById("wishNote").value = w.note || "";
-      document.getElementById("wishMap").value = w.mapUrl || "";
-      document.getElementById("saveWishBtn").textContent = "更新";
-      document.getElementById("wishName").focus();
-    };
-    window.delWish = (id) => { state.wishlist = state.wishlist.filter(x => x.id !== id); saveState(); renderWishAreas(); renderWishlist(); };
-    window.addWishToDay = (id) => {
-      const w = state.wishlist.find(x => x.id === id);
-      if (!w) return;
-      const dayNum = Number(document.getElementById("selDay-" + id).value);
-      const d = state.days.find(x => x.day === dayNum);
-      if (!d) return;
-      d.items.push({
-        id: "wl-" + Date.now(), time: "自訂", cat: w.cat, name: w.name,
-        transit: "依實際位置規劃", duration: "彈性",
-        note: w.note || `地區：${w.area}`, mapQuery: w.name, mapUrl: w.mapUrl || ""
-      });
-      saveState();
-      alert(`已將「${w.name}」加入 Day ${dayNum} 行程！`);
-    };
-    function renderWishlist() {
-      const filtered = state.wishlist.filter(w =>
-        (wishFilterCat === "all" || w.cat === wishFilterCat) &&
-        (wishFilterArea === "all" || w.area === wishFilterArea)
-      );
-      document.getElementById("wishListContainer").innerHTML = filtered.length
-        ? filtered.map(w => {
-            const mapHref = w.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(w.name)}`;
-            return `
-              <div class="tl-item cat-${w.cat}" style="margin-bottom:10px;">
-                <div class="tl-top">
-                  <div><span class="tl-tag">${catLabel(w.cat)}</span><span class="tl-tag">${w.area}</span>${w.by ? `<span class="who-tag">${w.by}</span>` : ""}</div>
-                  <div style="display:flex;gap:4px;">
-                    <button class="mini-btn" onclick="window.editWish('${w.id}')">編輯</button>
-                    <button class="mini-btn" onclick="window.delWish('${w.id}')">刪除</button>
-                  </div>
-                </div>
-                <div class="tl-name" style="margin-top:6px;">${w.name}</div>
-                ${w.note ? `<div class="tl-detail">${w.note}</div>` : ""}
-                <div class="tl-actions">
-                  <a class="btn-pill" href="${mapHref}" target="_blank" rel="noopener">📍 Google 地圖</a>
-                  <select id="selDay-${w.id}" style="padding:4px 8px;font-size:11.5px;">
-                    ${state.days.map(d => `<option value="${d.day}">Day ${d.day} (${d.date})</option>`).join("")}
-                  </select>
-                  <button class="btn-pill primary" onclick="window.addWishToDay('${w.id}')">＋ 加入行程</button>
-                </div>
-              </div>
-            `;
-          }).join("")
-        : `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">沒有符合篩選條件的願望項目</div>`;
-    }
-
-    function renderAll() {
-      renderDayPills();
-      renderItinerary();
-      renderPrep();
-      renderHotels();
-      renderBudgets();
-      renderWishAreas();
-      renderWishlist();
-      updateCountdown();
-    }
-
-    // Init
-    updateRoleUI();
-    if (!currentRole) openRoleModal();
-    renderAll();
-    fetchTokyoWeather();
-    fetchDailyFxRate(false);
-    initFirebase();
-  </script>
+function renderAll() {
+  updateFxUI();
+  renderDays();
+  renderTimeline();
+  renderExpenses();
+  renderPrep();
+  renderHotels();
+  renderBudget();
+  renderWishlist();
+}
+renderAll();
+</script>
 </body>
 </html>
