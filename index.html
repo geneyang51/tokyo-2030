@@ -165,9 +165,13 @@ html, body {
 .nav-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--border); }
 
 /* Sections */
-.tab-panel { display: none; }
-.tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
-
+.tab-panel { display: none; width: 100%; }
+.tab-panel.active {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  animation: fadeIn 0.25s ease;
+}
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
@@ -758,220 +762,225 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
   </header>
 
   <!-- 1. 總覽 -->
-  <section id="tab-overview" class="tab-panel active">
-    <div class="illus-wrap" id="heroIllus" data-weather="sunny">
-      <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繽紛東京迪士尼親子之旅繪本風插畫">
-        <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8FD8F7"/>
-            <stop offset="60%" stop-color="#DDF6FB"/>
-            <stop offset="100%" stop-color="#FFF2C6"/>
-          </linearGradient>
-        </defs>
-        <rect x="0" y="0" width="380" height="215" fill="url(#skyGrad)"/>
-        <path d="M58 158 A132 132 0 0 1 322 158" fill="none" stroke="#F7969E" stroke-width="6" opacity="0.45"/>
-        <path d="M64 158 A126 126 0 0 1 316 158" fill="none" stroke="#EDDD59" stroke-width="6" opacity="0.45"/>
-        <path d="M70 158 A120 120 0 0 1 310 158" fill="none" stroke="#85CED1" stroke-width="6" opacity="0.45"/>
-        <path d="M0 154 Q85 130 185 152 T380 144 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M0 174 Q95 160 190 176 T380 168 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-        <g class="wave-move" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
-          <line x1="25" y1="189" x2="72" y2="189"/>
-          <line x1="145" y1="198" x2="210" y2="198"/>
-          <line x1="280" y1="187" x2="342" y2="187"/>
+<section id="tab-overview" class="tab-panel active">
+  <!-- 插畫區塊 -->
+  <div class="illus-wrap" id="heroIllus" data-weather="sunny" style="width:100%;">
+    <!-- 原本的 <svg> ... </svg> 內容保持不變 -->
+    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繽紛東京迪士尼親子之旅繪本風插畫">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8FD8F7"/>
+          <stop offset="60%" stop-color="#DDF6FB"/>
+          <stop offset="100%" stop-color="#FFF2C6"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="380" height="215" fill="url(#skyGrad)"/>
+      <path d="M58 158 A132 132 0 0 1 322 158" fill="none" stroke="#F7969E" stroke-width="6" opacity="0.45"/>
+      <path d="M64 158 A126 126 0 0 1 316 158" fill="none" stroke="#EDDD59" stroke-width="6" opacity="0.45"/>
+      <path d="M70 158 A120 120 0 0 1 310 158" fill="none" stroke="#85CED1" stroke-width="6" opacity="0.45"/>
+      <path d="M0 154 Q85 130 185 152 T380 144 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M0 174 Q95 160 190 176 T380 168 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
+      <g class="wave-move" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+        <line x1="25" y1="189" x2="72" y2="189"/>
+        <line x1="145" y1="198" x2="210" y2="198"/>
+        <line x1="280" y1="187" x2="342" y2="187"/>
+      </g>
+      <g class="wx-layer wx-sunny">
+        <g class="spin-slow" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round">
+          <line x1="318" y1="12" x2="318" y2="22"/><line x1="318" y1="70" x2="318" y2="80"/>
+          <line x1="284" y1="46" x2="294" y2="46"/><line x1="342" y1="46" x2="352" y2="46"/>
+          <line x1="294" y1="22" x2="301" y2="29"/><line x1="335" y1="63" x2="342" y2="70"/>
+          <line x1="294" y1="70" x2="301" y2="63"/><line x1="335" y1="29" x2="342" y2="22"/>
         </g>
-        <g class="wx-layer wx-sunny">
-          <g class="spin-slow" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round">
-            <line x1="318" y1="12" x2="318" y2="22"/><line x1="318" y1="70" x2="318" y2="80"/>
-            <line x1="284" y1="46" x2="294" y2="46"/><line x1="342" y1="46" x2="352" y2="46"/>
-            <line x1="294" y1="22" x2="301" y2="29"/><line x1="335" y1="63" x2="342" y2="70"/>
-            <line x1="294" y1="70" x2="301" y2="63"/><line x1="335" y1="29" x2="342" y2="22"/>
-          </g>
-          <circle cx="318" cy="46" r="18" fill="#EDDD59" stroke="#2C3333" stroke-width="2.5"/>
+        <circle cx="318" cy="46" r="18" fill="#EDDD59" stroke="#2C3333" stroke-width="2.5"/>
+      </g>
+      <g class="wx-layer wx-cloudy">
+        <g class="cloud-drift">
+          <path d="M250 56 C248 44 264 38 273 45 C278 33 298 33 304 45 C315 44 322 54 316 62 L254 62 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
         </g>
-        <g class="wx-layer wx-cloudy">
-          <g class="cloud-drift">
-            <path d="M250 56 C248 44 264 38 273 45 C278 33 298 33 304 45 C315 44 322 54 316 62 L254 62 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
-          </g>
-          <g class="cloud-drift-2">
-            <path d="M48 64 C46 53 60 48 68 54 C74 42 93 43 97 54 C108 53 114 63 108 70 L52 70 Z" fill="#EDEDF4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
-          </g>
+        <g class="cloud-drift-2">
+          <path d="M48 64 C46 53 60 48 68 54 C74 42 93 43 97 54 C108 53 114 63 108 70 L52 70 Z" fill="#EDEDF4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
         </g>
-        <g class="wx-layer wx-rainy">
-          <path d="M242 54 C240 41 256 35 266 42 C272 28 296 29 302 42 C315 41 323 53 316 61 L246 61 Z" fill="#AAAAC4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
-          <g stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round">
-            <line class="rain-drop" x1="255" y1="68" x2="250" y2="82"/>
-            <line class="rain-drop d2" x1="276" y1="70" x2="271" y2="84"/>
-            <line class="rain-drop d3" x1="298" y1="68" x2="293" y2="82"/>
-          </g>
+      </g>
+      <g class="wx-layer wx-rainy">
+        <path d="M242 54 C240 41 256 35 266 42 C272 28 296 29 302 42 C315 41 323 53 316 61 L246 61 Z" fill="#AAAAC4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
+        <g stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round">
+          <line class="rain-drop" x1="255" y1="68" x2="250" y2="82"/>
+          <line class="rain-drop d2" x1="276" y1="70" x2="271" y2="84"/>
+          <line class="rain-drop d3" x1="298" y1="68" x2="293" y2="82"/>
         </g>
-        <g class="sparkle-twinkle" fill="#EDDD59" stroke="#2C3333" stroke-width="1.6" stroke-linejoin="round">
-          <path d="M128 46 L131 53 L138 56 L131 59 L128 66 L125 59 L118 56 L125 53 Z"/>
+      </g>
+      <g class="sparkle-twinkle" fill="#EDDD59" stroke="#2C3333" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M128 46 L131 53 L138 56 L131 59 L128 66 L125 59 L118 56 L125 53 Z"/>
+      </g>
+      <g class="plane-fly">
+        <path d="M0 32 L22 28 L34 32 L20 35 L8 39 L4 35 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M12 29 L18 22 L22 28 Z" fill="#F7969E" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <g stroke="#2C3333" stroke-width="2">
+        <line x1="28" y1="154" x2="42" y2="118"/><line x1="56" y1="154" x2="42" y2="118"/>
+        <g class="ferris-spin">
+          <circle cx="42" cy="118" r="24" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+          <circle cx="42" cy="118" r="24" fill="none" stroke="#2C3333" stroke-width="2"/>
+          <circle cx="42" cy="94" r="4" fill="#F7969E"/><circle cx="66" cy="118" r="4" fill="#EDDD59"/>
+          <circle cx="42" cy="142" r="4" fill="#85CED1"/><circle cx="18" cy="118" r="4" fill="#AAAAC4"/>
         </g>
-        <g class="plane-fly">
-          <path d="M0 32 L22 28 L34 32 L20 35 L8 39 L4 35 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
-          <path d="M12 29 L18 22 L22 28 Z" fill="#F7969E" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="42" cy="118" r="4.5" fill="#EDDD59"/>
+      </g>
+      <g stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round">
+        <polygon points="82,158 90,78 96,78 104,158" fill="#FFFFFF"/>
+        <line x1="93" y1="50" x2="93" y2="78" stroke-linecap="round"/>
+        <rect x="85" y="108" width="16" height="6" rx="3" fill="#85CED1"/>
+        <rect x="88" y="90" width="10" height="5" rx="2.5" fill="#F7969E"/>
+      </g>
+      <g stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round">
+        <rect x="148" y="108" width="84" height="56" rx="4" fill="#FFF7FB"/>
+        <rect x="134" y="122" width="22" height="42" fill="#FEEAED"/><rect x="224" y="122" width="22" height="42" fill="#FEEAED"/>
+        <polygon points="145,94 132,122 158,122" fill="#85CED1"/><polygon points="235,94 222,122 248,122" fill="#85CED1"/>
+        <rect x="158" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="166,64 155,88 177,88" fill="#F7969E"/>
+        <rect x="206" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="214,64 203,88 225,88" fill="#F7969E"/>
+        <rect x="172" y="76" width="36" height="38" fill="#FFFDF8"/><polygon points="190,30 166,78 214,78" fill="#2A5C6A"/>
+        <line x1="190" y1="16" x2="190" y2="31"/><polygon points="190,16 205,21 190,26" fill="#EDDD59"/>
+        <path d="M177 164 L177 139 A13 13 0 0 1 203 139 L203 164 Z" fill="#2A5C6A"/>
+        <circle cx="190" cy="94" r="6" fill="#EDDD59"/><circle cx="182" cy="87" r="3" fill="#EDDD59"/><circle cx="198" cy="87" r="3" fill="#EDDD59"/>
+      </g>
+      <g class="balloon-float" stroke="#2C3333" stroke-width="2">
+        <line x1="126" y1="126" x2="122" y2="152" stroke-width="1.6"/>
+        <circle cx="126" cy="116" r="10" fill="#F7969E"/><circle cx="120" cy="106" r="4.5" fill="#F7969E"/><circle cx="132" cy="106" r="4.5" fill="#F7969E"/>
+      </g>
+      <g class="balloon-float b2" stroke="#2C3333" stroke-width="2">
+        <line x1="258" y1="122" x2="262" y2="148" stroke-width="1.6"/>
+        <circle cx="258" cy="112" r="9.5" fill="#EDDD59"/><circle cx="252" cy="102" r="4" fill="#EDDD59"/><circle cx="264" cy="102" r="4" fill="#EDDD59"/>
+      </g>
+      <g transform="translate(278, 114)">
+        <rect x="0" y="20" width="72" height="32" rx="5" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.4"/>
+        <polygon points="-6,20 78,20 69,5 3,5" fill="#F7969E" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
+        <g class="win-glow" stroke="#2C3333" stroke-width="2">
+          <rect x="10" y="27" width="22" height="16" rx="4" fill="#EDDD59"/>
+          <rect x="40" y="27" width="22" height="16" rx="4" fill="#EDDD59"/>
         </g>
-        <g stroke="#2C3333" stroke-width="2">
-          <line x1="28" y1="154" x2="42" y2="118"/><line x1="56" y1="154" x2="42" y2="118"/>
-          <g class="ferris-spin">
-            <circle cx="42" cy="118" r="24" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-            <circle cx="42" cy="118" r="24" fill="none" stroke="#2C3333" stroke-width="2"/>
-            <circle cx="42" cy="94" r="4" fill="#F7969E"/><circle cx="66" cy="118" r="4" fill="#EDDD59"/>
-            <circle cx="42" cy="142" r="4" fill="#85CED1"/><circle cx="18" cy="118" r="4" fill="#AAAAC4"/>
-          </g>
-          <circle cx="42" cy="118" r="4.5" fill="#EDDD59"/>
-        </g>
-        <g stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round">
-          <polygon points="82,158 90,78 96,78 104,158" fill="#FFFFFF"/>
-          <line x1="93" y1="50" x2="93" y2="78" stroke-linecap="round"/>
-          <rect x="85" y="108" width="16" height="6" rx="3" fill="#85CED1"/>
-          <rect x="88" y="90" width="10" height="5" rx="2.5" fill="#F7969E"/>
-        </g>
-        <g stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round">
-          <rect x="148" y="108" width="84" height="56" rx="4" fill="#FFF7FB"/>
-          <rect x="134" y="122" width="22" height="42" fill="#FEEAED"/><rect x="224" y="122" width="22" height="42" fill="#FEEAED"/>
-          <polygon points="145,94 132,122 158,122" fill="#85CED1"/><polygon points="235,94 222,122 248,122" fill="#85CED1"/>
-          <rect x="158" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="166,64 155,88 177,88" fill="#F7969E"/>
-          <rect x="206" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="214,64 203,88 225,88" fill="#F7969E"/>
-          <rect x="172" y="76" width="36" height="38" fill="#FFFDF8"/><polygon points="190,30 166,78 214,78" fill="#2A5C6A"/>
-          <line x1="190" y1="16" x2="190" y2="31"/><polygon points="190,16 205,21 190,26" fill="#EDDD59"/>
-          <path d="M177 164 L177 139 A13 13 0 0 1 203 139 L203 164 Z" fill="#2A5C6A"/>
-          <circle cx="190" cy="94" r="6" fill="#EDDD59"/><circle cx="182" cy="87" r="3" fill="#EDDD59"/><circle cx="198" cy="87" r="3" fill="#EDDD59"/>
-        </g>
-        <g class="balloon-float" stroke="#2C3333" stroke-width="2">
-          <line x1="126" y1="126" x2="122" y2="152" stroke-width="1.6"/>
-          <circle cx="126" cy="116" r="10" fill="#F7969E"/><circle cx="120" cy="106" r="4.5" fill="#F7969E"/><circle cx="132" cy="106" r="4.5" fill="#F7969E"/>
-        </g>
-        <g class="balloon-float b2" stroke="#2C3333" stroke-width="2">
-          <line x1="258" y1="122" x2="262" y2="148" stroke-width="1.6"/>
-          <circle cx="258" cy="112" r="9.5" fill="#EDDD59"/><circle cx="252" cy="102" r="4" fill="#EDDD59"/><circle cx="264" cy="102" r="4" fill="#EDDD59"/>
-        </g>
-        <g transform="translate(278, 114)">
-          <rect x="0" y="20" width="72" height="32" rx="5" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.4"/>
-          <polygon points="-6,20 78,20 69,5 3,5" fill="#F7969E" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-          <g class="win-glow" stroke="#2C3333" stroke-width="2">
-            <rect x="10" y="27" width="22" height="16" rx="4" fill="#EDDD59"/>
-            <rect x="40" y="27" width="22" height="16" rx="4" fill="#EDDD59"/>
-          </g>
-          <path class="steam-rise" d="M26 2 Q23 -4 28 -10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="steam-rise s2" d="M46 2 Q49 -4 44 -10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-        </g>
-      </svg>
-    </div>
+        <path class="steam-rise" d="M26 2 Q23 -4 28 -10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="steam-rise s2" d="M46 2 Q49 -4 44 -10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
 
-    <div class="wx-bar">
-      <div class="wx-main">
-        <div style="font-size:28px" id="wxIcon"☀️</div>
-        <div>
-          <div class="wx-temp" id="wxTemp">--°C</div>
-          <div class="wx-meta" id="wxRange">東京即時天氣載入中…</div>
-        </div>
-      </div>
+  <!-- 天氣列 -->
+  <div class="wx-bar" style="width:100%;">
+    <div class="wx-main">
+      <div style="font-size:28px" id="wxIcon">☀️</div>
       <div>
-        <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:right;margin-bottom:3px;">動畫預覽</div>
-        <div class="wx-preview-btns">
-          <button class="mini-btn" data-wx="sunny">晴</button>
-          <button class="mini-btn" data-wx="cloudy">陰</button>
-          <button class="mini-btn" data-wx="rainy">雨</button>
+        <div class="wx-temp" id="wxTemp">--°C</div>
+        <div class="wx-meta" id="wxRange">東京即時天氣載入中…</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:right;margin-bottom:3px;">動畫預覽</div>
+      <div class="wx-preview-btns">
+        <button type="button" class="mini-btn" data-wx="sunny">晴</button>
+        <button type="button" class="mini-btn" data-wx="cloudy">陰</button>
+        <button type="button" class="mini-btn" data-wx="rainy">雨</button>
+      </div>
+    </div>
+  </div>
+  <div class="wx-note" style="width:100%;">※ 5 月東京歷年平均約 18–23°C；本次避開黃金週、勞動節與母親節，平日旅遊較舒適。</div>
+
+  <!-- 倒數計時 -->
+  <div class="countdown-box" id="countdownBox" style="width:100%;">
+    <div class="countdown-label">距離出發還有</div>
+    <div class="countdown-val" id="countdownVal">計算中…</div>
+    <div class="countdown-sub" id="countdownSub">2030/5/13 (一) 出發前往東京迪士尼（10大2小）</div>
+  </div>
+
+  <!-- 航班資訊卡 -->
+  <div class="card" style="width:100%;">
+    <h2 class="card-title">✈️ 航班資訊（登機證）<span class="demo-badge">推薦首選</span></h2>
+    <div class="boarding-pass">
+      <div class="bp-head">
+        <span>去程 ・ 2030/5/13 (一)</span>
+        <span>星宇航空 JX800</span>
+      </div>
+      <div class="bp-body">
+        <div class="bp-route">
+          <div>
+            <div class="bp-code">TPE</div>
+            <div class="bp-time">08:25</div>
+            <div class="bp-term">桃園 T1 (UTC+8)</div>
+          </div>
+          <div class="bp-mid">
+            <div>約 4小時10分</div>
+            <div class="bp-line"></div>
+            <div>直飛・時差 +1hr</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="bp-code">NRT</div>
+            <div class="bp-time">12:35</div>
+            <div class="bp-term">成田 T2 (UTC+9)</div>
+          </div>
+        </div>
+        <div class="bp-foot">
+          <span>成人參考 NT$14,412 起</span>
+          <span>建議 05:30–06:00 抵達機場</span>
         </div>
       </div>
     </div>
-    <div class="wx-note">※ 5 月東京歷年平均約 18–23°C；本次避開黃金週、勞動節與母親節，平日旅遊較舒適。</div>
 
-    <div class="countdown-box" id="countdownBox">
-      <div class="countdown-label">距離出發還有</div>
-      <div class="countdown-val" id="countdownVal">計算中…</div>
-      <div class="countdown-sub" id="countdownSub">2030/5/13 (一) 出發前往東京迪士尼（10大2小）</div>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">✈️ 航班資訊（登機證）<span class="demo-badge">推薦首選</span></h2>
-      <div class="boarding-pass">
-        <div class="bp-head">
-          <span>去程 ・ 2030/5/13 (一)</span>
-          <span>星宇航空 JX800</span>
+    <div class="boarding-pass" style="margin-bottom:0;">
+      <div class="bp-head return">
+        <span>回程 ・ 2030/5/17 (五)</span>
+        <span>傍晚直飛回程（參考）</span>
+      </div>
+      <div class="bp-body">
+        <div class="bp-route">
+          <div>
+            <div class="bp-code">NRT</div>
+            <div class="bp-time">16:30–17:30</div>
+            <div class="bp-term">成田 T2 (UTC+9)</div>
+          </div>
+          <div class="bp-mid">
+            <div>直飛返台</div>
+            <div class="bp-line"></div>
+            <div>時差 -1hr</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="bp-code">TPE</div>
+            <div class="bp-time">19:30–20:30</div>
+            <div class="bp-term">桃園 T1 (UTC+8)</div>
+          </div>
         </div>
-        <div class="bp-body">
-          <div class="bp-route">
-            <div>
-              <div class="bp-code">TPE</div>
-              <div class="bp-time">08:25</div>
-              <div class="bp-term">桃園 T1 (UTC+8)</div>
-            </div>
-            <div class="bp-mid">
-              <div>約 4小時10分</div>
-              <div class="bp-line"></div>
-              <div>直飛・時差 +1hr</div>
-            </div>
-            <div style="text-align:right;">
-              <div class="bp-code">NRT</div>
-              <div class="bp-time">12:35</div>
-              <div class="bp-term">成田 T2 (UTC+9)</div>
-            </div>
-          </div>
-          <div class="bp-foot">
-            <span>成人參考 NT$14,412 起</span>
-            <span>建議 05:30–06:00 抵達機場</span>
-          </div>
+        <div class="bp-foot">
+          <span>兒童/幼兒預估 NT$11,000–13,000</span>
+          <span>建議起飛前 2.5–3 小時報到</span>
         </div>
       </div>
+    </div>
 
-      <div class="boarding-pass" style="margin-bottom:0;">
-        <div class="bp-head return">
-          <span>回程 ・ 2030/5/17 (五)</span>
-          <span>傍晚直飛回程（參考）</span>
+    <details class="flight-acc">
+      <summary>
+        <span>📂 查看其他備選傳統航空（星宇 / 長榮 / 華航）</span>
+        <span>▼</span>
+      </summary>
+      <div class="acc-body">
+        <div class="alt-flight-item">
+          <strong>星宇 JX802（備選）</strong>｜去程 10:10–14:20 (TPE T1 → NRT T2)<br/>
+          成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
         </div>
-        <div class="bp-body">
-          <div class="bp-route">
-            <div>
-              <div class="bp-code">NRT</div>
-              <div class="bp-time">16:30–17:30</div>
-              <div class="bp-term">成田 T2 (UTC+9)</div>
-            </div>
-            <div class="bp-mid">
-              <div>直飛返台</div>
-              <div class="bp-line"></div>
-              <div>時差 -1hr</div>
-            </div>
-            <div style="text-align:right;">
-              <div class="bp-code">TPE</div>
-              <div class="bp-time">19:30–20:30</div>
-              <div class="bp-term">桃園 T1 (UTC+8)</div>
-            </div>
-          </div>
-          <div class="bp-foot">
-            <span>兒童/幼兒預估 NT$11,000–13,000</span>
-            <span>建議起飛前 2.5–3 小時報到</span>
-          </div>
+        <div class="alt-flight-item">
+          <strong>長榮 BR184</strong>｜去程 07:55–12:00 (TPE T2 → NRT T1)<br/>
+          成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
+        </div>
+        <div class="alt-flight-item">
+          <strong>長榮 BR198（備選）</strong>｜去程 08:50–13:15 (TPE T2 → NRT T1)<br/>
+          成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
+        </div>
+        <div class="alt-flight-item">
+          <strong>華航 CI100</strong>｜去程 09:30–13:30 (TPE T2 → NRT T2)<br/>
+          成人預估：約 NT$15,300｜兒童：NT$11,000–13,000
         </div>
       </div>
-
-      <details class="flight-acc">
-        <summary>
-          <span>📂 查看其他備選傳統航空（星宇 / 長榮 / 華航）</span>
-          <span>▼</span>
-        </summary>
-        <div class="acc-body">
-          <div class="alt-flight-item">
-            <strong>星宇 JX802（備選）</strong>｜去程 10:10–14:20 (TPE T1 → NRT T2)<br/>
-            成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
-          </div>
-          <div class="alt-flight-item">
-            <strong>長榮 BR184</strong>｜去程 07:55–12:00 (TPE T2 → NRT T1)<br/>
-            成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
-          </div>
-          <div class="alt-flight-item">
-            <strong>長榮 BR198（備選）</strong>｜去程 08:50–13:15 (TPE T2 → NRT T1)<br/>
-            成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
-          </div>
-          <div class="alt-flight-item">
-            <strong>華航 CI100</strong>｜去程 09:30–13:30 (TPE T2 → NRT T2)<br/>
-            成人預估：約 NT$15,300｜兒童：NT$11,000–13,000
-          </div>
-        </div>
-      </details>
-    </div>
-  </section>
+    </details>
+  </div>
+</section>
 
   <!-- 2. 每日行程 -->
   <section id="tab-itinerary" class="tab-panel">
