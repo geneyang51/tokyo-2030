@@ -55,6 +55,33 @@ html, body {
   padding: 12px 14px calc(98px + env(safe-area-inset-bottom));
 }
 
+/* Inline Storybook SVG Icons */
+.ico-sm {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: -3px;
+  flex-shrink: 0;
+}
+.ico-title {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: -4px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.ico-lg {
+  width: 44px;
+  height: 44px;
+  display: inline-block;
+}
+.title-with-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
 /* Top Status Bar */
 .status-bar {
   display: flex;
@@ -167,7 +194,7 @@ html, body {
 }
 .nav-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--border); }
 
-/* Sections */
+/* Sections - 強制垂直滿版排列避免並排錯誤 */
 .tab-panel { display: none; width: 100%; }
 .tab-panel.active {
   display: flex;
@@ -175,6 +202,7 @@ html, body {
   width: 100%;
   animation: fadeIn 0.25s ease;
 }
+
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
@@ -187,6 +215,7 @@ html, body {
   border-radius: var(--radius);
   padding: 15px;
   margin-bottom: 14px;
+  width: 100%;
   box-shadow: 0 4px 0 rgba(44, 51, 51, 0.12);
 }
 .card-title {
@@ -218,6 +247,7 @@ html, body {
   padding: 12px;
   margin-bottom: 12px;
   font-size: 12.5px;
+  width: 100%;
 }
 .helper-box-title {
   font-size: 13.5px;
@@ -281,6 +311,10 @@ html, body {
   font-weight: 900;
   color: var(--ink);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   box-shadow: 0 3px 0 rgba(44,51,51,0.12);
 }
 .role-btn.selected {
@@ -296,9 +330,38 @@ html, body {
   margin: 4px 0 8px;
 }
 
+/* 5大區域插畫切換列 */
+.area-pills {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+.area-pill {
+  padding: 6px 2px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #FFF;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(44,51,51,0.12);
+  transition: transform 0.15s, background 0.15s;
+}
+.area-pill.active {
+  background: var(--aurora);
+  color: var(--dragonfly-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 var(--border);
+}
+
 /* Illustration Frame */
 .illus-wrap {
   position: relative;
+  width: 100%;
   border: var(--stroke) solid var(--border);
   border-radius: 22px;
   overflow: hidden;
@@ -316,7 +379,7 @@ html, body {
 }
 .illus-svg { display: block; width: 100%; height: auto; }
 
-/* Weather & Disney Animations inside SVG */
+/* Weather & Area Animations inside SVG */
 .wx-layer { display: none; }
 .illus-wrap[data-weather="sunny"] .wx-sunny { display: inline; }
 .illus-wrap[data-weather="cloudy"] .wx-cloudy { display: inline; }
@@ -335,13 +398,15 @@ html, body {
 .cloud-drift { animation: drift 12s ease-in-out infinite alternate; }
 .cloud-drift-2 { animation: drift 15s ease-in-out infinite alternate-reverse; }
 @keyframes drift { from { transform: translateX(-12px); } to { transform: translateX(18px); } }
-.rain-drop { animation: rainFall 0.9s linear infinite; }
-.rain-drop.d2 { animation-delay: -0.3s; }
-.rain-drop.d3 { animation-delay: -0.6s; }
-@keyframes rainFall {
-  0% { transform: translate(0, 0); opacity: 0.9; }
-  100% { transform: translate(-18px, 68px); opacity: 0; }
+
+/* 全版面細雨動畫 */
+.rain-sheet { animation: fullRainFall 1.15s linear infinite; }
+.rain-sheet.s2 { animation-duration: 0.85s; animation-delay: -0.45s; opacity: 0.55; }
+@keyframes fullRainFall {
+  0% { transform: translate(0px, -220px); }
+  100% { transform: translate(-42px, 0px); }
 }
+
 .balloon-float { animation: bFloat 3.6s ease-in-out infinite alternate; }
 .balloon-float.b2 { animation-delay: -1.5s; }
 @keyframes bFloat { from { transform: translateY(0); } to { transform: translateY(-7px); } }
@@ -358,6 +423,15 @@ html, body {
 }
 .wave-move { animation: wave 4s ease-in-out infinite alternate; }
 @keyframes wave { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+.monorail-move { animation: monorailRide 6s ease-in-out infinite alternate; }
+@keyframes monorailRide {
+  0% { transform: translate(0px, 0px); }
+  100% { transform: translate(58px, -28px); }
+}
+.lantern-sway { transform-origin: center top; animation: sway 3s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.boat-bob { animation: bob 3.5s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(0px); } to { transform: translateY(-4px); } }
 
 /* Weather Bar */
 .wx-bar {
@@ -365,6 +439,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  width: 100%;
   background: var(--aqua-light);
   border: var(--stroke) solid var(--border);
   border-radius: var(--radius-sm);
@@ -372,9 +447,22 @@ html, body {
   margin-bottom: 12px;
 }
 .wx-main { display: flex; align-items: center; gap: 10px; }
+.wx-ico-wrap {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wx-ico-wrap svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
 .wx-temp { font-size: 22px; font-weight: 900; color: var(--dragonfly-dark); line-height: 1.1; }
 .wx-meta { font-size: 12px; color: var(--muted); font-weight: 700; }
-.wx-note { font-size: 11px; color: var(--muted); margin: -6px 2px 12px; }
+.wx-note { font-size: 11px; color: var(--muted); margin: -6px 2px 12px; width: 100%; }
 .wx-preview-btns { display: flex; gap: 4px; }
 .mini-btn {
   border: 1.8px solid var(--border);
@@ -386,6 +474,9 @@ html, body {
   border-radius: 999px;
   padding: 3px 8px;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
 .mini-btn.active { background: var(--aurora); }
 
@@ -406,6 +497,7 @@ html, body {
 .countdown-box {
   background: var(--dragonfly);
   color: #FFF;
+  width: 100%;
   border: var(--stroke) solid var(--border);
   border-radius: var(--radius);
   padding: 14px;
@@ -492,6 +584,7 @@ details.flight-acc summary::-webkit-details-marker { display: none; }
   grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   margin-bottom: 12px;
+  width: 100%;
 }
 .day-pill {
   padding: 8px 4px;
@@ -519,6 +612,7 @@ details.flight-acc summary::-webkit-details-marker { display: none; }
   position: sticky;
   top: 6px;
   z-index: 20;
+  width: 100%;
   background: rgba(255, 253, 248, 0.96);
   backdrop-filter: blur(4px);
   border: var(--stroke) solid var(--border);
@@ -549,6 +643,9 @@ details.flight-acc summary::-webkit-details-marker { display: none; }
   padding: 6px 14px;
   cursor: pointer;
   color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .mode-toggle button.active { background: var(--dragonfly); color: #FFF; }
 
@@ -588,11 +685,11 @@ details.flight-acc summary::-webkit-details-marker { display: none; }
 .tl-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
 
 .btn-pill {
-  display: inline-flex; align-items: center; gap: 4px;
+  display: inline-flex; align-items: center; gap: 5px;
   border: 2px solid var(--border); border-radius: 999px;
   background: #FFF; color: var(--ink);
   font-family: inherit; font-size: 11.5px; font-weight: 700;
-  padding: 4px 10px; text-decoration: none; cursor: pointer;
+  padding: 5px 11px; text-decoration: none; cursor: pointer;
 }
 .btn-pill.primary { background: var(--dragonfly); color: #FFF; }
 .btn-pill.danger { color: #C92A2A; border-color: #C92A2A; }
@@ -606,6 +703,9 @@ details.flight-acc summary::-webkit-details-marker { display: none; }
   color: var(--dragonfly-dark);
   background: rgba(255,255,255,0.65);
   border-radius: 0 10px 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 /* Forms & Inputs */
@@ -681,7 +781,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
 .chk-item.done span { text-decoration: line-through; color: var(--muted); }
 
 /* Filter chips */
-.chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; width: 100%; }
 .chip {
   border: 1.8px solid var(--border); border-radius: 999px;
   padding: 4px 11px; font-family: inherit; font-size: 12px; font-weight: 700;
@@ -726,36 +826,72 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
 </head>
 <body>
 
-<!-- 角色登入彈窗 -->
+<!-- 角色登入彈窗（全繪本風 SVG 圖示） -->
 <div class="modal-backdrop" id="roleModal">
   <div class="modal-card">
-    <div style="font-size:28px;margin-bottom:4px;">🏰</div>
+    <div style="margin-bottom:4px;">
+      <svg class="ico-lg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="20" width="24" height="15" rx="2.5" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="20,6 12,20 28,20" fill="#F7969E" stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="20" y1="2.5" x2="20" y2="6.5" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round"/>
+        <polygon points="20,2.5 26,4.5 20,6.5" fill="#EDDD59" stroke="#2C3333" stroke-width="1.4" stroke-linejoin="round"/>
+        <polygon points="10,14 5,20 15,20" fill="#85CED1" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="30,14 25,20 35,20" fill="#85CED1" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M16 35 V29 A4 4 0 0 1 24 29 V35 Z" fill="#2A5C6A" stroke="#2C3333" stroke-width="2"/>
+      </svg>
+    </div>
     <h2 style="margin:0;font-size:19px;color:var(--dragonfly-dark);">歡迎加入東京親子之旅</h2>
     <p style="font-size:12px;color:var(--muted);margin:4px 0 8px;">10大2小（共12人）・請選擇您的身分</p>
 
     <div class="role-grid" id="roleGrid">
-      <button type="button" class="role-btn" data-role="媽媽">👩 媽媽</button>
-      <button type="button" class="role-btn" data-role="爸爸">👨 爸爸</button>
-      <button type="button" class="role-btn" data-role="阿公">👴 阿公</button>
-      <button type="button" class="role-btn" data-role="阿嬤">👵 阿嬤</button>
-      <button type="button" class="role-btn" data-role="親友A">🧑 親友 A</button>
-      <button type="button" class="role-btn" data-role="親友B">👩 親友 B</button>
-      <button type="button" class="role-btn" data-role="親友C">🧑 親友 C</button>
-      <button type="button" class="role-btn" data-role="親友D">👩 親友 D</button>
+      <button type="button" class="role-btn" data-role="媽媽">
+        <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#F7969E" stroke="#2C3333" stroke-width="1.9"/><path d="M5 21 C5 16.5 8 14.5 12 14.5 C16 14.5 19 16.5 19 21 Z" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        媽媽
+      </button>
+      <button type="button" class="role-btn" data-role="爸爸">
+        <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#85CED1" stroke="#2C3333" stroke-width="1.9"/><path d="M5 21 C5 16.5 8 14.5 12 14.5 C16 14.5 19 16.5 19 21 Z" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        爸爸
+      </button>
+      <button type="button" class="role-btn" data-role="阿公">
+        <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#EDDD59" stroke="#2C3333" stroke-width="1.9"/><path d="M5 21 C5 16.5 8 14.5 12 14.5 C16 14.5 19 16.5 19 21 Z" fill="#EFEFF6" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        阿公
+      </button>
+      <button type="button" class="role-btn" data-role="阿嬤">
+        <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#FDECEF" stroke="#2C3333" stroke-width="1.9"/><path d="M5 21 C5 16.5 8 14.5 12 14.5 C16 14.5 19 16.5 19 21 Z" fill="#F7969E" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        阿嬤
+      </button>
+      <button type="button" class="role-btn" data-role="親友A">
+        <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#9CE0A8" stroke="#2C3333" stroke-width="1.9"/><path d="M5 21 C5 16.5 8 14.5 12 14.5 C16 14.5 19 16.5 19 21 Z" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        親友 A
+      </button>
+      <button type="button" class="role-btn" data-role="親友B">
+        <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#AAAAC4" stroke="#2C3333" stroke-width="1.9"/><path d="M5 21 C5 16.5 8 14.5 12 14.5 C16 14.5 19 16.5 19 21 Z" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        親友 B
+      </button>
+      <button type="button" class="role-btn" data-role="親友C">
+        <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#85CED1" stroke="#2C3333" stroke-width="1.9"/><path d="M5 21 C5 16.5 8 14.5 12 14.5 C16 14.5 19 16.5 19 21 Z" fill="#FCF8D2" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        親友 C
+      </button>
+      <button type="button" class="role-btn" data-role="親友D">
+        <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#F7969E" stroke="#2C3333" stroke-width="1.9"/><path d="M5 21 C5 16.5 8 14.5 12 14.5 C16 14.5 19 16.5 19 21 Z" fill="#E6F6F7" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        親友 D
+      </button>
     </div>
 
     <input type="text" id="customRoleInput" placeholder="或自行輸入暱稱（選填）" style="width:100%;margin-bottom:8px;text-align:center;" />
     <input type="password" id="passcodeInput" placeholder="輸入群組通行碼（預設 2030）" style="width:100%;text-align:center;" />
     <div class="modal-err" id="roleModalErr"></div>
-    <button type="button" class="btn-pill primary" id="confirmRoleBtn" style="width:100%;justify-content:center;padding:10px;font-size:14px;">進入旅程 ✨</button>
+    <button type="button" class="btn-pill primary" id="confirmRoleBtn" style="width:100%;justify-content:center;padding:10px;font-size:14px;">
+      進入旅程
+    </button>
   </div>
 </div>
 
 <div class="app">
   <!-- 頂部狀態列 -->
   <div class="status-bar">
-    <button type="button" class="status-pill" id="currentRolePill">👤 切換身分</button>
-    <div class="status-pill local" id="syncStatusPill">💾 本機儲存模式</div>
+    <button type="button" class="status-pill" id="currentRolePill"></button>
+    <div class="status-pill local" id="syncStatusPill"></div>
   </div>
 
   <header class="hero-header">
@@ -765,225 +901,148 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
   </header>
 
   <!-- 1. 總覽 -->
-<section id="tab-overview" class="tab-panel active">
-  <!-- 插畫區塊 -->
-  <div class="illus-wrap" id="heroIllus" data-weather="sunny" style="width:100%;">
-    <!-- 原本的 <svg> ... </svg> 內容保持不變 -->
-    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繽紛東京迪士尼親子之旅繪本風插畫">
-      <defs>
-        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8FD8F7"/>
-          <stop offset="60%" stop-color="#DDF6FB"/>
-          <stop offset="100%" stop-color="#FFF2C6"/>
-        </linearGradient>
-      </defs>
-      <rect x="0" y="0" width="380" height="215" fill="url(#skyGrad)"/>
-      <path d="M58 158 A132 132 0 0 1 322 158" fill="none" stroke="#F7969E" stroke-width="6" opacity="0.45"/>
-      <path d="M64 158 A126 126 0 0 1 316 158" fill="none" stroke="#EDDD59" stroke-width="6" opacity="0.45"/>
-      <path d="M70 158 A120 120 0 0 1 310 158" fill="none" stroke="#85CED1" stroke-width="6" opacity="0.45"/>
-      <path d="M0 154 Q85 130 185 152 T380 144 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M0 174 Q95 160 190 176 T380 168 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-      <g class="wave-move" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
-        <line x1="25" y1="189" x2="72" y2="189"/>
-        <line x1="145" y1="198" x2="210" y2="198"/>
-        <line x1="280" y1="187" x2="342" y2="187"/>
-      </g>
-      <g class="wx-layer wx-sunny">
-        <g class="spin-slow" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round">
-          <line x1="318" y1="12" x2="318" y2="22"/><line x1="318" y1="70" x2="318" y2="80"/>
-          <line x1="284" y1="46" x2="294" y2="46"/><line x1="342" y1="46" x2="352" y2="46"/>
-          <line x1="294" y1="22" x2="301" y2="29"/><line x1="335" y1="63" x2="342" y2="70"/>
-          <line x1="294" y1="70" x2="301" y2="63"/><line x1="335" y1="29" x2="342" y2="22"/>
-        </g>
-        <circle cx="318" cy="46" r="18" fill="#EDDD59" stroke="#2C3333" stroke-width="2.5"/>
-      </g>
-      <g class="wx-layer wx-cloudy">
-        <g class="cloud-drift">
-          <path d="M250 56 C248 44 264 38 273 45 C278 33 298 33 304 45 C315 44 322 54 316 62 L254 62 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
-        </g>
-        <g class="cloud-drift-2">
-          <path d="M48 64 C46 53 60 48 68 54 C74 42 93 43 97 54 C108 53 114 63 108 70 L52 70 Z" fill="#EDEDF4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
-        </g>
-      </g>
-      <g class="wx-layer wx-rainy">
-        <path d="M242 54 C240 41 256 35 266 42 C272 28 296 29 302 42 C315 41 323 53 316 61 L246 61 Z" fill="#AAAAC4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
-        <g stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round">
-          <line class="rain-drop" x1="255" y1="68" x2="250" y2="82"/>
-          <line class="rain-drop d2" x1="276" y1="70" x2="271" y2="84"/>
-          <line class="rain-drop d3" x1="298" y1="68" x2="293" y2="82"/>
-        </g>
-      </g>
-      <g class="sparkle-twinkle" fill="#EDDD59" stroke="#2C3333" stroke-width="1.6" stroke-linejoin="round">
-        <path d="M128 46 L131 53 L138 56 L131 59 L128 66 L125 59 L118 56 L125 53 Z"/>
-      </g>
-      <g class="plane-fly">
-        <path d="M0 32 L22 28 L34 32 L20 35 L8 39 L4 35 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
-        <path d="M12 29 L18 22 L22 28 Z" fill="#F7969E" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
-      </g>
-      <g stroke="#2C3333" stroke-width="2">
-        <line x1="28" y1="154" x2="42" y2="118"/><line x1="56" y1="154" x2="42" y2="118"/>
-        <g class="ferris-spin">
-          <circle cx="42" cy="118" r="24" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-          <circle cx="42" cy="118" r="24" fill="none" stroke="#2C3333" stroke-width="2"/>
-          <circle cx="42" cy="94" r="4" fill="#F7969E"/><circle cx="66" cy="118" r="4" fill="#EDDD59"/>
-          <circle cx="42" cy="142" r="4" fill="#85CED1"/><circle cx="18" cy="118" r="4" fill="#AAAAC4"/>
-        </g>
-        <circle cx="42" cy="118" r="4.5" fill="#EDDD59"/>
-      </g>
-      <g stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round">
-        <polygon points="82,158 90,78 96,78 104,158" fill="#FFFFFF"/>
-        <line x1="93" y1="50" x2="93" y2="78" stroke-linecap="round"/>
-        <rect x="85" y="108" width="16" height="6" rx="3" fill="#85CED1"/>
-        <rect x="88" y="90" width="10" height="5" rx="2.5" fill="#F7969E"/>
-      </g>
-      <g stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round">
-        <rect x="148" y="108" width="84" height="56" rx="4" fill="#FFF7FB"/>
-        <rect x="134" y="122" width="22" height="42" fill="#FEEAED"/><rect x="224" y="122" width="22" height="42" fill="#FEEAED"/>
-        <polygon points="145,94 132,122 158,122" fill="#85CED1"/><polygon points="235,94 222,122 248,122" fill="#85CED1"/>
-        <rect x="158" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="166,64 155,88 177,88" fill="#F7969E"/>
-        <rect x="206" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="214,64 203,88 225,88" fill="#F7969E"/>
-        <rect x="172" y="76" width="36" height="38" fill="#FFFDF8"/><polygon points="190,30 166,78 214,78" fill="#2A5C6A"/>
-        <line x1="190" y1="16" x2="190" y2="31"/><polygon points="190,16 205,21 190,26" fill="#EDDD59"/>
-        <path d="M177 164 L177 139 A13 13 0 0 1 203 139 L203 164 Z" fill="#2A5C6A"/>
-        <circle cx="190" cy="94" r="6" fill="#EDDD59"/><circle cx="182" cy="87" r="3" fill="#EDDD59"/><circle cx="198" cy="87" r="3" fill="#EDDD59"/>
-      </g>
-      <g class="balloon-float" stroke="#2C3333" stroke-width="2">
-        <line x1="126" y1="126" x2="122" y2="152" stroke-width="1.6"/>
-        <circle cx="126" cy="116" r="10" fill="#F7969E"/><circle cx="120" cy="106" r="4.5" fill="#F7969E"/><circle cx="132" cy="106" r="4.5" fill="#F7969E"/>
-      </g>
-      <g class="balloon-float b2" stroke="#2C3333" stroke-width="2">
-        <line x1="258" y1="122" x2="262" y2="148" stroke-width="1.6"/>
-        <circle cx="258" cy="112" r="9.5" fill="#EDDD59"/><circle cx="252" cy="102" r="4" fill="#EDDD59"/><circle cx="264" cy="102" r="4" fill="#EDDD59"/>
-      </g>
-      <g transform="translate(278, 114)">
-        <rect x="0" y="20" width="72" height="32" rx="5" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.4"/>
-        <polygon points="-6,20 78,20 69,5 3,5" fill="#F7969E" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-        <g class="win-glow" stroke="#2C3333" stroke-width="2">
-          <rect x="10" y="27" width="22" height="16" rx="4" fill="#EDDD59"/>
-          <rect x="40" y="27" width="22" height="16" rx="4" fill="#EDDD59"/>
-        </g>
-        <path class="steam-rise" d="M26 2 Q23 -4 28 -10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-        <path class="steam-rise s2" d="M46 2 Q49 -4 44 -10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </div>
+  <section id="tab-overview" class="tab-panel active">
+    <!-- 5 大區域特色插畫切換列 -->
+    <div class="area-pills" id="areaPills">
+      <button type="button" class="area-pill" data-area="ueno">上野</button>
+      <button type="button" class="area-pill active" data-area="disney">迪士尼</button>
+      <button type="button" class="area-pill" data-area="asukayama">飛鳥山</button>
+      <button type="button" class="area-pill" data-area="kiyosumi">清澄白河</button>
+      <button type="button" class="area-pill" data-area="ginza">銀座</button>
+    </div>
 
-  <!-- 天氣列 -->
-  <div class="wx-bar" style="width:100%;">
-    <div class="wx-main">
-      <div style="font-size:28px" id="wxIcon">☀️</div>
+    <!-- 動態區域插畫框 -->
+    <div class="illus-wrap" id="heroIllus" data-weather="sunny"></div>
+
+    <!-- 即時天氣列（繪本風 SVG 小圖示） -->
+    <div class="wx-bar">
+      <div class="wx-main">
+        <div class="wx-ico-wrap" id="wxIcon" aria-hidden="true"></div>
+        <div>
+          <div class="wx-temp" id="wxTemp">--°C</div>
+          <div class="wx-meta" id="wxRange">東京即時天氣載入中…</div>
+        </div>
+      </div>
       <div>
-        <div class="wx-temp" id="wxTemp">--°C</div>
-        <div class="wx-meta" id="wxRange">東京即時天氣載入中…</div>
-      </div>
-    </div>
-    <div>
-      <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:right;margin-bottom:3px;">動畫預覽</div>
-      <div class="wx-preview-btns">
-        <button type="button" class="mini-btn" data-wx="sunny">晴</button>
-        <button type="button" class="mini-btn" data-wx="cloudy">陰</button>
-        <button type="button" class="mini-btn" data-wx="rainy">雨</button>
-      </div>
-    </div>
-  </div>
-  <div class="wx-note" style="width:100%;">※ 5 月東京歷年平均約 18–23°C；本次避開黃金週、勞動節與母親節，平日旅遊較舒適。</div>
-
-  <!-- 倒數計時 -->
-  <div class="countdown-box" id="countdownBox" style="width:100%;">
-    <div class="countdown-label">距離出發還有</div>
-    <div class="countdown-val" id="countdownVal">計算中…</div>
-    <div class="countdown-sub" id="countdownSub">2030/5/13 (一) 出發前往東京迪士尼（10大2小）</div>
-  </div>
-
-  <!-- 航班資訊卡 -->
-  <div class="card" style="width:100%;">
-    <h2 class="card-title">✈️ 航班資訊（登機證）<span class="demo-badge">推薦首選</span></h2>
-    <div class="boarding-pass">
-      <div class="bp-head">
-        <span>去程 ・ 2030/5/13 (一)</span>
-        <span>星宇航空 JX800</span>
-      </div>
-      <div class="bp-body">
-        <div class="bp-route">
-          <div>
-            <div class="bp-code">TPE</div>
-            <div class="bp-time">08:25</div>
-            <div class="bp-term">桃園 T1 (UTC+8)</div>
-          </div>
-          <div class="bp-mid">
-            <div>約 4小時10分</div>
-            <div class="bp-line"></div>
-            <div>直飛・時差 +1hr</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="bp-code">NRT</div>
-            <div class="bp-time">12:35</div>
-            <div class="bp-term">成田 T2 (UTC+9)</div>
-          </div>
-        </div>
-        <div class="bp-foot">
-          <span>成人參考 NT$14,412 起</span>
-          <span>建議 05:30–06:00 抵達機場</span>
+        <div style="font-size:10px;font-weight:700;color:var(--muted);text-align:right;margin-bottom:3px;">動畫預覽</div>
+        <div class="wx-preview-btns">
+          <button type="button" class="mini-btn" data-wx="sunny">晴</button>
+          <button type="button" class="mini-btn" data-wx="cloudy">陰</button>
+          <button type="button" class="mini-btn" data-wx="rainy">雨</button>
         </div>
       </div>
     </div>
+    <div class="wx-note">※ 5 月東京歷年平均約 18–23°C；本次避開黃金週、勞動節與母親節，平日旅遊較舒適。</div>
 
-    <div class="boarding-pass" style="margin-bottom:0;">
-      <div class="bp-head return">
-        <span>回程 ・ 2030/5/17 (五)</span>
-        <span>傍晚直飛回程（參考）</span>
-      </div>
-      <div class="bp-body">
-        <div class="bp-route">
-          <div>
-            <div class="bp-code">NRT</div>
-            <div class="bp-time">16:30–17:30</div>
-            <div class="bp-term">成田 T2 (UTC+9)</div>
-          </div>
-          <div class="bp-mid">
-            <div>直飛返台</div>
-            <div class="bp-line"></div>
-            <div>時差 -1hr</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="bp-code">TPE</div>
-            <div class="bp-time">19:30–20:30</div>
-            <div class="bp-term">桃園 T1 (UTC+8)</div>
-          </div>
-        </div>
-        <div class="bp-foot">
-          <span>兒童/幼兒預估 NT$11,000–13,000</span>
-          <span>建議起飛前 2.5–3 小時報到</span>
-        </div>
-      </div>
+    <!-- 倒數計時 -->
+    <div class="countdown-box" id="countdownBox">
+      <div class="countdown-label">距離出發還有</div>
+      <div class="countdown-val" id="countdownVal">計算中…</div>
+      <div class="countdown-sub" id="countdownSub">2030/5/13 (一) 出發前往東京迪士尼（10大2小）</div>
     </div>
 
-    <details class="flight-acc">
-      <summary>
-        <span>📂 查看其他備選傳統航空（星宇 / 長榮 / 華航）</span>
-        <span>▼</span>
-      </summary>
-      <div class="acc-body">
-        <div class="alt-flight-item">
-          <strong>星宇 JX802（備選）</strong>｜去程 10:10–14:20 (TPE T1 → NRT T2)<br/>
-          成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
+    <!-- 航班資訊卡（專屬手繪飛機 SVG 圖示） -->
+    <div class="card">
+      <h2 class="card-title">
+        <span class="title-with-ico">
+          <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 14 L8 12 L13 5 L15.5 5 L13 11.5 L19 10.5 L21 8.5 L22.5 9 L20.5 12.5 L22.5 16 L21 16.5 L19 14.5 L13 13.5 L15.5 20 L13 20 L8 13.5 L2 14 Z" fill="#85CED1" stroke="#2C3333" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          航班資訊（登機證）
+        </span>
+        <span class="demo-badge">推薦首選</span>
+      </h2>
+      <div class="boarding-pass">
+        <div class="bp-head">
+          <span>去程 ・ 2030/5/13 (一)</span>
+          <span>星宇航空 JX800</span>
         </div>
-        <div class="alt-flight-item">
-          <strong>長榮 BR184</strong>｜去程 07:55–12:00 (TPE T2 → NRT T1)<br/>
-          成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
-        </div>
-        <div class="alt-flight-item">
-          <strong>長榮 BR198（備選）</strong>｜去程 08:50–13:15 (TPE T2 → NRT T1)<br/>
-          成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
-        </div>
-        <div class="alt-flight-item">
-          <strong>華航 CI100</strong>｜去程 09:30–13:30 (TPE T2 → NRT T2)<br/>
-          成人預估：約 NT$15,300｜兒童：NT$11,000–13,000
+        <div class="bp-body">
+          <div class="bp-route">
+            <div>
+              <div class="bp-code">TPE</div>
+              <div class="bp-time">08:25</div>
+              <div class="bp-term">桃園 T1 (UTC+8)</div>
+            </div>
+            <div class="bp-mid">
+              <div>約 4小時10分</div>
+              <div class="bp-line"></div>
+              <div>直飛・時差 +1hr</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="bp-code">NRT</div>
+              <div class="bp-time">12:35</div>
+              <div class="bp-term">成田 T2 (UTC+9)</div>
+            </div>
+          </div>
+          <div class="bp-foot">
+            <span>成人參考 NT$14,412 起</span>
+            <span>建議 05:30–06:00 抵達機場</span>
+          </div>
         </div>
       </div>
-    </details>
-  </div>
-</section>
+
+      <div class="boarding-pass" style="margin-bottom:0;">
+        <div class="bp-head return">
+          <span>回程 ・ 2030/5/17 (五)</span>
+          <span>傍晚直飛回程（參考）</span>
+        </div>
+        <div class="bp-body">
+          <div class="bp-route">
+            <div>
+              <div class="bp-code">NRT</div>
+              <div class="bp-time">16:30–17:30</div>
+              <div class="bp-term">成田 T2 (UTC+9)</div>
+            </div>
+            <div class="bp-mid">
+              <div>直飛返台</div>
+              <div class="bp-line"></div>
+              <div>時差 -1hr</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="bp-code">TPE</div>
+              <div class="bp-time">19:30–20:30</div>
+              <div class="bp-term">桃園 T1 (UTC+8)</div>
+            </div>
+          </div>
+          <div class="bp-foot">
+            <span>兒童/幼兒預估 NT$11,000–13,000</span>
+            <span>建議起飛前 2.5–3 小時報到</span>
+          </div>
+        </div>
+      </div>
+
+      <details class="flight-acc">
+        <summary>
+          <span class="title-with-ico">
+            <svg class="ico-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 7 Q3 5 5 5 H9.5 L11.5 7.5 H19 Q21 7.5 21 9.5 V18 Q21 20 19 20 H5 Q3 20 3 18 Z" fill="#EDDD59" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/>
+            </svg>
+            查看其他備選傳統航空（星宇 / 長榮 / 華航）
+          </span>
+          <span>▼</span>
+        </summary>
+        <div class="acc-body">
+          <div class="alt-flight-item">
+            <strong>星宇 JX802（備選）</strong>｜去程 10:10–14:20 (TPE T1 → NRT T2)<br/>
+            成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
+          </div>
+          <div class="alt-flight-item">
+            <strong>長榮 BR184</strong>｜去程 07:55–12:00 (TPE T2 → NRT T1)<br/>
+            成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
+          </div>
+          <div class="alt-flight-item">
+            <strong>長榮 BR198（備選）</strong>｜去程 08:50–13:15 (TPE T2 → NRT T1)<br/>
+            成人預估：NT$13,500–15,500｜兒童：NT$11,000–13,000
+          </div>
+          <div class="alt-flight-item">
+            <strong>華航 CI100</strong>｜去程 09:30–13:30 (TPE T2 → NRT T2)<br/>
+            成人預估：約 NT$15,300｜兒童：NT$11,000–13,000
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
 
   <!-- 2. 每日行程 -->
   <section id="tab-itinerary" class="tab-panel">
@@ -992,7 +1051,13 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
 
     <!-- Day 2 專屬：迪士尼拆單小幫手 -->
     <div class="helper-box" id="disneyHelperCard" style="display:none;">
-      <div class="helper-box-title">🎫 12人迪士尼搶票與拆單速查（Day 2）</div>
+      <div class="helper-box-title">
+        <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 8 Q3 6 5 6 H19 Q21 6 21 8 V10 A2 2 0 0 0 21 14 V16 Q21 18 19 18 H5 Q3 18 3 16 V14 A2 2 0 0 0 3 10 Z" fill="#F7969E" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/>
+          <line x1="9" y1="7" x2="9" y2="17" stroke="#2C3333" stroke-width="1.6" stroke-dasharray="2 2"/>
+        </svg>
+        12人迪士尼搶票與拆單速查（Day 2）
+      </div>
       <div>門票單筆上限 <strong>10 張</strong>，12 人需拆 <strong>2 個帳號同時購票</strong>，入園後再用 App 綁定全團買 DPA 與點餐。</div>
       <div class="helper-grid">
         <div class="helper-subcard">
@@ -1013,35 +1078,49 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
 
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
       <div class="mode-toggle" id="planModeToggle">
-        <button data-mode="sunny" class="active">☀️ 晴天行程</button>
-        <button data-mode="rainy">☔ 雨天替代</button>
+        <button type="button" data-mode="sunny" class="active">
+          <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#EDDD59" stroke="#2C3333" stroke-width="1.9"/><g stroke="#2C3333" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/></g></svg>
+          晴天行程
+        </button>
+        <button type="button" data-mode="rainy">
+          <svg class="ico-sm" viewBox="0 0 24 24"><path d="M6 14 C4.5 14 3.5 12.5 4.2 11 C4.6 9.8 6 9.2 7.2 9.4 C7.8 6.8 10.2 5.2 12.8 5.6 C15 6 16.6 7.8 16.8 10 C18.5 10 19.8 11.2 19.8 12.6 C19.8 13.5 18.8 14 17.5 14 Z" fill="#C4C4DA" stroke="#2C3333" stroke-width="1.8" stroke-linejoin="round"/><g stroke="#2A5C6A" stroke-width="1.8" stroke-linecap="round"><line x1="8" y1="16.5" x2="6.8" y2="20.5"/><line x1="12" y1="16.5" x2="10.8" y2="20.5"/><line x1="16" y1="16.5" x2="14.8" y2="20.5"/></g></svg>
+          雨天替代
+        </button>
       </div>
       <span style="font-size:11.5px;font-weight:700;color:var(--muted);" id="dayProgressTxt">已完成 0/0</span>
     </div>
     <div id="timelineContainer"></div>
 
     <div class="card" style="margin-top:16px;">
-      <h2 class="card-title">💴 當日花費紀錄（公費／自費）</h2>
+      <h2 class="card-title">
+        <span class="title-with-ico">
+          <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" fill="#EDDD59" stroke="#2C3333" stroke-width="2"/>
+            <path d="M8.5 7.5 L12 12 L15.5 7.5 M12 12 V17.5 M9 13 H15 M9 15.5 H15" fill="none" stroke="#2C3333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          當日花費紀錄（公費／自費）
+        </span>
+      </h2>
       <div class="input-row" style="align-items:center;">
         <label style="font-size:12px;font-weight:700;">匯率 1 JPY ≈</label>
         <input type="number" step="0.0001" id="fxRateInput" style="width:92px;" />
         <span style="font-size:12px;font-weight:700;">TWD</span>
-        <button type="button" class="mini-btn" id="fxAutoBtn" title="切換回每日自動抓取最新匯率">🔄 自動更新</button>
+        <button type="button" class="mini-btn" id="fxAutoBtn" title="切換回每日自動抓取最新匯率">自動更新</button>
       </div>
       <div class="fx-status">
         <span id="fxStatusTxt">預設參考匯率 0.2048 (2026-12-23)</span>
       </div>
       <div class="input-row">
-        <select id="expFundType" style="width:105px;">
-          <option value="public">💰 公費</option>
-          <option value="private">🧾 自費</option>
+        <select id="expFundType" style="width:95px;">
+          <option value="public">公費</option>
+          <option value="private">自費</option>
         </select>
         <input type="text" id="expGroupNote" class="flex-1" placeholder="付款人/組別（例：大房、爸媽組）" />
       </div>
       <div class="input-row">
         <input type="text" id="expTitleInput" class="flex-1" placeholder="項目名稱（如：太昌園燒肉、藥妝）" />
         <input type="number" id="expJpyInput" style="width:105px;" placeholder="日圓 ¥" />
-        <button class="btn-pill primary" id="addExpBtn">＋ 新增</button>
+        <button type="button" class="btn-pill primary" id="addExpBtn">＋ 新增</button>
       </div>
       <div id="dailyExpList"></div>
       <div style="margin-top:8px;font-size:12.5px;font-weight:900;color:var(--dragonfly-dark);text-align:right;" id="dailyExpTotal"></div>
@@ -1051,16 +1130,32 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
   <!-- 3. 準備清單 -->
   <section id="tab-prep" class="tab-panel">
     <div class="card">
-      <h2 class="card-title">✅ 準備進度 <span id="prepPct" class="demo-badge">0%</span></h2>
+      <h2 class="card-title">
+        <span class="title-with-ico">
+          <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="16" height="16" rx="4" fill="#9CE0A8" stroke="#2C3333" stroke-width="2"/>
+            <path d="M8 12.2 L10.8 15 L16 9.5" fill="none" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          準備進度
+        </span>
+        <span id="prepPct" class="demo-badge">0%</span>
+      </h2>
       <div style="font-size:12.5px;font-weight:700;color:var(--muted);" id="prepCountTxt">已完成 0 / 0 項</div>
       <div class="progress-track"><div class="progress-fill" id="prepFill"></div></div>
-      <button class="btn-pill primary" id="exportIcsBtn" style="width:100%;justify-content:center;padding:9px;">
-        📅 加入手機提醒（匯出 .ics 行事曆檔）
+      <button type="button" class="btn-pill primary" id="exportIcsBtn" style="width:100%;justify-content:center;padding:9px;">
+        <svg class="ico-sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.9"/><path d="M3 10 H21" stroke="#2C3333" stroke-width="1.9"/><line x1="8" y1="3" x2="8" y2="7" stroke="#2C3333" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="3" x2="16" y2="7" stroke="#2C3333" stroke-width="2" stroke-linecap="round"/></svg>
+        加入手機提醒（匯出 .ics 行事曆檔）
       </button>
     </div>
 
     <div class="helper-box">
-      <div class="helper-box-title">🎫 12人同行重要提醒</div>
+      <div class="helper-box-title">
+        <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 8 Q3 6 5 6 H19 Q21 6 21 8 V10 A2 2 0 0 0 21 14 V16 Q21 18 19 18 H5 Q3 18 3 16 V14 A2 2 0 0 0 3 10 Z" fill="#F7969E" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/>
+          <line x1="9" y1="7" x2="9" y2="17" stroke="#2C3333" stroke-width="1.6" stroke-dasharray="2 2"/>
+        </svg>
+        12人同行重要提醒
+      </div>
       <div style="font-size:12px;">
         • <strong>迪士尼門票</strong>：入園前 2 個月開賣，單筆上限 10 張，請拆 <strong>2 個帳號</strong> 同時購票。<br/>
         • <strong>交通 IC 卡</strong>：4歲幼兒搭 JR/地鐵免費；6歲兒童購半價兒童卡。
@@ -1068,18 +1163,38 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
     </div>
 
     <div class="card">
-      <h2 class="card-title">📋 行前預約與待辦</h2>
+      <h2 class="card-title">
+        <span class="title-with-ico">
+          <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="4" width="14" height="17" rx="3" fill="#FFFDF8" stroke="#2C3333" stroke-width="2"/>
+            <rect x="9" y="2" width="6" height="4" rx="1.5" fill="#EDDD59" stroke="#2C3333" stroke-width="1.8"/>
+            <line x1="8.5" y1="10" x2="15.5" y2="10" stroke="#2C3333" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="8.5" y1="14" x2="15.5" y2="14" stroke="#2C3333" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          行前預約與待辦
+        </span>
+      </h2>
       <div class="input-row">
         <input type="text" id="todoInput" class="flex-1" placeholder="新增行前待辦…" />
-        <button class="btn-pill primary" id="addTodoBtn">＋ 新增</button>
+        <button type="button" class="btn-pill primary" id="addTodoBtn">＋ 新增</button>
       </div>
       <div id="todoList"></div>
     </div>
     <div class="card">
-      <h2 class="card-title">🧳 行李準備</h2>
+      <h2 class="card-title">
+        <span class="title-with-ico">
+          <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="7" width="16" height="13" rx="3" fill="#85CED1" stroke="#2C3333" stroke-width="2"/>
+            <path d="M9 7 V5 Q9 3.5 10.5 3.5 H13.5 Q15 3.5 15 5 V7" fill="none" stroke="#2C3333" stroke-width="2"/>
+            <line x1="9" y1="11" x2="9" y2="16" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="15" y1="11" x2="15" y2="16" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          行李準備
+        </span>
+      </h2>
       <div class="input-row">
         <input type="text" id="packInput" class="flex-1" placeholder="新增行李項目…" />
-        <button class="btn-pill primary" id="addPackBtn">＋ 新增</button>
+        <button type="button" class="btn-pill primary" id="addPackBtn">＋ 新增</button>
       </div>
       <div id="packList"></div>
     </div>
@@ -1088,20 +1203,39 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
   <!-- 4. 實用資訊 -->
   <section id="tab-info" class="tab-panel">
     <div class="card">
-      <h2 class="card-title">🏨 住宿資訊 <span class="demo-badge">連住4晚</span></h2>
+      <h2 class="card-title">
+        <span class="title-with-ico">
+          <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="5" width="16" height="16" rx="2.5" fill="#FFFDF8" stroke="#2C3333" stroke-width="2"/>
+            <rect x="7" y="8" width="3" height="3" fill="#EDDD59" stroke="#2C3333" stroke-width="1.2"/>
+            <rect x="14" y="8" width="3" height="3" fill="#EDDD59" stroke="#2C3333" stroke-width="1.2"/>
+            <rect x="7" y="13" width="3" height="3" fill="#85CED1" stroke="#2C3333" stroke-width="1.2"/>
+            <rect x="14" y="13" width="3" height="3" fill="#85CED1" stroke="#2C3333" stroke-width="1.2"/>
+          </svg>
+          住宿資訊
+        </span>
+        <span class="demo-badge">連住4晚</span>
+      </h2>
       <div id="hotelList"></div>
     </div>
 
     <div class="card">
-      <h2 class="card-title">💰 總支出彙整（低／高標預算對照）</h2>
+      <h2 class="card-title">
+        <span class="title-with-ico">
+          <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 7 L7 3.5 Q12 2 17 3.5 L15 7 Z" fill="#F7969E" stroke="#2C3333" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M8 8 C4.5 10.5 4 15.5 5.5 19 C6.8 21 9.5 21.5 12 21.5 C14.5 21.5 17.2 21 18.5 19 C20 15.5 19.5 10.5 16 8 Z" fill="#EDDD59" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/>
+          </svg>
+          總支出彙整（低／高標預算對照）
+        </span>
+      </h2>
       <div class="budget-meter">
         <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;">
           <span>目前累計：<span id="meterCurrentTxt">NT$0</span></span>
-          <span id="meterStatusBadge" style="color:var(--dragonfly);">低標內 ✅</span>
+          <span id="meterStatusBadge" style="color:var(--dragonfly);">低標內</span>
         </div>
         <div class="budget-track">
           <div class="budget-fill" id="budgetFill" style="width:0%;"></div>
-          <!-- 低標約佔高標之 75% (365557 / 486890) -->
           <div class="budget-marker" style="left:75.1%;" title="低標 NT$365,557"></div>
         </div>
         <div class="budget-legend">
@@ -1118,14 +1252,23 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
       <div class="input-row">
         <input type="text" id="budgetNameInput" class="flex-1" placeholder="項目（如：包車尾款）" />
         <input type="number" id="budgetAmtInput" style="width:110px;" placeholder="台幣 NT$" />
-        <button class="btn-pill primary" id="addBudgetBtn">＋ 新增</button>
+        <button type="button" class="btn-pill primary" id="addBudgetBtn">＋ 新增</button>
       </div>
       <div id="budgetList"></div>
       <div style="margin-top:10px;padding-top:8px;border-top:2px solid var(--border);font-size:15px;font-weight:900;color:var(--dragonfly-dark);display:flex;justify-content:space-between;" id="grandTotalRow"></div>
     </div>
 
     <div class="card">
-      <h2 class="card-title">🎁 伴手禮推薦與退稅提醒</h2>
+      <h2 class="card-title">
+        <span class="title-with-ico">
+          <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="9" width="16" height="11" rx="2" fill="#FDECEF" stroke="#2C3333" stroke-width="2"/>
+            <line x1="12" y1="9" x2="12" y2="20" stroke="#F7969E" stroke-width="2.6"/>
+            <rect x="3" y="6" width="18" height="4" rx="1.5" fill="#F7969E" stroke="#2C3333" stroke-width="1.8"/>
+          </svg>
+          伴手禮推薦與退稅提醒
+        </span>
+      </h2>
       <p style="font-size:12.5px;margin:0 0 8px;"><strong>退稅重點：</strong>單店當日消費滿 5,000 日圓（未稅）即可辦理免稅，請隨身攜帶護照正本；消耗品封袋後於日本境內不可拆封。</p>
       <div style="font-size:12.5px;display:grid;gap:8px;">
         <div><strong>• 上野 / 御徒町：</strong>阿美橫丁、二木之菓子零食、唐吉訶德御徒町店、多慶屋、PARCO_ya。</div>
@@ -1135,7 +1278,15 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
     </div>
 
     <div class="card">
-      <h2 class="card-title">🆘 旅遊資訊速查與緊急聯絡</h2>
+      <h2 class="card-title">
+        <span class="title-with-ico">
+          <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" fill="#F7969E" stroke="#2C3333" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.8"/>
+          </svg>
+          旅遊資訊速查與緊急聯絡
+        </span>
+      </h2>
       <div style="font-size:13px;display:grid;gap:6px;">
         <div><strong>日本警察：</strong><a href="tel:110">110</a> ｜ <strong>消防／救護車：</strong><a href="tel:119">119</a></div>
         <div><strong>台北駐日代表處（急難救助）：</strong><a href="tel:+81-80-1009-7179">+81-80-1009-7179</a></div>
@@ -1147,7 +1298,15 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
   <!-- 5. 願望清單 -->
   <section id="tab-wishlist" class="tab-panel">
     <div class="card">
-      <h2 class="card-title">➕ 新增願望項目</h2>
+      <h2 class="card-title">
+        <span class="title-with-ico">
+          <svg class="ico-title" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" fill="#EDDD59" stroke="#2C3333" stroke-width="2"/>
+            <path d="M12 7.5 V16.5 M7.5 12 H16.5" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          新增願望項目
+        </span>
+      </h2>
       <div class="input-row">
         <input type="text" id="wishName" class="flex-1" placeholder="地點 / 美食 / 商店名稱" />
       </div>
@@ -1170,14 +1329,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
       </div>
       <div class="input-row">
         <input type="url" id="wishMap" class="flex-1" placeholder="自訂 Google 地圖連結（選填）" />
-        <button class="btn-pill primary" id="saveWishBtn">儲存</button>
+        <button type="button" class="btn-pill primary" id="saveWishBtn">儲存</button>
       </div>
     </div>
     <div class="chip-row" id="wishCatChips">
-      <button class="chip active" data-cat="all">全部</button>
-      <button class="chip" data-cat="sight">景點</button>
-      <button class="chip" data-cat="food">美食</button>
-      <button class="chip" data-cat="shop">購物</button>
+      <button type="button" class="chip active" data-cat="all">全部</button>
+      <button type="button" class="chip" data-cat="sight">景點</button>
+      <button type="button" class="chip" data-cat="food">美食</button>
+      <button type="button" class="chip" data-cat="shop">購物</button>
     </div>
     <div class="chip-row" id="wishAreaChips"></div>
     <div id="wishListContainer"></div>
@@ -1186,7 +1345,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
 
 <!-- 固定底部導覽列（繪本插畫風 SVG 圖示） -->
 <nav class="main-nav" aria-label="主導覽">
-  <!-- 總覽：童話小城堡 -->
   <button type="button" class="nav-btn active" data-tab="overview">
     <span class="nav-ico" aria-hidden="true">
       <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
@@ -1202,26 +1360,20 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
     <span>總覽</span>
   </button>
 
-  <!-- 行程：可愛線圈日曆 -->
   <button type="button" class="nav-btn" data-tab="itinerary">
     <span class="nav-ico" aria-hidden="true">
       <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
         <rect x="4" y="7" width="24" height="21" rx="4" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
-        <path d="M4 13 H28" stroke="#2C3333" stroke-width="2.1"/>
         <path d="M8 7 H24 Q28 7 28 11 V13 H4 V11 Q4 7 8 7 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
         <line x1="10" y1="4" x2="10" y2="9" stroke="#2C3333" stroke-width="2.4" stroke-linecap="round"/>
         <line x1="22" y1="4" x2="22" y2="9" stroke="#2C3333" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="11" cy="19" r="2.1" fill="#F7969E"/>
-        <circle cx="16" cy="19" r="2.1" fill="#EDDD59"/>
-        <circle cx="21" cy="19" r="2.1" fill="#85CED1"/>
-        <circle cx="11" cy="24" r="2.1" fill="#85CED1"/>
-        <circle cx="16" cy="24" r="2.1" fill="#F7969E"/>
+        <circle cx="11" cy="19" r="2.1" fill="#F7969E"/><circle cx="16" cy="19" r="2.1" fill="#EDDD59"/><circle cx="21" cy="19" r="2.1" fill="#85CED1"/>
+        <circle cx="11" cy="24" r="2.1" fill="#85CED1"/><circle cx="16" cy="24" r="2.1" fill="#F7969E"/>
       </svg>
     </span>
     <span>行程</span>
   </button>
 
-  <!-- 清單：打勾小寫字板 -->
   <button type="button" class="nav-btn" data-tab="prep">
     <span class="nav-ico" aria-hidden="true">
       <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
@@ -1236,7 +1388,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
     <span>清單</span>
   </button>
 
-  <!-- 資訊：圓滾滾小錢袋 -->
   <button type="button" class="nav-btn" data-tab="info">
     <span class="nav-ico" aria-hidden="true">
       <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
@@ -1249,7 +1400,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
     <span>資訊</span>
   </button>
 
-  <!-- 願望：微笑許願星 -->
   <button type="button" class="nav-btn" data-tab="wishlist">
     <span class="nav-ico" aria-hidden="true">
       <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
@@ -1267,7 +1417,277 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
 
 <script type="module">
 /* =========================================================
-   1. Firebase 初始化（已整合您的 firebaseConfig）
+   1. 繪本風共用 SVG 小圖示產生器（全站零 Emoji）
+   ========================================================= */
+const SVG_ICONS = {
+  user: `<svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.5" fill="#85CED1" stroke="#2C3333" stroke-width="1.9"/><path d="M5 20 C5 16 8 14 12 14 C16 14 19 16 19 20 Z" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+  cloud: `<svg class="ico-sm" viewBox="0 0 24 24"><path d="M6 17 C4 17 3 15.5 3.6 14 C4 12.8 5.2 12.2 6.5 12.5 C7.2 9.5 9.8 8 12.5 8.5 C14.8 9 16.5 10.8 16.8 13 C18.8 13 20.5 14.3 20.5 15.8 C20.5 16.5 19.5 17 18.2 17 Z" fill="#85CED1" stroke="#2C3333" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+  disk: `<svg class="ico-sm" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="#EDDD59" stroke="#2C3333" stroke-width="1.8"/><rect x="8" y="4" width="8" height="5" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.5"/></svg>`,
+  mapPin: `<svg class="ico-sm" viewBox="0 0 24 24"><path d="M12 21 C12 21 5 14.5 5 9.5 A7 7 0 0 1 19 9.5 C19 14.5 12 21 12 21 Z" fill="#F7969E" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.6"/></svg>`,
+  hotel: `<svg class="ico-sm" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.8"/><rect x="7" y="8" width="3" height="3" fill="#EDDD59"/><rect x="14" y="8" width="3" height="3" fill="#EDDD59"/></svg>`,
+  arrowDown: `<svg class="ico-sm" viewBox="0 0 24 24"><path d="M12 4 V18 M7 13 L12 18 L17 13" fill="none" stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  globe: `<svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#E6F6F7" stroke="#2C3333" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="4" ry="8.5" fill="none" stroke="#2C3333" stroke-width="1.5"/><line x1="3.5" y1="12" x2="20.5" y2="12" stroke="#2C3333" stroke-width="1.5"/></svg>`
+};
+
+const WX_ICONS = {
+  sunny: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#2C3333" stroke-width="2" stroke-linecap="round">
+      <line x1="18" y1="3" x2="18" y2="7"/><line x1="18" y1="29" x2="18" y2="33"/>
+      <line x1="3" y1="18" x2="7" y2="18"/><line x1="29" y1="18" x2="33" y2="18"/>
+      <line x1="7.4" y1="7.4" x2="10.2" y2="10.2"/><line x1="25.8" y1="25.8" x2="28.6" y2="28.6"/>
+      <line x1="7.4" y1="28.6" x2="10.2" y2="25.8"/><line x1="25.8" y1="10.2" x2="28.6" y2="7.4"/>
+    </g>
+    <circle cx="18" cy="18" r="8" fill="#EDDD59" stroke="#2C3333" stroke-width="2.1"/>
+  </svg>`,
+  cloudy: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="23" cy="12" r="5.5" fill="#EDDD59" stroke="#2C3333" stroke-width="1.9"/>
+    <path d="M8 26 C5.5 26 4 23.8 4.8 21.5 C5.4 19.6 7.3 18.7 9.2 19 C10 15.2 13.5 13 17.2 13.5 C20.4 14 22.8 16.5 23.1 19.6 C25.6 19.5 27.5 21.4 27.5 23.5 C27.5 25 26.2 26 24.5 26 Z" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+  </svg>`,
+  rainy: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 21 C5.5 21 4 18.8 4.8 16.5 C5.4 14.6 7.3 13.7 9.2 14 C10 10.2 13.5 8 17.2 8.5 C20.4 9 22.8 11.5 23.1 14.6 C25.6 14.5 27.5 16.4 27.5 18.5 C27.5 20 26.2 21 24.5 21 Z" fill="#C4C4DA" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+    <g stroke="#2A5C6A" stroke-width="2" stroke-linecap="round">
+      <line x1="11" y1="24" x2="9" y2="30"/>
+      <line x1="17" y1="24" x2="15" y2="30"/>
+      <line x1="23" y1="24" x2="21" y2="30"/>
+    </g>
+  </svg>`
+};
+
+/* =========================================================
+   2. 5 大區域繪本風 SVG 插畫庫（含共用晴／陰／全版面細雨圖層）
+   ========================================================= */
+const COMMON_WEATHER_SVG = `
+  <g class="wx-layer wx-sunny">
+    <g class="spin-slow" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round">
+      <line x1="318" y1="12" x2="318" y2="22"/><line x1="318" y1="70" x2="318" y2="80"/>
+      <line x1="284" y1="46" x2="294" y2="46"/><line x1="342" y1="46" x2="352" y2="46"/>
+      <line x1="294" y1="22" x2="301" y2="29"/><line x1="335" y1="63" x2="342" y2="70"/>
+      <line x1="294" y1="70" x2="301" y2="63"/><line x1="335" y1="29" x2="342" y2="22"/>
+    </g>
+    <circle cx="318" cy="46" r="18" fill="#EDDD59" stroke="#2C3333" stroke-width="2.5"/>
+  </g>
+  <g class="wx-layer wx-cloudy">
+    <g class="cloud-drift">
+      <path d="M250 56 C248 44 264 38 273 45 C278 33 298 33 304 45 C315 44 322 54 316 62 L254 62 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
+    </g>
+    <g class="cloud-drift-2">
+      <path d="M48 64 C46 53 60 48 68 54 C74 42 93 43 97 54 C108 53 114 63 108 70 L52 70 Z" fill="#EDEDF4" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g class="wx-layer wx-rainy">
+    <rect x="0" y="0" width="380" height="215" fill="#4A6B78" opacity="0.16"/>
+    <path d="M242 54 C240 41 256 35 266 42 C272 28 296 29 302 42 C315 41 323 53 316 61 L246 61 Z" fill="#AAAAC4" stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M36 48 C34 36 49 31 58 37 C64 25 84 26 89 37 C100 36 107 46 101 54 L40 54 Z" fill="#C4C4DA" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+    <g class="rain-sheet" stroke="#2A5C6A" stroke-width="1.4" stroke-linecap="round" opacity="0.65">
+      <line x1="15" y1="0" x2="5" y2="28"/><line x1="65" y1="40" x2="55" y2="68"/><line x1="115" y1="15" x2="105" y2="43"/>
+      <line x1="165" y1="70" x2="155" y2="98"/><line x1="215" y1="10" x2="205" y2="38"/><line x1="265" y1="55" x2="255" y2="83"/>
+      <line x1="315" y1="20" x2="305" y2="48"/><line x1="365" y1="80" x2="355" y2="108"/><line x1="40" y1="130" x2="30" y2="158"/>
+      <line x1="120" y1="160" x2="110" y2="188"/><line x1="200" y1="145" x2="190" y2="173"/><line x1="280" y1="175" x2="270" y2="203"/>
+      <line x1="350" y1="140" x2="340" y2="168"/><line x1="57" y1="220" x2="47" y2="248"/><line x1="107" y1="260" x2="97" y2="288"/>
+      <line x1="157" y1="235" x2="147" y2="263"/><line x1="207" y1="290" x2="197" y2="318"/><line x1="257" y1="230" x2="247" y2="258"/>
+      <line x1="307" y1="275" x2="297" y2="303"/><line x1="357" y1="240" x2="347" y2="268"/>
+    </g>
+    <g class="rain-sheet s2" stroke="#538694" stroke-width="1.1" stroke-linecap="round">
+      <line x1="38" y1="25" x2="29" y2="50"/><line x1="95" y1="90" x2="86" y2="115"/><line x1="145" y1="45" x2="136" y2="70"/>
+      <line x1="195" y1="115" x2="186" y2="140"/><line x1="245" y1="30" x2="236" y2="55"/><line x1="295" y1="100" x2="286" y2="125"/>
+      <line x1="345" y1="50" x2="336" y2="75"/><line x1="15" y1="175" x2="6" y2="200"/><line x1="140" y1="185" x2="131" y2="210"/>
+      <line x1="240" y1="170" x2="231" y2="195"/><line x1="330" y1="185" x2="321" y2="210"/><line x1="80" y1="245" x2="71" y2="270"/>
+      <line x1="137" y1="310" x2="128" y2="335"/><line x1="187" y1="265" x2="178" y2="290"/><line x1="237" y1="335" x2="228" y2="360"/>
+    </g>
+  </g>
+`;
+
+const AREA_ILLUS = {
+  ueno: `
+    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyUeno" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8FD8F7"/><stop offset="100%" stop-color="#FDECEF"/>
+        </linearGradient>
+      </defs>
+      <rect width="380" height="215" fill="url(#skyUeno)"/>
+      <path d="M0 155 Q110 140 220 154 T380 146 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4"/>
+      <path d="M0 176 Q100 164 210 178 T380 170 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4"/>
+      <rect x="62" y="112" width="12" height="46" rx="3" fill="#A0785A" stroke="#2C3333" stroke-width="2.2"/>
+      <circle cx="68" cy="100" r="28" fill="#F7969E" stroke="#2C3333" stroke-width="2.2"/>
+      <circle cx="48" cy="112" r="18" fill="#FDECEF" stroke="#2C3333" stroke-width="2"/>
+      <circle cx="88" cy="112" r="17" fill="#F7969E" stroke="#2C3333" stroke-width="2"/>
+      <g transform="translate(220, 88)">
+        <rect x="0" y="0" width="125" height="24" rx="5" fill="#F7969E" stroke="#2C3333" stroke-width="2.2"/>
+        <text x="62" y="16" font-size="11" font-weight="900" fill="#FFFDF8" text-anchor="middle">上野・阿美橫町</text>
+        <line x1="12" y1="24" x2="12" y2="72" stroke="#2C3333" stroke-width="4"/>
+        <line x1="113" y1="24" x2="113" y2="72" stroke="#2C3333" stroke-width="4"/>
+        <g class="lantern-sway">
+          <ellipse cx="38" cy="40" rx="8" ry="11" fill="#EDDD59" stroke="#2C3333" stroke-width="2"/>
+        </g>
+        <g class="lantern-sway" style="animation-delay:-1s;">
+          <ellipse cx="86" cy="40" rx="8" ry="11" fill="#FFFDF8" stroke="#2C3333" stroke-width="2"/>
+        </g>
+      </g>
+      <g class="boat-bob" transform="translate(115, 162)">
+        <path d="M0 16 Q18 24 38 16 Q32 6 22 6 L14 6 Q8 0 12 -6" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="13" cy="-7" r="4" fill="#FFFDF8" stroke="#2C3333" stroke-width="2"/>
+      </g>
+      <g transform="translate(155, 118)">
+        <circle cx="16" cy="18" r="14" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.2"/>
+        <circle cx="6" cy="7" r="5" fill="#2C3333"/><circle cx="26" cy="7" r="5" fill="#2C3333"/>
+        <circle cx="11" cy="16" r="3" fill="#2C3333"/><circle cx="21" cy="16" r="3" fill="#2C3333"/>
+        <circle cx="16" cy="21" r="2" fill="#2C3333"/>
+      </g>
+      ${COMMON_WEATHER_SVG}
+    </svg>`,
+
+  disney: `
+    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyDisney" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8FD8F7"/><stop offset="60%" stop-color="#DDF6FB"/><stop offset="100%" stop-color="#FFF2C6"/>
+        </linearGradient>
+      </defs>
+      <rect width="380" height="215" fill="url(#skyDisney)"/>
+      <path d="M58 158 A132 132 0 0 1 322 158" fill="none" stroke="#F7969E" stroke-width="6" opacity="0.45"/>
+      <path d="M64 158 A126 126 0 0 1 316 158" fill="none" stroke="#EDDD59" stroke-width="6" opacity="0.45"/>
+      <path d="M70 158 A120 120 0 0 1 310 158" fill="none" stroke="#85CED1" stroke-width="6" opacity="0.45"/>
+      <path d="M0 154 Q85 130 185 152 T380 144 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M0 174 Q95 160 190 176 T380 168 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
+      <g class="wave-move" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+        <line x1="25" y1="189" x2="72" y2="189"/><line x1="145" y1="198" x2="210" y2="198"/><line x1="280" y1="187" x2="342" y2="187"/>
+      </g>
+      <g class="plane-fly">
+        <path d="M0 32 L22 28 L34 32 L20 35 L8 39 L4 35 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M12 29 L18 22 L22 28 Z" fill="#F7969E" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <g stroke="#2C3333" stroke-width="2">
+        <line x1="28" y1="154" x2="42" y2="118"/><line x1="56" y1="154" x2="42" y2="118"/>
+        <g class="ferris-spin">
+          <circle cx="42" cy="118" r="24" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+          <circle cx="42" cy="118" r="24" fill="none" stroke="#2C3333" stroke-width="2"/>
+          <circle cx="42" cy="94" r="4" fill="#F7969E"/><circle cx="66" cy="118" r="4" fill="#EDDD59"/>
+          <circle cx="42" cy="142" r="4" fill="#85CED1"/><circle cx="18" cy="118" r="4" fill="#AAAAC4"/>
+        </g>
+        <circle cx="42" cy="118" r="4.5" fill="#EDDD59"/>
+      </g>
+      <g stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round">
+        <rect x="148" y="108" width="84" height="56" rx="4" fill="#FFF7FB"/>
+        <rect x="134" y="122" width="22" height="42" fill="#FEEAED"/><rect x="224" y="122" width="22" height="42" fill="#FEEAED"/>
+        <polygon points="145,94 132,122 158,122" fill="#85CED1"/><polygon points="235,94 222,122 248,122" fill="#85CED1"/>
+        <rect x="158" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="166,64 155,88 177,88" fill="#F7969E"/>
+        <rect x="206" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="214,64 203,88 225,88" fill="#F7969E"/>
+        <rect x="172" y="76" width="36" height="38" fill="#FFFDF8"/><polygon points="190,30 166,78 214,78" fill="#2A5C6A"/>
+        <line x1="190" y1="16" x2="190" y2="31"/><polygon points="190,16 205,21 190,26" fill="#EDDD59"/>
+        <path d="M177 164 L177 139 A13 13 0 0 1 203 139 L203 164 Z" fill="#2A5C6A"/>
+        <circle cx="190" cy="94" r="6" fill="#EDDD59"/><circle cx="182" cy="87" r="3" fill="#EDDD59"/><circle cx="198" cy="87" r="3" fill="#EDDD59"/>
+      </g>
+      <g class="balloon-float" stroke="#2C3333" stroke-width="2">
+        <line x1="126" y1="126" x2="122" y2="152" stroke-width="1.6"/>
+        <circle cx="126" cy="116" r="10" fill="#F7969E"/><circle cx="120" cy="106" r="4.5" fill="#F7969E"/><circle cx="132" cy="106" r="4.5" fill="#F7969E"/>
+      </g>
+      <g class="balloon-float b2" stroke="#2C3333" stroke-width="2">
+        <line x1="258" y1="122" x2="262" y2="148" stroke-width="1.6"/>
+        <circle cx="258" cy="112" r="9.5" fill="#EDDD59"/><circle cx="252" cy="102" r="4" fill="#EDDD59"/><circle cx="264" cy="102" r="4" fill="#EDDD59"/>
+      </g>
+      ${COMMON_WEATHER_SVG}
+    </svg>`,
+
+  asukayama: `
+    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyAsuka" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9BE2C0"/><stop offset="100%" stop-color="#FFF4CC"/>
+        </linearGradient>
+      </defs>
+      <rect width="380" height="215" fill="url(#skyAsuka)"/>
+      <path d="M0 150 Q120 95 250 130 T380 120 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4"/>
+      <line x1="22" y1="158" x2="145" y2="98" stroke="#2C3333" stroke-width="5" stroke-linecap="round"/>
+      <g class="monorail-move">
+        <rect x="28" y="132" width="38" height="22" rx="10" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.2"/>
+        <rect x="35" y="137" width="24" height="10" rx="4" fill="#85CED1" stroke="#2C3333" stroke-width="1.6"/>
+        <circle cx="58" cy="126" r="3" fill="#EDDD59" stroke="#2C3333" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(175, 92)">
+        <rect x="0" y="25" width="46" height="45" rx="4" fill="#EDDD59" stroke="#2C3333" stroke-width="2.2"/>
+        <polygon points="23,0 -4,25 50,25" fill="#F7969E" stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M46 42 Q68 42 78 68" fill="none" stroke="#85CED1" stroke-width="9" stroke-linecap="round"/>
+        <path d="M46 42 Q68 42 78 68" fill="none" stroke="#2C3333" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(262, 134)">
+        <rect x="0" y="18" width="84" height="30" rx="4" fill="#2C3333"/>
+        <rect x="58" y="2" width="26" height="24" rx="2" fill="#2C3333"/>
+        <rect x="10" y="6" width="12" height="14" fill="#2C3333"/>
+        <circle cx="18" cy="52" r="8" fill="#5C6767" stroke="#2C3333" stroke-width="2"/>
+        <circle cx="42" cy="52" r="8" fill="#5C6767" stroke="#2C3333" stroke-width="2"/>
+        <circle cx="68" cy="52" r="8" fill="#5C6767" stroke="#2C3333" stroke-width="2"/>
+        <path class="steam-rise" d="M16 4 Q12 -4 19 -12" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      ${COMMON_WEATHER_SVG}
+    </svg>`,
+
+  kiyosumi: `
+    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyKiyo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DDF6FB"/><stop offset="100%" stop-color="#FFFDF8"/>
+        </linearGradient>
+      </defs>
+      <rect width="380" height="215" fill="url(#skyKiyo)"/>
+      <g transform="translate(275, 22)" stroke="#2C3333" stroke-width="2">
+        <polygon points="10,130 18,40 24,40 32,130" fill="#FFFDF8"/>
+        <line x1="21" y1="0" x2="21" y2="40" stroke-width="2.2"/>
+        <rect x="13" y="75" width="16" height="7" rx="3" fill="#85CED1"/>
+        <rect x="16" y="52" width="10" height="6" rx="3" fill="#F7969E"/>
+      </g>
+      <path d="M0 155 Q120 140 240 155 T380 148 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4"/>
+      <path d="M0 172 Q95 162 200 175 T380 168 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4"/>
+      <path d="M125 168 Q175 130 225 168" fill="none" stroke="#F7969E" stroke-width="10" stroke-linecap="round"/>
+      <path d="M125 168 Q175 130 225 168" fill="none" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round"/>
+      <g transform="translate(30, 108)">
+        <rect x="0" y="16" width="84" height="48" rx="4" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.2"/>
+        <rect x="-6" y="8" width="96" height="12" rx="4" fill="#2A5C6A" stroke="#2C3333" stroke-width="2.2"/>
+        <rect x="14" y="30" width="26" height="22" rx="3" fill="#EDDD59" stroke="#2C3333" stroke-width="1.8"/>
+        <rect x="52" y="30" width="18" height="34" rx="2" fill="#A0785A" stroke="#2C3333" stroke-width="1.8"/>
+        <path class="steam-rise" d="M24 4 Q20 -4 26 -12" fill="none" stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-rise s2" d="M36 4 Q32 -4 38 -12" fill="none" stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      ${COMMON_WEATHER_SVG}
+    </svg>`,
+
+  ginza: `
+    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGinza" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFE6CC"/><stop offset="100%" stop-color="#FFFDF8"/>
+        </linearGradient>
+      </defs>
+      <rect width="380" height="215" fill="url(#skyGinza)"/>
+      <rect x="0" y="160" width="380" height="55" fill="#EFEFF6" stroke="#2C3333" stroke-width="2.4"/>
+      <line x1="0" y1="184" x2="380" y2="184" stroke="#2C3333" stroke-width="1.5" stroke-dasharray="10 10"/>
+      <g transform="translate(135, 36)" stroke="#2C3333" stroke-width="2.2">
+        <rect x="18" y="0" width="68" height="38" rx="4" fill="#FFFDF8"/>
+        <circle cx="52" cy="19" r="14" fill="#EDDD59" stroke="#2C3333" stroke-width="2"/>
+        <line x1="52" y1="19" x2="52" y2="10" stroke-width="2" stroke-linecap="round"/>
+        <line x1="52" y1="19" x2="60" y2="19" stroke-width="2" stroke-linecap="round"/>
+        <rect x="0" y="38" width="104" height="86" rx="4" fill="#FFF7FB"/>
+        <rect x="14" y="54" width="22" height="32" rx="3" fill="#85CED1"/>
+        <rect x="41" y="54" width="22" height="32" rx="3" fill="#85CED1"/>
+        <rect x="68" y="54" width="22" height="32" rx="3" fill="#85CED1"/>
+        <rect x="34" y="96" width="36" height="28" rx="2" fill="#2A5C6A"/>
+      </g>
+      <g transform="translate(22, 92)" stroke="#2C3333" stroke-width="2.2">
+        <rect x="0" y="0" width="90" height="68" rx="4" fill="#FDECEF"/>
+        <rect x="12" y="24" width="66" height="32" rx="4" fill="#EDDD59" class="win-glow"/>
+        <text x="45" y="17" font-size="10" font-weight="900" fill="#2C3333" text-anchor="middle" stroke="none">LOFT</text>
+      </g>
+      <g transform="translate(262, 92)" stroke="#2C3333" stroke-width="2.2">
+        <rect x="0" y="0" width="94" height="68" rx="4" fill="#E6F6F7"/>
+        <rect x="14" y="24" width="66" height="32" rx="4" fill="#F7969E" class="win-glow"/>
+        <text x="47" y="17" font-size="10" font-weight="900" fill="#2C3333" text-anchor="middle" stroke="none">UNIQLO</text>
+      </g>
+      ${COMMON_WEATHER_SVG}
+    </svg>`
+};
+
+/* =========================================================
+   3. Firebase 初始化（已整合您的 firebaseConfig）
    ========================================================= */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1295,7 +1715,7 @@ try {
 }
 
 /* =========================================================
-   2. 預設資料（完全對齊 Google Sheet 2030/5/13–5/17 10大2小）
+   4. 預設資料（2030/5/13–5/17 10大2小）
    ========================================================= */
 const TRIP_START = new Date("2030-05-13T08:25:00+08:00");
 const LOW_BUDGET_TWD = 365557;
@@ -1434,7 +1854,7 @@ const DEFAULT_STATE = {
   ]
 };
 
-let state = JSON.parse(localStorage.getItem("tokyo2030_v6_state") || "null") || structuredClone(DEFAULT_STATE);
+let state = JSON.parse(localStorage.getItem("tokyo2030_v7_state") || "null") || structuredClone(DEFAULT_STATE);
 let currentRole = localStorage.getItem("tokyo2030_role") || "";
 let currentDay = "d1";
 let planMode = "sunny";
@@ -1442,18 +1862,22 @@ let wishFilterCat = "all";
 let wishFilterArea = "all";
 
 /* =========================================================
-   3. 狀態儲存與雲端同步
+   5. 狀態儲存與雲端同步
    ========================================================= */
 const syncPill = document.getElementById("syncStatusPill");
+function setSyncPill(mode, text) {
+  syncPill.innerHTML = `${mode === "cloud" ? SVG_ICONS.cloud : SVG_ICONS.disk}<span>${text}</span>`;
+  syncPill.className = `status-pill ${mode}`;
+}
+setSyncPill("local", "本機儲存模式");
+
 function saveState() {
-  localStorage.setItem("tokyo2030_v6_state", JSON.stringify(state));
+  localStorage.setItem("tokyo2030_v7_state", JSON.stringify(state));
   if (cloudEnabled && tripDocRef) {
     setDoc(tripDocRef, state, { merge: true }).then(() => {
-      syncPill.textContent = "☁️ Firebase 已同步";
-      syncPill.className = "status-pill cloud";
+      setSyncPill("cloud", "Firebase 已同步");
     }).catch(() => {
-      syncPill.textContent = "💾 本機儲存（待連線）";
-      syncPill.className = "status-pill local";
+      setSyncPill("local", "本機儲存（待連線）");
     });
   }
 }
@@ -1462,26 +1886,24 @@ if (cloudEnabled && tripDocRef) {
     if (snap.exists()) {
       const cloudData = snap.data();
       state = { ...structuredClone(DEFAULT_STATE), ...cloudData };
-      localStorage.setItem("tokyo2030_v6_state", JSON.stringify(state));
+      localStorage.setItem("tokyo2030_v7_state", JSON.stringify(state));
       renderAll();
     }
-    syncPill.textContent = "☁️ Firebase 雲端連線中";
-    syncPill.className = "status-pill cloud";
+    setSyncPill("cloud", "Firebase 雲端連線中");
   }, () => {
-    syncPill.textContent = "💾 本機儲存模式";
-    syncPill.className = "status-pill local";
+    setSyncPill("local", "本機儲存模式");
   });
 }
 
 /* =========================================================
-   4. 角色登入視窗
+   6. 角色登入視窗
    ========================================================= */
 const roleModal = document.getElementById("roleModal");
 const currentRolePill = document.getElementById("currentRolePill");
 let selectedRoleTmp = currentRole || "媽媽";
 
 function updateRolePill() {
-  currentRolePill.textContent = currentRole ? `👤 ${currentRole}（切換）` : "👤 選擇身分";
+  currentRolePill.innerHTML = `${SVG_ICONS.user}<span>${currentRole ? `${currentRole}（切換）` : "選擇身分"}</span>`;
 }
 if (!currentRole) roleModal.classList.add("open");
 updateRolePill();
@@ -1511,7 +1933,7 @@ document.getElementById("confirmRoleBtn").addEventListener("click", () => {
 });
 
 /* =========================================================
-   5. 導覽分頁、倒數計時、天氣與匯率 API
+   7. 導覽分頁、5 大區域插畫切換、天氣與匯率 API
    ========================================================= */
 document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -1526,7 +1948,7 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
 function updateCountdown() {
   const diff = TRIP_START - new Date();
   const el = document.getElementById("countdownVal");
-  if (diff <= 0) { el.textContent = "旅程進行中 🎉"; return; }
+  if (diff <= 0) { el.textContent = "旅程進行中"; return; }
   const d = Math.floor(diff / 86400000);
   const h = Math.floor((diff % 86400000) / 3600000);
   el.textContent = `${d} 天 ${h} 小時`;
@@ -1534,14 +1956,36 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 60000);
 
-// 天氣預覽切換與即時抓取（Open-Meteo）
-document.querySelectorAll("[data-wx]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.getElementById("heroIllus").dataset.weather = btn.dataset.wx;
-    document.querySelectorAll("[data-wx]").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+let currentArea = "disney";
+let currentWeatherMode = "sunny";
+
+function renderAreaIllus(areaKey) {
+  currentArea = areaKey;
+  const wrap = document.getElementById("heroIllus");
+  wrap.innerHTML = AREA_ILLUS[areaKey] || AREA_ILLUS.disney;
+  wrap.dataset.weather = currentWeatherMode;
+  document.querySelectorAll(".area-pill").forEach(b => {
+    b.classList.toggle("active", b.dataset.area === areaKey);
   });
+}
+
+function applyWeatherMode(mode) {
+  currentWeatherMode = mode;
+  document.getElementById("heroIllus").dataset.weather = mode;
+  document.getElementById("wxIcon").innerHTML = WX_ICONS[mode] || WX_ICONS.sunny;
+  document.querySelectorAll("[data-wx]").forEach(b => b.classList.toggle("active", b.dataset.wx === mode));
+}
+
+document.querySelectorAll(".area-pill").forEach(btn => {
+  btn.addEventListener("click", () => renderAreaIllus(btn.dataset.area));
 });
+document.querySelectorAll("[data-wx]").forEach(btn => {
+  btn.addEventListener("click", () => applyWeatherMode(btn.dataset.wx));
+});
+
+renderAreaIllus("disney");
+applyWeatherMode("sunny");
+
 fetch("https://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=139.6917&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo")
   .then(r => r.json())
   .then(d => {
@@ -1550,17 +1994,14 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=139.691
     const max = Math.round(d.daily.temperature_2m_max[0]);
     const min = Math.round(d.daily.temperature_2m_min[0]);
     const code = d.current_weather.weathercode;
-    const icon = code >= 51 ? "🌧️" : code >= 2 ? "⛅" : "☀️";
     const mode = code >= 51 ? "rainy" : code >= 2 ? "cloudy" : "sunny";
-    document.getElementById("wxIcon").textContent = icon;
     document.getElementById("wxTemp").textContent = `${t}°C`;
     document.getElementById("wxRange").textContent = `東京即時 ${min}–${max}°C`;
-    document.getElementById("heroIllus").dataset.weather = mode;
+    applyWeatherMode(mode);
   }).catch(() => {
     document.getElementById("wxRange").textContent = "東京 5 月均溫 18–23°C";
   });
 
-// 匯率自動更新
 function updateFxUI() {
   document.getElementById("fxRateInput").value = state.fxRate;
   document.getElementById("fxStatusTxt").textContent = `目前匯率：1 JPY ≈ ${state.fxRate} TWD（${state.fxUpdatedAt}）`;
@@ -1600,7 +2041,7 @@ document.getElementById("fxAutoBtn").addEventListener("click", () => {
 if (state.fxAuto) fetchLiveFx();
 
 /* =========================================================
-   6. 每日行程與公費／自費記帳渲染
+   8. 每日行程與公費／自費記帳渲染
    ========================================================= */
 function renderDays() {
   const pills = document.getElementById("dayPills");
@@ -1625,7 +2066,9 @@ function renderDays() {
     <div class="daily-sticky-row">
       <strong>${meta.num} ${meta.date}(${meta.wk})｜${meta.title}</strong>
     </div>
-    <div style="font-size:11px;color:var(--muted);margin-top:2px;">🏨 ${meta.stay}</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:4px;">
+      ${SVG_ICONS.hotel}<span>${meta.stay}</span>
+    </div>
   `;
   document.getElementById("disneyHelperCard").style.display = currentDay === "d2" ? "block" : "none";
 }
@@ -1645,18 +2088,18 @@ function renderTimeline() {
   document.getElementById("dayProgressTxt").textContent = `已完成 ${doneCount}/${list.length}`;
 
   document.getElementById("timelineContainer").innerHTML = list.map((item, idx) => `
-    ${idx > 0 ? `<div class="transit-bar">⬇️ 接續移動</div>` : ""}
+    ${idx > 0 ? `<div class="transit-bar">${SVG_ICONS.arrowDown}<span>接續移動</span></div>` : ""}
     <div class="tl-item cat-${item.cat} ${state.doneSteps[item.id] ? "done" : ""}">
       <div class="tl-top">
         <div>
           <span class="tl-time">${item.time}</span>
           ${item.must ? `<span class="tl-tag tl-must">重點</span>` : ""}
         </div>
-        <button type="button" class="mini-btn" onclick="window.toggleStep('${item.id}')">${state.doneSteps[item.id] ? "↩ 取消" : "✔ 完成"}</button>
+        <button type="button" class="mini-btn" onclick="window.toggleStep('${item.id}')">${state.doneSteps[item.id] ? "取消完成" : "完成"}</button>
       </div>
       <div class="tl-name">${item.name}</div>
       <div class="tl-detail">${item.detail}</div>
-      ${item.map ? `<div class="tl-actions"><a href="${item.map}" target="_blank" rel="noopener" class="btn-pill">📍 Google 地圖</a></div>` : ""}
+      ${item.map ? `<div class="tl-actions"><a href="${item.map}" target="_blank" rel="noopener" class="btn-pill">${SVG_ICONS.mapPin}<span>Google 地圖</span></a></div>` : ""}
     </div>
   `).join("");
 }
@@ -1685,7 +2128,7 @@ function renderExpenses() {
           </div>
           <div style="text-align:right;">
             <strong>¥${e.jpy.toLocaleString()}</strong> <span style="font-size:11px;color:var(--muted);">≈NT$${twd.toLocaleString()}</span>
-            <button type="button" class="mini-btn" style="margin-left:4px;" onclick="window.delExp('${e.id}')">✕</button>
+            <button type="button" class="mini-btn" style="margin-left:4px;" onclick="window.delExp('${e.id}')">刪除</button>
           </div>
         </div>
       `;
@@ -1716,7 +2159,7 @@ document.getElementById("addExpBtn").addEventListener("click", () => {
 });
 
 /* =========================================================
-   7. 準備清單與 .ics 匯出
+   9. 準備清單與 .ics 匯出
    ========================================================= */
 function renderPrep() {
   ["todo", "pack"].forEach(type => {
@@ -1727,7 +2170,7 @@ function renderPrep() {
           <input type="checkbox" ${item.done ? "checked" : ""} onchange="window.togglePrep('${type}','${item.id}')" />
           <span>${item.text}</span>
         </label>
-        <button type="button" class="mini-btn" onclick="window.delPrep('${type}','${item.id}')">✕</button>
+        <button type="button" class="mini-btn" onclick="window.delPrep('${type}','${item.id}')">刪除</button>
       </div>
     `).join("");
   });
@@ -1782,7 +2225,7 @@ document.getElementById("exportIcsBtn").addEventListener("click", () => {
 });
 
 /* =========================================================
-   8. 實用資訊：住宿與「低／高標」總預算條
+   10. 實用資訊：住宿與「低／高標」總預算條
    ========================================================= */
 function renderHotels() {
   document.getElementById("hotelList").innerHTML = HOTELS_DATA.map(h => `
@@ -1794,7 +2237,7 @@ function renderHotels() {
       <div><strong>房型：</strong>${h.planA}<br/><span style="color:var(--muted);">${h.planB}</span></div>
       <div><strong>稅費：</strong>${h.tax}</div>
       <div style="margin-top:4px;">
-        <a href="${h.url}" target="_blank" rel="noopener" class="btn-pill">🌐 官方網站</a>
+        <a href="${h.url}" target="_blank" rel="noopener" class="btn-pill">${SVG_ICONS.globe}<span>官方網站</span></a>
       </div>
     </div>
   `).join("");
@@ -1811,7 +2254,7 @@ function renderBudget() {
       <span>${b.name}</span>
       <div>
         <strong>NT$${b.amt.toLocaleString()}</strong>
-        <button type="button" class="mini-btn" style="margin-left:4px;" onclick="window.delBudget('${b.id}')">✕</button>
+        <button type="button" class="mini-btn" style="margin-left:4px;" onclick="window.delBudget('${b.id}')">刪除</button>
       </div>
     </div>
   `).join("") + `
@@ -1831,7 +2274,7 @@ function renderBudget() {
   fill.style.width = `${pct}%`;
   if (grandTotal > HIGH_BUDGET_TWD) {
     fill.className = "budget-fill over";
-    badge.textContent = "超過高標 ⚠️";
+    badge.textContent = "超過高標";
     badge.style.color = "#C92A2A";
   } else if (grandTotal > LOW_BUDGET_TWD) {
     fill.className = "budget-fill warn";
@@ -1839,7 +2282,7 @@ function renderBudget() {
     badge.style.color = "#D9480F";
   } else {
     fill.className = "budget-fill";
-    badge.textContent = "低標內 ✅";
+    badge.textContent = "低標內";
     badge.style.color = "var(--dragonfly)";
   }
 }
@@ -1860,7 +2303,7 @@ document.getElementById("addBudgetBtn").addEventListener("click", () => {
 });
 
 /* =========================================================
-   9. 願望清單
+   11. 願望清單
    ========================================================= */
 function renderWishlist() {
   const areas = ["all", ...new Set(state.wishlist.map(w => w.area))];
@@ -1882,9 +2325,9 @@ function renderWishlist() {
           <div class="tl-name" style="margin-top:4px;">${w.name}</div>
           <div class="tl-detail">${w.note || ""}</div>
         </div>
-        <button type="button" class="mini-btn" onclick="window.delWish('${w.id}')">✕</button>
+        <button type="button" class="mini-btn" onclick="window.delWish('${w.id}')">刪除</button>
       </div>
-      ${w.map ? `<div class="tl-actions"><a href="${w.map}" target="_blank" rel="noopener" class="btn-pill">📍 地圖</a></div>` : ""}
+      ${w.map ? `<div class="tl-actions"><a href="${w.map}" target="_blank" rel="noopener" class="btn-pill">${SVG_ICONS.mapPin}<span>地圖</span></a></div>` : ""}
     </div>
   `).join("") : `<div style="text-align:center;color:var(--muted);font-size:13px;padding:16px;">目前沒有符合條件的項目。</div>`;
 }
