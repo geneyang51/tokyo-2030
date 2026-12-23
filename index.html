@@ -148,13 +148,16 @@ html, body {
   transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.2s;
 }
 .nav-btn .nav-ico {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
-  line-height: 1;
+}
+.nav-btn .nav-ico svg {
+  width: 26px;
+  height: 26px;
+  display: block;
 }
 .nav-btn.active {
   background: var(--aurora);
@@ -1181,22 +1184,84 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
   </section>
 </div>
 
-<!-- 固定底部導覽列 -->
+<!-- 固定底部導覽列（繪本插畫風 SVG 圖示） -->
 <nav class="main-nav" aria-label="主導覽">
+  <!-- 總覽：童話小城堡 -->
   <button type="button" class="nav-btn active" data-tab="overview">
-    <span class="nav-ico">🏠</span><span>總覽</span>
+    <span class="nav-ico" aria-hidden="true">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="16" width="20" height="12" rx="2" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="16,5 10,16 22,16" fill="#F7969E" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+        <line x1="16" y1="2" x2="16" y2="5.5" stroke="#2C3333" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="16,2 21,3.8 16,5.5" fill="#EDDD59" stroke="#2C3333" stroke-width="1.3" stroke-linejoin="round"/>
+        <polygon points="8,11 4,16 12,16" fill="#85CED1" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/>
+        <polygon points="24,11 20,16 28,16" fill="#85CED1" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round"/>
+        <path d="M13 28 V23 A3 3 0 0 1 19 23 V28 Z" fill="#2A5C6A" stroke="#2C3333" stroke-width="1.8"/>
+      </svg>
+    </span>
+    <span>總覽</span>
   </button>
+
+  <!-- 行程：可愛線圈日曆 -->
   <button type="button" class="nav-btn" data-tab="itinerary">
-    <span class="nav-ico">🗓️</span><span>行程</span>
+    <span class="nav-ico" aria-hidden="true">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="7" width="24" height="21" rx="4" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M4 13 H28" stroke="#2C3333" stroke-width="2.1"/>
+        <path d="M8 7 H24 Q28 7 28 11 V13 H4 V11 Q4 7 8 7 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+        <line x1="10" y1="4" x2="10" y2="9" stroke="#2C3333" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="22" y1="4" x2="22" y2="9" stroke="#2C3333" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="11" cy="19" r="2.1" fill="#F7969E"/>
+        <circle cx="16" cy="19" r="2.1" fill="#EDDD59"/>
+        <circle cx="21" cy="19" r="2.1" fill="#85CED1"/>
+        <circle cx="11" cy="24" r="2.1" fill="#85CED1"/>
+        <circle cx="16" cy="24" r="2.1" fill="#F7969E"/>
+      </svg>
+    </span>
+    <span>行程</span>
   </button>
+
+  <!-- 清單：打勾小寫字板 -->
   <button type="button" class="nav-btn" data-tab="prep">
-    <span class="nav-ico">✅</span><span>清單</span>
+    <span class="nav-ico" aria-hidden="true">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="20" height="23" rx="3.5" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+        <rect x="11" y="3" width="10" height="5.5" rx="2.5" fill="#EDDD59" stroke="#2C3333" stroke-width="2"/>
+        <path d="M10.5 15 L13.2 17.7 L17.5 12.8" fill="none" stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="20" y1="15.5" x2="22.5" y2="15.5" stroke="#2C3333" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10.5 22 L13.2 24.7 L17.5 19.8" fill="none" stroke="#F7969E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="20" y1="22.5" x2="22.5" y2="22.5" stroke="#2C3333" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span>清單</span>
   </button>
+
+  <!-- 資訊：圓滾滾小錢袋 -->
   <button type="button" class="nav-btn" data-tab="info">
-    <span class="nav-ico">💰</span><span>資訊</span>
+    <span class="nav-ico" aria-hidden="true">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 9 L9 4.5 Q16 2.5 23 4.5 L20 9 Z" fill="#F7969E" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M11 10 C6 13 5 20 7 25 C8.5 28 12.5 29 16 29 C19.5 29 23.5 28 25 25 C27 20 26 13 21 10 Z" fill="#EDDD59" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M11 10 Q16 12.5 21 10" fill="none" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M16 15.5 V24 M13 17.5 Q16 15.5 18.8 17.5 Q16 19.5 13.2 21.5 Q16 23.5 19 21.5" fill="none" stroke="#2C3333" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span>資訊</span>
   </button>
+
+  <!-- 願望：微笑許願星 -->
   <button type="button" class="nav-btn" data-tab="wishlist">
-    <span class="nav-ico">⭐</span><span>願望</span>
+    <span class="nav-ico" aria-hidden="true">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 3.5 L19.6 11 L27.8 12.1 L21.8 17.8 L23.3 26 L16 22.1 L8.7 26 L10.2 17.8 L4.2 12.1 L12.4 11 Z" fill="#EDDD59" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
+        <circle cx="13.2" cy="15.8" r="1.2" fill="#2C3333"/>
+        <circle cx="18.8" cy="15.8" r="1.2" fill="#2C3333"/>
+        <path d="M14.2 18.5 Q16 20 17.8 18.5" fill="none" stroke="#2C3333" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="10.8" cy="17.8" r="1.3" fill="#F7969E" opacity="0.8"/>
+        <circle cx="21.2" cy="17.8" r="1.3" fill="#F7969E" opacity="0.8"/>
+      </svg>
+    </span>
+    <span>願望</span>
   </button>
 </nav>
 
