@@ -30,41 +30,6 @@
   --stroke: 2.4px;
   --radius: 20px;
   --radius-sm: 14px;
-  /* 不規則 3 片雲朵飄移（陰天圖層） */
-.cloud-a { animation: cloudMoveA 14s ease-in-out infinite alternate; }
-.cloud-b { animation: cloudMoveB 19s ease-in-out infinite alternate-reverse; }
-.cloud-c { animation: cloudMoveC 11s ease-in-out infinite alternate; }
-@keyframes cloudMoveA {
-  0% { transform: translateX(-18px) translateY(0px); }
-  100% { transform: translateX(22px) translateY(3px); }
-}
-@keyframes cloudMoveB {
-  0% { transform: translateX(-12px) translateY(2px); }
-  100% { transform: translateX(28px) translateY(-2px); }
-}
-@keyframes cloudMoveC {
-  0% { transform: translateX(10px) translateY(-1px); }
-  100% { transform: translateX(-20px) translateY(4px); }
-}
-
-/* 櫻花飄散動畫（上野、飛鳥山共用） */
-.sakura-petal { animation: sakuraFall 5.2s linear infinite; }
-.sakura-petal.p2 { animation-duration: 6.4s; animation-delay: -1.8s; }
-.sakura-petal.p3 { animation-duration: 4.8s; animation-delay: -3.1s; }
-.sakura-petal.p4 { animation-duration: 7.1s; animation-delay: -0.9s; }
-@keyframes sakuraFall {
-  0% { transform: translate(0px, -15px) rotate(0deg); opacity: 0; }
-  12% { opacity: 0.95; }
-  85% { opacity: 0.85; }
-  100% { transform: translate(-48px, 145px) rotate(220deg); opacity: 0; }
-}
-
-/* 都電荒川線路面電車駛過動畫 */
-.tram-ride { animation: tramMove 12s linear infinite; }
-@keyframes tramMove {
-  0% { transform: translateX(-95px); }
-  100% { transform: translateX(420px); }
-}
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -229,7 +194,7 @@ html, body {
 }
 .nav-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--border); }
 
-/* Sections - 強制垂直滿版排列避免並排錯誤 */
+/* Sections - 強制垂直滿版排列 */
 .tab-panel { display: none; width: 100%; }
 .tab-panel.active {
   display: flex;
@@ -420,7 +385,11 @@ html, body {
 .illus-wrap[data-weather="cloudy"] .wx-cloudy { display: inline; }
 .illus-wrap[data-weather="rainy"] .wx-rainy { display: inline; }
 
-.spin-slow { transform-origin: 318px 46px; animation: spin 18s linear infinite; }
+/* 太陽旋轉基準（繞原點自轉，位置由外層 translate 控制） */
+.sun-rays-origin {
+  transform-origin: 0px 0px;
+  animation: spin 18s linear infinite;
+}
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .ferris-spin { transform-origin: 42px 118px; animation: spin 26s linear infinite; }
 .plane-fly { animation: flyAcross 11s linear infinite; }
@@ -430,9 +399,69 @@ html, body {
   90% { opacity: 1; }
   100% { transform: translate(420px, -12px); opacity: 0; }
 }
-.cloud-drift { animation: drift 12s ease-in-out infinite alternate; }
-.cloud-drift-2 { animation: drift 15s ease-in-out infinite alternate-reverse; }
-@keyframes drift { from { transform: translateX(-12px); } to { transform: translateX(18px); } }
+
+/* 不規則 3 片雲朵飄移（陰天圖層） */
+.cloud-a { animation: cloudMoveA 14s ease-in-out infinite alternate; }
+.cloud-b { animation: cloudMoveB 19s ease-in-out infinite alternate-reverse; }
+.cloud-c { animation: cloudMoveC 11s ease-in-out infinite alternate; }
+@keyframes cloudMoveA {
+  0% { transform: translateX(-18px) translateY(0px); }
+  100% { transform: translateX(22px) translateY(3px); }
+}
+@keyframes cloudMoveB {
+  0% { transform: translateX(-12px) translateY(2px); }
+  100% { transform: translateX(28px) translateY(-2px); }
+}
+@keyframes cloudMoveC {
+  0% { transform: translateX(10px) translateY(-1px); }
+  100% { transform: translateX(-20px) translateY(4px); }
+}
+
+/* 雨天烏雲：略為不規則飄移（避開各區地標） */
+.rain-cloud-a { animation: rCloudA 9s ease-in-out infinite alternate; }
+.rain-cloud-b { animation: rCloudB 13s ease-in-out infinite alternate-reverse; }
+@keyframes rCloudA {
+  0% { transform: translate(-8px, 0px); }
+  50% { transform: translate(6px, 2px); }
+  100% { transform: translate(12px, -1px); }
+}
+@keyframes rCloudB {
+  0% { transform: translate(10px, 1px); }
+  50% { transform: translate(-4px, -2px); }
+  100% { transform: translate(-11px, 2px); }
+}
+
+/* 櫻花飄散動畫（上野、飛鳥山共用） */
+.sakura-petal { animation: sakuraFall 5.2s linear infinite; }
+.sakura-petal.p2 { animation-duration: 6.4s; animation-delay: -1.8s; }
+.sakura-petal.p3 { animation-duration: 4.8s; animation-delay: -3.1s; }
+.sakura-petal.p4 { animation-duration: 7.1s; animation-delay: -0.9s; }
+@keyframes sakuraFall {
+  0% { transform: translate(0px, -15px) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.95; }
+  85% { opacity: 0.85; }
+  100% { transform: translate(-48px, 145px) rotate(220deg); opacity: 0; }
+}
+
+/* 都電荒川線路面電車駛過動畫 */
+.tram-ride { animation: tramMove 12s linear infinite; }
+@keyframes tramMove {
+  0% { transform: translateX(-95px); }
+  100% { transform: translateX(420px); }
+}
+
+/* 銀座夜景：車流與行人動畫（外層動畫、內層固定座標） */
+.car-move { animation: carDrive 9s linear infinite; }
+.car-move.c2 { animation-duration: 13s; animation-delay: -4s; }
+@keyframes carDrive {
+  0% { transform: translateX(-70px); }
+  100% { transform: translateX(430px); }
+}
+.walker-move { animation: walkerStroll 14s linear infinite alternate; }
+@keyframes walkerStroll {
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(120px); }
+}
 
 /* 全版面細雨動畫 */
 .rain-sheet { animation: fullRainFall 1.15s linear infinite; }
@@ -458,15 +487,6 @@ html, body {
 }
 .wave-move { animation: wave 4s ease-in-out infinite alternate; }
 @keyframes wave { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
-.monorail-move { animation: monorailRide 6s ease-in-out infinite alternate; }
-@keyframes monorailRide {
-  0% { transform: translate(0px, 0px); }
-  100% { transform: translate(58px, -28px); }
-}
-.lantern-sway { transform-origin: center top; animation: sway 3s ease-in-out infinite alternate; }
-@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
-.boat-bob { animation: bob 3.5s ease-in-out infinite alternate; }
-@keyframes bob { from { transform: translateY(0px); } to { transform: translateY(-4px); } }
 
 /* Weather Bar */
 .wx-bar {
@@ -1474,6 +1494,10 @@ const WX_ICONS = {
     </g>
     <circle cx="18" cy="18" r="8" fill="#EDDD59" stroke="#2C3333" stroke-width="2.1"/>
   </svg>`,
+  clearNight: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+    <path d="M22 6 A11 11 0 1 0 28 24 A8.5 8.5 0 1 1 22 6 Z" fill="#EDDD59" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M26 9 L27.2 11.8 L30 13 L27.2 14.2 L26 17 L24.8 14.2 L22 13 L24.8 11.8 Z" fill="#FCF8D2" stroke="#2C3333" stroke-width="1.2" stroke-linejoin="round"/>
+  </svg>`,
   cloudy: `<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
     <circle cx="23" cy="12" r="5.5" fill="#EDDD59" stroke="#2C3333" stroke-width="1.9"/>
     <path d="M8 26 C5.5 26 4 23.8 4.8 21.5 C5.4 19.6 7.3 18.7 9.2 19 C10 15.2 13.5 13 17.2 13.5 C20.4 14 22.8 16.5 23.1 19.6 C25.6 19.5 27.5 21.4 27.5 23.5 C27.5 25 26.2 26 24.5 26 Z" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
@@ -1489,54 +1513,101 @@ const WX_ICONS = {
 };
 
 /* =========================================================
-   2. // 共用天氣圖層：晴天、3片不規則雲朵陰天、全版面細雨
+   2. 5 大區域繪本風 SVG 插畫庫（智慧避讓太陽／銀座彎月／不規則雨雲）
    ========================================================= */
-const COMMON_WEATHER_SVG = `
-<g class="wx-layer wx-sunny">
-    <g class="spin-slow" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round">
-      <line x1="318" y1="12" x2="318" y2="22"/><line x1="318" y1="70" x2="318" y2="80"/>
-      <line x1="284" y1="46" x2="294" y2="46"/><line x1="342" y1="46" x2="352" y2="46"/>
-      <line x1="294" y1="22" x2="301" y2="29"/><line x1="335" y1="63" x2="342" y2="70"/>
-      <line x1="294" y1="70" x2="301" y2="63"/><line x1="335" y1="29" x2="342" y2="22"/>
+const AREA_SUN_POS = {
+  ueno: { x: 56, y: 42 },
+  disney: { x: 318, y: 46 },
+  asukayama: { x: 64, y: 40 },
+  kiyosumi: { x: 212, y: 44 },
+  ginza: null // 夜景模式：改用彎月＋星空
+};
+
+const AREA_RAIN_CLOUDS = {
+  ueno: { a: { x: 22, y: 14, s: 0.72 }, b: { x: 268, y: 10, s: 0.68 } },
+  disney: { a: { x: 28, y: 12, s: 0.75 }, b: { x: 268, y: 14, s: 0.75 } },
+  asukayama: { a: { x: 26, y: 10, s: 0.72 }, b: { x: 168, y: 12, s: 0.68 } },
+  kiyosumi: { a: { x: 22, y: 12, s: 0.7 }, b: { x: 185, y: 14, s: 0.65 } },
+  ginza: { a: { x: 60, y: 10, s: 0.7 }, b: { x: 256, y: 12, s: 0.68 } }
+};
+
+function getWeatherSVG(areaKey) {
+  const isNight = areaKey === "ginza";
+  const sp = AREA_SUN_POS[areaKey];
+  const rc = AREA_RAIN_CLOUDS[areaKey] || AREA_RAIN_CLOUDS.disney;
+
+  const sunnySVG = isNight
+    ? `<g class="wx-layer wx-sunny">
+        <g transform="translate(86, 36)">
+          <path d="M8 -16 A15 15 0 1 0 18 12 A11.5 11.5 0 1 1 8 -16 Z" fill="#EDDD59" stroke="#182536" stroke-width="1.9" stroke-linejoin="round"/>
+        </g>
+        <g class="sparkle-twinkle" fill="#FCF8D2">
+          <path d="M116 24 L118 29 L123 31 L118 33 L116 38 L114 33 L109 31 L114 29 Z"/>
+          <path d="M262 28 L263.5 31.5 L267 33 L263.5 34.5 L262 38 L260.5 34.5 L257 33 L260.5 31.5 Z"/>
+        </g>
+        <g class="sparkle-twinkle s2" fill="#EDDD59">
+          <circle cx="64" cy="22" r="2"/>
+          <circle cx="294" cy="48" r="1.8"/>
+          <circle cx="236" cy="22" r="1.6"/>
+          <circle cx="152" cy="18" r="1.7"/>
+        </g>
+      </g>`
+    : `<g class="wx-layer wx-sunny">
+        <g transform="translate(${sp.x}, ${sp.y})">
+          <g class="sun-rays-origin" stroke="#2C3333" stroke-width="2.1" stroke-linecap="round">
+            <line x1="0" y1="-28" x2="0" y2="-20"/><line x1="0" y1="20" x2="0" y2="28"/>
+            <line x1="-28" y1="0" x2="-20" y2="0"/><line x1="20" y1="0" x2="28" y2="0"/>
+            <line x1="-20" y1="-20" x2="-14" y2="-14"/><line x1="14" y1="14" x2="20" y2="20"/>
+            <line x1="-20" y1="20" x2="-14" y2="14"/><line x1="14" y1="-14" x2="20" y2="-20"/>
+          </g>
+          <circle cx="0" cy="0" r="15" fill="#EDDD59" stroke="#2C3333" stroke-width="2.3"/>
+        </g>
+      </g>`;
+
+  return `
+    ${sunnySVG}
+    <g class="wx-layer wx-cloudy">
+      <g class="cloud-a">
+        <path d="M238 56 C235 42 252 34 263 42 C270 28 294 27 302 41 C315 39 326 49 320 59 C316 64 244 64 238 56 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+      <g class="cloud-b">
+        <path d="M36 48 C34 38 47 33 56 38 C63 29 82 29 88 38 C98 37 107 43 104 51 L40 51 Z" fill="#E8EAF2" stroke="#2C3333" stroke-width="2" stroke-linejoin="round" opacity="0.92"/>
+      </g>
+      <g class="cloud-c">
+        <path d="M148 72 C146 64 156 59 163 63 C168 55 182 55 187 63 C195 62 201 68 197 74 L151 74 Z" fill="#F4F6FA" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round" opacity="0.88"/>
+      </g>
     </g>
-    <circle cx="318" cy="46" r="18" fill="#EDDD59" stroke="#2C3333" stroke-width="2.5"/>
-  </g>
-  <g class="wx-layer wx-cloudy">
-    <!-- 雲朵 A：大型蓬鬆雲（中速） -->
-    <g class="cloud-a">
-      <path d="M238 56 C235 42 252 34 263 42 C270 28 294 27 302 41 C315 39 326 49 320 59 C316 64 244 64 238 56 Z" fill="#FFFFFF" stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round"/>
+    <g class="wx-layer wx-rainy">
+      <rect x="0" y="0" width="380" height="215" fill="#4A6B78" opacity="0.16"/>
+      <g transform="translate(${rc.a.x}, ${rc.a.y}) scale(${rc.a.s})">
+        <g class="rain-cloud-a">
+          <path d="M0 32 C-2 20 13 14 23 21 C29 8 51 9 57 21 C69 20 77 31 70 39 L4 39 Z" fill="#AAAAC4" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g transform="translate(${rc.b.x}, ${rc.b.y}) scale(${rc.b.s})">
+        <g class="rain-cloud-b">
+          <path d="M0 28 C-2 18 11 13 20 19 C26 8 44 9 49 19 C59 18 66 27 60 34 L4 34 Z" fill="#C4C4DA" stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g class="rain-sheet" stroke="#2A5C6A" stroke-width="1.4" stroke-linecap="round" opacity="0.65">
+        <line x1="15" y1="0" x2="5" y2="28"/><line x1="65" y1="40" x2="55" y2="68"/><line x1="115" y1="15" x2="105" y2="43"/>
+        <line x1="165" y1="70" x2="155" y2="98"/><line x1="215" y1="10" x2="205" y2="38"/><line x1="265" y1="55" x2="255" y2="83"/>
+        <line x1="315" y1="20" x2="305" y2="48"/><line x1="365" y1="80" x2="355" y2="108"/><line x1="40" y1="130" x2="30" y2="158"/>
+        <line x1="120" y1="160" x2="110" y2="188"/><line x1="200" y1="145" x2="190" y2="173"/><line x1="280" y1="175" x2="270" y2="203"/>
+        <line x1="350" y1="140" x2="340" y2="168"/><line x1="57" y1="220" x2="47" y2="248"/><line x1="107" y1="260" x2="97" y2="288"/>
+        <line x1="157" y1="235" x2="147" y2="263"/><line x1="207" y1="290" x2="197" y2="318"/><line x1="257" y1="230" x2="247" y2="258"/>
+        <line x1="307" y1="275" x2="297" y2="303"/><line x1="357" y1="240" x2="347" y2="268"/>
+      </g>
+      <g class="rain-sheet s2" stroke="#538694" stroke-width="1.1" stroke-linecap="round">
+        <line x1="38" y1="25" x2="29" y2="50"/><line x1="95" y1="90" x2="86" y2="115"/><line x1="145" y1="45" x2="136" y2="70"/>
+        <line x1="195" y1="115" x2="186" y2="140"/><line x1="245" y1="30" x2="236" y2="55"/><line x1="295" y1="100" x2="286" y2="125"/>
+        <line x1="345" y1="50" x2="336" y2="75"/><line x1="15" y1="175" x2="6" y2="200"/><line x1="140" y1="185" x2="131" y2="210"/>
+        <line x1="240" y1="170" x2="231" y2="195"/><line x1="330" y1="185" x2="321" y2="210"/><line x1="80" y1="245" x2="71" y2="270"/>
+        <line x1="137" y1="310" x2="128" y2="335"/><line x1="187" y1="265" x2="178" y2="290"/><line x1="237" y1="335" x2="228" y2="360"/>
+      </g>
     </g>
-    <!-- 雲朵 B：扁長灰白雲（慢速反向） -->
-    <g class="cloud-b">
-      <path d="M36 48 C34 38 47 33 56 38 C63 29 82 29 88 38 C98 37 107 43 104 51 L40 51 Z" fill="#E8EAF2" stroke="#2C3333" stroke-width="2" stroke-linejoin="round" opacity="0.92"/>
-    </g>
-    <!-- 雲朵 C：小型可愛圓雲（較快） -->
-    <g class="cloud-c">
-      <path d="M148 72 C146 64 156 59 163 63 C168 55 182 55 187 63 C195 62 201 68 197 74 L151 74 Z" fill="#F4F6FA" stroke="#2C3333" stroke-width="1.9" stroke-linejoin="round" opacity="0.88"/>
-    </g>
-  </g>
-  <g class="wx-layer wx-rainy">
-    <rect x="0" y="0" width="380" height="215" fill="#4A6B78" opacity="0.16"/>
-    <path d="M242 54 C240 41 256 35 266 42 C272 28 296 29 302 42 C315 41 323 53 316 61 L246 61 Z" fill="#AAAAC4" stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M36 48 C34 36 49 31 58 37 C64 25 84 26 89 37 C100 36 107 46 101 54 L40 54 Z" fill="#C4C4DA" stroke="#2C3333" stroke-width="2.1" stroke-linejoin="round"/>
-    <g class="rain-sheet" stroke="#2A5C6A" stroke-width="1.4" stroke-linecap="round" opacity="0.65">
-      <line x1="15" y1="0" x2="5" y2="28"/><line x1="65" y1="40" x2="55" y2="68"/><line x1="115" y1="15" x2="105" y2="43"/>
-      <line x1="165" y1="70" x2="155" y2="98"/><line x1="215" y1="10" x2="205" y2="38"/><line x1="265" y1="55" x2="255" y2="83"/>
-      <line x1="315" y1="20" x2="305" y2="48"/><line x1="365" y1="80" x2="355" y2="108"/><line x1="40" y1="130" x2="30" y2="158"/>
-      <line x1="120" y1="160" x2="110" y2="188"/><line x1="200" y1="145" x2="190" y2="173"/><line x1="280" y1="175" x2="270" y2="203"/>
-      <line x1="350" y1="140" x2="340" y2="168"/><line x1="57" y1="220" x2="47" y2="248"/><line x1="107" y1="260" x2="97" y2="288"/>
-      <line x1="157" y1="235" x2="147" y2="263"/><line x1="207" y1="290" x2="197" y2="318"/><line x1="257" y1="230" x2="247" y2="258"/>
-      <line x1="307" y1="275" x2="297" y2="303"/><line x1="357" y1="240" x2="347" y2="268"/>
-    </g>
-    <g class="rain-sheet s2" stroke="#538694" stroke-width="1.1" stroke-linecap="round">
-      <line x1="38" y1="25" x2="29" y2="50"/><line x1="95" y1="90" x2="86" y2="115"/><line x1="145" y1="45" x2="136" y2="70"/>
-      <line x1="195" y1="115" x2="186" y2="140"/><line x1="245" y1="30" x2="236" y2="55"/><line x1="295" y1="100" x2="286" y2="125"/>
-      <line x1="345" y1="50" x2="336" y2="75"/><line x1="15" y1="175" x2="6" y2="200"/><line x1="140" y1="185" x2="131" y2="210"/>
-      <line x1="240" y1="170" x2="231" y2="195"/><line x1="330" y1="185" x2="321" y2="210"/><line x1="80" y1="245" x2="71" y2="270"/>
-      <line x1="137" y1="310" x2="128" y2="335"/><line x1="187" y1="265" x2="178" y2="290"/><line x1="237" y1="335" x2="228" y2="360"/>
-    </g>
-  </g>
-`;
+  `;
+}
 
 // 飄散櫻花花瓣 SVG（上野、飛鳥山共用）
 const SAKURA_PETALS_SVG = `
@@ -1551,7 +1622,7 @@ const SAKURA_PETALS_SVG = `
 `;
 
 const AREA_ILLUS = {
-  // 1. 上野：上野恩賜公園、五重塔、美食街道（阿美橫町燈籠＋屋台）、櫻花飄散
+  // 1. 上野：上野恩賜公園五重塔、アメ横（日文招牌）、暖簾屋台、櫻花飄散
   ueno: `
     <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -1560,290 +1631,42 @@ const AREA_ILLUS = {
         </linearGradient>
       </defs>
       <rect width="380" height="215" fill="url(#skyUeno)"/>
-      <!-- 公園遠山與草地 -->
       <path d="M0 156 Q95 138 195 154 T380 146 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.3"/>
       <rect x="0" y="170" width="380" height="45" fill="#F3EFE6" stroke="#2C3333" stroke-width="2.2"/>
-      <!-- 上野恩賜公園：五重塔剪影 -->
-      <g transform="translate(115, 58)" stroke="#2C3333" stroke-width="2" stroke-linejoin="round">
-        <line x1="18" y1="0" x2="18" y2="18" stroke-width="2.2"/>
-        <polygon points="18,16 4,28 32,28" fill="#F7969E"/>
-        <rect x="10" y="28" width="16" height="14" fill="#FFFDF8"/>
-        <polygon points="18,40 2,52 34,52" fill="#F7969E"/>
-        <rect x="8" y="52" width="20" height="16" fill="#FFFDF8"/>
-        <polygon points="18,66 0,78 36,78" fill="#F7969E"/>
-        <rect x="6" y="78" width="24" height="22" fill="#FFFDF8"/>
+      <g transform="translate(110, 56)" stroke="#2C3333" stroke-width="2" stroke-linejoin="round">
+        <line x1="20" y1="0" x2="20" y2="18" stroke-width="2.2"/>
+        <polygon points="20,16 5,28 35,28" fill="#F7969E"/>
+        <rect x="11" y="28" width="18" height="14" fill="#FFFDF8"/>
+        <polygon points="20,40 3,52 37,52" fill="#F7969E"/>
+        <rect x="9" y="52" width="22" height="16" fill="#FFFDF8"/>
+        <polygon points="20,66 1,78 39,78" fill="#F7969E"/>
+        <rect x="7" y="78" width="26" height="24" fill="#FFFDF8"/>
       </g>
-      <!-- 盛開櫻花樹 -->
       <g stroke="#2C3333" stroke-width="2.1">
-        <rect x="40" y="114" width="11" height="46" rx="3" fill="#A0785A"/>
-        <circle cx="45" cy="96" r="28" fill="#F7969E"/>
-        <circle cx="24" cy="110" r="18" fill="#FDECEF"/>
+        <rect x="38" y="114" width="12" height="46" rx="3" fill="#A0785A"/>
+        <circle cx="44" cy="96" r="28" fill="#F7969E"/>
+        <circle cx="22" cy="110" r="18" fill="#FDECEF"/>
         <circle cx="66" cy="110" r="17" fill="#F7969E"/>
       </g>
-      <!-- 美食街道：阿美橫町牌坊＋屋台攤位 -->
-      <g transform="translate(198, 78)">
-        <rect x="0" y="0" width="152" height="24" rx="5" fill="#F7969E" stroke="#2C3333" stroke-width="2.2"/>
-        <text x="76" y="16" font-size="11" font-weight="900" fill="#FFFDF8" text-anchor="middle">上野・美食商店街</text>
+      <g transform="translate(194, 78)">
+        <rect x="0" y="0" width="156" height="24" rx="5" fill="#D94848" stroke="#2C3333" stroke-width="2.2"/>
+        <text x="78" y="16" font-size="11.5" font-weight="900" fill="#FFFDF8" text-anchor="middle" letter-spacing="2">アメ横</text>
         <line x1="12" y1="24" x2="12" y2="92" stroke="#2C3333" stroke-width="3.6"/>
-        <line x1="140" y1="24" x2="140" y2="92" stroke="#2C3333" stroke-width="3.6"/>
-        <!-- 屋台小店 -->
-        <rect x="26" y="52" width="98" height="40" rx="3" fill="#FFFDF8" stroke="#2C3333" stroke-width="2"/>
-        <polygon points="20,52 130,52 122,38 28,38" fill="#2A5C6A" stroke="#2C3333" stroke-width="2"/>
-        <rect x="34" y="54" width="22" height="14" rx="2" fill="#EDDD59" stroke="#2C3333" stroke-width="1.5"/>
-        <rect x="64" y="54" width="22" height="14" rx="2" fill="#F7969E" stroke="#2C3333" stroke-width="1.5"/>
-        <rect x="94" y="54" width="22" height="14" rx="2" fill="#85CED1" stroke="#2C3333" stroke-width="1.5"/>
-        <g class="lantern-sway"><ellipse cx="22" cy="34" rx="6" ry="8.5" fill="#EDDD59" stroke="#2C3333" stroke-width="1.8"/></g>
-        <g class="lantern-sway" style="animation-delay:-1.2s;"><ellipse cx="128" cy="34" rx="6" ry="8.5" fill="#F7969E" stroke="#2C3333" stroke-width="1.8"/></g>
+        <line x1="144" y1="24" x2="144" y2="92" stroke="#2C3333" stroke-width="3.6"/>
+        <rect x="26" y="52" width="104" height="40" rx="3" fill="#FFFDF8" stroke="#2C3333" stroke-width="2"/>
+        <polygon points="20,52 136,52 128,36 28,36" fill="#2A5C6A" stroke="#2C3333" stroke-width="2"/>
+        <rect x="34" y="53" width="24" height="15" rx="2" fill="#EDDD59" stroke="#2C3333" stroke-width="1.5"/>
+        <rect x="66" y="53" width="24" height="15" rx="2" fill="#F7969E" stroke="#2C3333" stroke-width="1.5"/>
+        <rect x="98" y="53" width="24" height="15" rx="2" fill="#85CED1" stroke="#2C3333" stroke-width="1.5"/>
+        <text x="46" y="64" font-size="7" font-weight="900" fill="#2C3333" text-anchor="middle">麺</text>
+        <text x="78" y="64" font-size="7" font-weight="900" fill="#2C3333" text-anchor="middle">肉</text>
+        <text x="110" y="64" font-size="7" font-weight="900" fill="#2C3333" text-anchor="middle">茶</text>
       </g>
       ${SAKURA_PETALS_SVG}
-      ${COMMON_WEATHER_SVG}
+      ${getWeatherSVG("ueno")}
     </svg>`,
 
-  // 2. 東京迪士尼（保持原有夢幻城堡與摩天輪）
-  disney: `
-    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="skyDisney" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8FD8F7"/><stop offset="60%" stop-color="#DDF6FB"/><stop offset="100%" stop-color="#FFF2C6"/>
-        </linearGradient>
-      </defs>
-      <rect width="380" height="215" fill="url(#skyDisney)"/>
-      <path d="M58 158 A132 132 0 0 1 322 158" fill="none" stroke="#F7969E" stroke-width="6" opacity="0.45"/>
-      <path d="M64 158 A126 126 0 0 1 316 158" fill="none" stroke="#EDDD59" stroke-width="6" opacity="0.45"/>
-      <path d="M70 158 A120 120 0 0 1 310 158" fill="none" stroke="#85CED1" stroke-width="6" opacity="0.45"/>
-      <path d="M0 154 Q85 130 185 152 T380 144 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M0 174 Q95 160 190 176 T380 168 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4" stroke-linejoin="round"/>
-      <g class="wave-move" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
-        <line x1="25" y1="189" x2="72" y2="189"/><line x1="145" y1="198" x2="210" y2="198"/><line x1="280" y1="187" x2="342" y2="187"/>
-      </g>
-      <g stroke="#2C3333" stroke-width="2">
-        <line x1="28" y1="154" x2="42" y2="118"/><line x1="56" y1="154" x2="42" y2="118"/>
-        <g class="ferris-spin">
-          <circle cx="42" cy="118" r="24" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-          <circle cx="42" cy="118" r="24" fill="none" stroke="#2C3333" stroke-width="2"/>
-          <circle cx="42" cy="94" r="4" fill="#F7969E"/><circle cx="66" cy="118" r="4" fill="#EDDD59"/>
-          <circle cx="42" cy="142" r="4" fill="#85CED1"/><circle cx="18" cy="118" r="4" fill="#AAAAC4"/>
-        </g>
-        <circle cx="42" cy="118" r="4.5" fill="#EDDD59"/>
-      </g>
-      <g stroke="#2C3333" stroke-width="2.3" stroke-linejoin="round">
-        <rect x="148" y="108" width="84" height="56" rx="4" fill="#FFF7FB"/>
-        <rect x="134" y="122" width="22" height="42" fill="#FEEAED"/><rect x="224" y="122" width="22" height="42" fill="#FEEAED"/>
-        <polygon points="145,94 132,122 158,122" fill="#85CED1"/><polygon points="235,94 222,122 248,122" fill="#85CED1"/>
-        <rect x="158" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="166,64 155,88 177,88" fill="#F7969E"/>
-        <rect x="206" y="88" width="16" height="32" fill="#FFFDF8"/><polygon points="214,64 203,88 225,88" fill="#F7969E"/>
-        <rect x="172" y="76" width="36" height="38" fill="#FFFDF8"/><polygon points="190,30 166,78 214,78" fill="#2A5C6A"/>
-        <line x1="190" y1="16" x2="190" y2="31"/><polygon points="190,16 205,21 190,26" fill="#EDDD59"/>
-        <path d="M177 164 L177 139 A13 13 0 0 1 203 139 L203 164 Z" fill="#2A5C6A"/>
-        <circle cx="190" cy="94" r="6" fill="#EDDD59"/><circle cx="182" cy="87" r="3" fill="#EDDD59"/><circle cx="198" cy="87" r="3" fill="#EDDD59"/>
-      </g>
-      <g class="balloon-float" stroke="#2C3333" stroke-width="2">
-        <line x1="126" y1="126" x2="122" y2="152" stroke-width="1.6"/>
-        <circle cx="126" cy="116" r="10" fill="#F7969E"/><circle cx="120" cy="106" r="4.5" fill="#F7969E"/><circle cx="132" cy="106" r="4.5" fill="#F7969E"/>
-      </g>
-      <g class="balloon-float b2" stroke="#2C3333" stroke-width="2">
-        <line x1="258" y1="122" x2="262" y2="148" stroke-width="1.6"/>
-        <circle cx="258" cy="112" r="9.5" fill="#EDDD59"/><circle cx="252" cy="102" r="4" fill="#EDDD59"/><circle cx="264" cy="102" r="4" fill="#EDDD59"/>
-      </g>
-      ${COMMON_WEATHER_SVG}
-    </svg>`,
-
-  // 3. 飛鳥山：公園野餐場景、櫻花飄散、都電荒川線路面電車
-  asukayama: `
-    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="skyAsuka" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#A6E4F7"/><stop offset="100%" stop-color="#FFF5E6"/>
-        </linearGradient>
-      </defs>
-      <rect width="380" height="215" fill="url(#skyAsuka)"/>
-      <!-- 櫻花樹群背景 -->
-      <g stroke="#2C3333" stroke-width="2">
-        <rect x="46" y="88" width="10" height="44" rx="2" fill="#A0785A"/>
-        <circle cx="51" cy="74" r="24" fill="#F7969E"/><circle cx="32" cy="84" r="15" fill="#FDECEF"/>
-        <rect x="302" y="86" width="11" height="46" rx="2" fill="#A0785A"/>
-        <circle cx="307" cy="72" r="26" fill="#FDECEF"/><circle cx="328" cy="82" r="16" fill="#F7969E"/>
-      </g>
-      <!-- 公園綠地 -->
-      <path d="M0 128 Q120 105 260 126 T380 118 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.3"/>
-      <!-- 野餐場景（格紋野餐墊＋野餐籃＋餐點） -->
-      <g transform="translate(115, 134)">
-        <polygon points="10,0 130,0 148,26 -8,26" fill="#FDECEF" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
-        <line x1="40" y1="0" x2="32" y2="26" stroke="#F7969E" stroke-width="2.2"/>
-        <line x1="70" y1="0" x2="70" y2="26" stroke="#F7969E" stroke-width="2.2"/>
-        <line x1="100" y1="0" x2="108" y2="26" stroke="#F7969E" stroke-width="2.2"/>
-        <!-- 野餐籃 -->
-        <rect x="26" y="-12" width="28" height="18" rx="4" fill="#EDDD59" stroke="#2C3333" stroke-width="1.9"/>
-        <path d="M32 -12 Q40 -22 48 -12" fill="none" stroke="#2C3333" stroke-width="1.9"/>
-        <!-- 便當盒與飲料杯 -->
-        <rect x="78" y="-4" width="22" height="11" rx="2" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.8"/>
-        <circle cx="114" cy="4" r="4.5" fill="#85CED1" stroke="#2C3333" stroke-width="1.6"/>
-      </g>
-      <!-- 荒川線路面電車軌道 -->
-      <rect x="0" y="178" width="380" height="37" fill="#E6E4DE" stroke="#2C3333" stroke-width="2.2"/>
-      <line x1="0" y1="194" x2="380" y2="194" stroke="#5C6767" stroke-width="2.5"/>
-      <line x1="0" y1="201" x2="380" y2="201" stroke="#5C6767" stroke-width="2.5"/>
-      <!-- 荒川線路面電車（黃綠經典色，駛過動畫） -->
-      <g class="tram-ride" transform="translate(0, 146)">
-        <!-- 集電弓 -->
-        <path d="M38 14 L46 4 L54 14 M36 4 L56 4" fill="none" stroke="#2C3333" stroke-width="1.8" stroke-linecap="round"/>
-        <!-- 車廂主體 -->
-        <rect x="4" y="14" width="84" height="32" rx="6" fill="#EDDD59" stroke="#2C3333" stroke-width="2.2"/>
-        <rect x="4" y="32" width="84" height="14" rx="2" fill="#4E9E6E" stroke="#2C3333" stroke-width="2"/>
-        <!-- 車窗 -->
-        <rect x="12" y="20" width="16" height="10" rx="2" fill="#E6F6F7" stroke="#2C3333" stroke-width="1.6"/>
-        <rect x="33" y="20" width="16" height="10" rx="2" fill="#E6F6F7" stroke="#2C3333" stroke-width="1.6"/>
-        <rect x="54" y="20" width="16" height="10" rx="2" fill="#E6F6F7" stroke="#2C3333" stroke-width="1.6"/>
-        <circle cx="80" cy="39" r="3" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.2"/>
-        <circle cx="20" cy="48" r="5" fill="#2C3333"/><circle cx="70" cy="48" r="5" fill="#2C3333"/>
-      </g>
-      ${SAKURA_PETALS_SVG}
-      ${COMMON_WEATHER_SVG}
-    </svg>`,
-
-  // 4. 清澄白河：文青風咖啡廳、手沖咖啡意象、遠方晴空塔
-  kiyosumi: `
-    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="skyKiyo" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#DDF6FB"/><stop offset="100%" stop-color="#FFFDF8"/>
-        </linearGradient>
-      </defs>
-      <rect width="380" height="215" fill="url(#skyKiyo)"/>
-      <!-- 遠方東京晴空塔 -->
-      <g transform="translate(278, 16)" stroke="#2C3333" stroke-width="2">
-        <polygon points="10,144 18,44 24,44 32,144" fill="#FFFDF8"/>
-        <line x1="21" y1="0" x2="21" y2="44" stroke-width="2.2"/>
-        <rect x="13" y="82" width="16" height="7" rx="3" fill="#85CED1"/>
-        <rect x="16" y="58" width="10" height="6" rx="3" fill="#F7969E"/>
-      </g>
-      <!-- 街道與庭園水池 -->
-      <path d="M0 158 Q130 144 260 158 T380 150 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.2"/>
-      <rect x="0" y="172" width="380" height="43" fill="#F3EFE6" stroke="#2C3333" stroke-width="2.2"/>
-      <!-- 文青風手沖咖啡館 -->
-      <g transform="translate(36, 76)">
-        <!-- 建築主體 -->
-        <rect x="0" y="22" width="142" height="74" rx="5" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.3"/>
-        <!-- 遮雨棚 -->
-        <rect x="-8" y="12" width="158" height="16" rx="5" fill="#2A5C6A" stroke="#2C3333" stroke-width="2.2"/>
-        <text x="71" y="24" font-size="9.5" font-weight="900" fill="#EDDD59" text-anchor="middle" letter-spacing="1.5">KIYOSUMI COFFEE</text>
-        <!-- 大片文青落地窗 -->
-        <rect x="14" y="40" width="64" height="42" rx="4" fill="#FCF8D2" stroke="#2C3333" stroke-width="2" class="win-glow"/>
-        <line x1="46" y1="40" x2="46" y2="82" stroke="#2C3333" stroke-width="1.6"/>
-        <!-- 木質大門 -->
-        <rect x="92" y="40" width="34" height="56" rx="3" fill="#C49A7A" stroke="#2C3333" stroke-width="2"/>
-        <circle cx="100" cy="70" r="2.2" fill="#EDDD59" stroke="#2C3333" stroke-width="1.2"/>
-        <!-- 門口小盆栽 -->
-        <rect x="8" y="84" width="10" height="12" rx="2" fill="#F7969E" stroke="#2C3333" stroke-width="1.6"/>
-        <circle cx="13" cy="79" r="6" fill="#4E9E6E" stroke="#2C3333" stroke-width="1.6"/>
-        <!-- 屋頂手沖咖啡熱氣 -->
-        <path class="steam-rise" d="M36 6 Q32 -4 38 -12" fill="none" stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round"/>
-        <path class="steam-rise s2" d="M50 6 Q46 -4 52 -12" fill="none" stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round"/>
-      </g>
-      <!-- 文青咖啡立牌與外帶杯 -->
-      <g transform="translate(202, 134)">
-        <polygon points="8,0 32,0 36,38 4,38" fill="#2C3333"/>
-        <rect x="11" y="6" width="18" height="22" rx="2" fill="#FFFDF8"/>
-        <circle cx="20" cy="17" r="4.5" fill="#C49A7A"/>
-      </g>
-      ${COMMON_WEATHER_SVG}
-    </svg>`,
-
-  // 5. 銀座：繁華都市天際線、和光鐘樓、精品櫥窗與購物樂趣
-  ginza: `
-    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="skyGinza" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFE6CC"/><stop offset="100%" stop-color="#FFFDF8"/>
-        </linearGradient>
-      </defs>
-      <rect width="380" height="215" fill="url(#skyGinza)"/>
-      <!-- 繁華都市高樓背景剪影 -->
-      <rect x="8" y="42" width="44" height="120" rx="3" fill="#EFEFF6" stroke="#2C3333" stroke-width="2"/>
-      <rect x="328" y="34" width="46" height="128" rx="3" fill="#EFEFF6" stroke="#2C3333" stroke-width="2"/>
-      <g fill="#85CED1" opacity="0.65">
-        <rect x="16" y="54" width="8" height="10" rx="1"/><rect x="32" y="54" width="8" height="10" rx="1"/>
-        <rect x="16" y="72" width="8" height="10" rx="1"/><rect x="32" y="72" width="8" height="10" rx="1"/>
-        <rect x="336" y="48" width="9" height="11" rx="1"/><rect x="353" y="48" width="9" height="11" rx="1"/>
-        <rect x="336" y="68" width="9" height="11" rx="1"/><rect x="353" y="68" width="9" height="11" rx="1"/>
-      </g>
-      <!-- 銀座大道與斑馬線 -->
-      <rect x="0" y="162" width="380" height="53" fill="#E6E4E8" stroke="#2C3333" stroke-width="2.4"/>
-      <line x1="0" y1="186" x2="380" y2="186" stroke="#FFFDF8" stroke-width="3" stroke-dasharray="14 10"/>
-      <!-- 銀座和光鐘樓 -->
-      <g transform="translate(136, 36)" stroke="#2C3333" stroke-width="2.2">
-        <rect x="18" y="0" width="68" height="38" rx="4" fill="#FFFDF8"/>
-        <circle cx="52" cy="19" r="14" fill="#EDDD59" stroke="#2C3333" stroke-width="2"/>
-        <line x1="52" y1="19" x2="52" y2="10" stroke-width="2" stroke-linecap="round"/>
-        <line x1="52" y1="19" x2="60" y2="19" stroke-width="2" stroke-linecap="round"/>
-        <rect x="0" y="38" width="104" height="88" rx="4" fill="#FFF7FB"/>
-        <rect x="12" y="54" width="22" height="32" rx="3" fill="#85CED1" class="win-glow"/>
-        <rect x="41" y="54" width="22" height="32" rx="3" fill="#85CED1" class="win-glow"/>
-        <rect x="70" y="54" width="22" height="32" rx="3" fill="#85CED1" class="win-glow"/>
-        <rect x="34" y="98" width="36" height="28" rx="2" fill="#2A5C6A"/>
-      </g>
-      <!-- 旗艦百貨與櫥窗 -->
-      <g transform="translate(26, 94)" stroke="#2C3333" stroke-width="2.1">
-        <rect x="0" y="0" width="96" height="68" rx="4" fill="#FDECEF"/>
-        <rect x="12" y="24" width="72" height="32" rx="4" fill="#EDDD59" class="win-glow"/>
-        <text x="48" y="17" font-size="10" font-weight="900" fill="#2C3333" text-anchor="middle" stroke="none">GINZA LOFT</text>
-      </g>
-      <g transform="translate(254, 94)" stroke="#2C3333" stroke-width="2.1">
-        <rect x="0" y="0" width="96" height="68" rx="4" fill="#E6F6F7"/>
-        <rect x="12" y="24" width="72" height="32" rx="4" fill="#F7969E" class="win-glow"/>
-        <text x="48" y="17" font-size="10" font-weight="900" fill="#2C3333" text-anchor="middle" stroke="none">UNIQLO</text>
-      </g>
-      <!-- 購物袋樂趣意象 -->
-      <g transform="translate(106, 152)">
-        <rect x="0" y="6" width="16" height="18" rx="2" fill="#F7969E" stroke="#2C3333" stroke-width="1.7"/>
-        <path d="M4 6 Q8 -2 12 6" fill="none" stroke="#2C3333" stroke-width="1.6"/>
-        <rect x="148" y="4" width="18" height="20" rx="2" fill="#EDDD59" stroke="#2C3333" stroke-width="1.7"/>
-        <path d="M153 4 Q157 -4 161 4" fill="none" stroke="#2C3333" stroke-width="1.6"/>
-      </g>
-      ${COMMON_WEATHER_SVG}
-    </svg>`
-};
-
-const AREA_ILLUS = {
-  ueno: `
-    <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="skyUeno" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8FD8F7"/><stop offset="100%" stop-color="#FDECEF"/>
-        </linearGradient>
-      </defs>
-      <rect width="380" height="215" fill="url(#skyUeno)"/>
-      <path d="M0 155 Q110 140 220 154 T380 146 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4"/>
-      <path d="M0 176 Q100 164 210 178 T380 170 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4"/>
-      <rect x="62" y="112" width="12" height="46" rx="3" fill="#A0785A" stroke="#2C3333" stroke-width="2.2"/>
-      <circle cx="68" cy="100" r="28" fill="#F7969E" stroke="#2C3333" stroke-width="2.2"/>
-      <circle cx="48" cy="112" r="18" fill="#FDECEF" stroke="#2C3333" stroke-width="2"/>
-      <circle cx="88" cy="112" r="17" fill="#F7969E" stroke="#2C3333" stroke-width="2"/>
-      <g transform="translate(220, 88)">
-        <rect x="0" y="0" width="125" height="24" rx="5" fill="#F7969E" stroke="#2C3333" stroke-width="2.2"/>
-        <text x="62" y="16" font-size="11" font-weight="900" fill="#FFFDF8" text-anchor="middle">上野・阿美橫町</text>
-        <line x1="12" y1="24" x2="12" y2="72" stroke="#2C3333" stroke-width="4"/>
-        <line x1="113" y1="24" x2="113" y2="72" stroke="#2C3333" stroke-width="4"/>
-        <g class="lantern-sway">
-          <ellipse cx="38" cy="40" rx="8" ry="11" fill="#EDDD59" stroke="#2C3333" stroke-width="2"/>
-        </g>
-        <g class="lantern-sway" style="animation-delay:-1s;">
-          <ellipse cx="86" cy="40" rx="8" ry="11" fill="#FFFDF8" stroke="#2C3333" stroke-width="2"/>
-        </g>
-      </g>
-      <g class="boat-bob" transform="translate(115, 162)">
-        <path d="M0 16 Q18 24 38 16 Q32 6 22 6 L14 6 Q8 0 12 -6" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round"/>
-        <circle cx="13" cy="-7" r="4" fill="#FFFDF8" stroke="#2C3333" stroke-width="2"/>
-      </g>
-      <g transform="translate(155, 118)">
-        <circle cx="16" cy="18" r="14" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.2"/>
-        <circle cx="6" cy="7" r="5" fill="#2C3333"/><circle cx="26" cy="7" r="5" fill="#2C3333"/>
-        <circle cx="11" cy="16" r="3" fill="#2C3333"/><circle cx="21" cy="16" r="3" fill="#2C3333"/>
-        <circle cx="16" cy="21" r="2" fill="#2C3333"/>
-      </g>
-      ${COMMON_WEATHER_SVG}
-    </svg>`,
-
+  // 2. 東京迪士尼（夢幻城堡與摩天輪）
   disney: `
     <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -1893,42 +1716,60 @@ const AREA_ILLUS = {
         <line x1="258" y1="122" x2="262" y2="148" stroke-width="1.6"/>
         <circle cx="258" cy="112" r="9.5" fill="#EDDD59"/><circle cx="252" cy="102" r="4" fill="#EDDD59"/><circle cx="264" cy="102" r="4" fill="#EDDD59"/>
       </g>
-      ${COMMON_WEATHER_SVG}
+      ${getWeatherSVG("disney")}
     </svg>`,
 
+  // 3. 飛鳥山：荒川線電車貼合軌道、野餐場景、櫻花飄散
   asukayama: `
     <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="skyAsuka" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#9BE2C0"/><stop offset="100%" stop-color="#FFF4CC"/>
+          <stop offset="0%" stop-color="#A6E4F7"/><stop offset="100%" stop-color="#FFF5E6"/>
         </linearGradient>
       </defs>
       <rect width="380" height="215" fill="url(#skyAsuka)"/>
-      <path d="M0 150 Q120 95 250 130 T380 120 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4"/>
-      <line x1="22" y1="158" x2="145" y2="98" stroke="#2C3333" stroke-width="5" stroke-linecap="round"/>
-      <g class="monorail-move">
-        <rect x="28" y="132" width="38" height="22" rx="10" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.2"/>
-        <rect x="35" y="137" width="24" height="10" rx="4" fill="#85CED1" stroke="#2C3333" stroke-width="1.6"/>
-        <circle cx="58" cy="126" r="3" fill="#EDDD59" stroke="#2C3333" stroke-width="1.5"/>
+      <g transform="translate(245, 78)" stroke="#2C3333" stroke-width="1.9">
+        <rect x="0" y="18" width="28" height="30" rx="3" fill="#EDDD59"/>
+        <polygon points="14,0 -3,18 31,18" fill="#F7969E"/>
+        <path d="M28 28 Q42 28 48 46" fill="none" stroke="#85CED1" stroke-width="6" stroke-linecap="round"/>
       </g>
-      <g transform="translate(175, 92)">
-        <rect x="0" y="25" width="46" height="45" rx="4" fill="#EDDD59" stroke="#2C3333" stroke-width="2.2"/>
-        <polygon points="23,0 -4,25 50,25" fill="#F7969E" stroke="#2C3333" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M46 42 Q68 42 78 68" fill="none" stroke="#85CED1" stroke-width="9" stroke-linecap="round"/>
-        <path d="M46 42 Q68 42 78 68" fill="none" stroke="#2C3333" stroke-width="2" stroke-linecap="round"/>
+      <g stroke="#2C3333" stroke-width="2">
+        <rect x="46" y="88" width="10" height="44" rx="2" fill="#A0785A"/>
+        <circle cx="51" cy="74" r="24" fill="#F7969E"/><circle cx="32" cy="84" r="15" fill="#FDECEF"/>
+        <rect x="312" y="86" width="11" height="46" rx="2" fill="#A0785A"/>
+        <circle cx="317" cy="72" r="26" fill="#FDECEF"/><circle cx="338" cy="82" r="16" fill="#F7969E"/>
       </g>
-      <g transform="translate(262, 134)">
-        <rect x="0" y="18" width="84" height="30" rx="4" fill="#2C3333"/>
-        <rect x="58" y="2" width="26" height="24" rx="2" fill="#2C3333"/>
-        <rect x="10" y="6" width="12" height="14" fill="#2C3333"/>
-        <circle cx="18" cy="52" r="8" fill="#5C6767" stroke="#2C3333" stroke-width="2"/>
-        <circle cx="42" cy="52" r="8" fill="#5C6767" stroke="#2C3333" stroke-width="2"/>
-        <circle cx="68" cy="52" r="8" fill="#5C6767" stroke="#2C3333" stroke-width="2"/>
-        <path class="steam-rise" d="M16 4 Q12 -4 19 -12" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0 128 Q120 108 260 126 T380 118 L380 182 L0 182 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.3"/>
+      <g transform="translate(105, 134)">
+        <polygon points="10,0 130,0 148,24 -8,24" fill="#FDECEF" stroke="#2C3333" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="40" y1="0" x2="32" y2="24" stroke="#F7969E" stroke-width="2.2"/>
+        <line x1="70" y1="0" x2="70" y2="24" stroke="#F7969E" stroke-width="2.2"/>
+        <line x1="100" y1="0" x2="108" y2="24" stroke="#F7969E" stroke-width="2.2"/>
+        <rect x="26" y="-12" width="28" height="17" rx="4" fill="#EDDD59" stroke="#2C3333" stroke-width="1.9"/>
+        <path d="M32 -12 Q40 -22 48 -12" fill="none" stroke="#2C3333" stroke-width="1.9"/>
+        <rect x="78" y="-4" width="22" height="10" rx="2" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.8"/>
+        <circle cx="114" cy="4" r="4.5" fill="#85CED1" stroke="#2C3333" stroke-width="1.6"/>
       </g>
-      ${COMMON_WEATHER_SVG}
+      <rect x="0" y="182" width="380" height="33" fill="#E6E4DE" stroke="#2C3333" stroke-width="2.2"/>
+      <line x1="0" y1="196" x2="380" y2="196" stroke="#5C6767" stroke-width="2.4"/>
+      <line x1="0" y1="204" x2="380" y2="204" stroke="#5C6767" stroke-width="2.4"/>
+      <g class="tram-ride">
+        <g transform="translate(0, 152)">
+          <path d="M38 14 L46 4 L54 14 M36 4 L56 4" fill="none" stroke="#2C3333" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="4" y="14" width="84" height="30" rx="6" fill="#EDDD59" stroke="#2C3333" stroke-width="2.2"/>
+          <rect x="4" y="30" width="84" height="14" rx="2" fill="#4E9E6E" stroke="#2C3333" stroke-width="2"/>
+          <rect x="12" y="19" width="16" height="9" rx="2" fill="#E6F6F7" stroke="#2C3333" stroke-width="1.6"/>
+          <rect x="33" y="19" width="16" height="9" rx="2" fill="#E6F6F7" stroke="#2C3333" stroke-width="1.6"/>
+          <rect x="54" y="19" width="16" height="9" rx="2" fill="#E6F6F7" stroke="#2C3333" stroke-width="1.6"/>
+          <circle cx="80" cy="37" r="2.8" fill="#FFFDF8" stroke="#2C3333" stroke-width="1.2"/>
+          <circle cx="20" cy="46" r="4.8" fill="#2C3333"/><circle cx="70" cy="46" r="4.8" fill="#2C3333"/>
+        </g>
+      </g>
+      ${SAKURA_PETALS_SVG}
+      ${getWeatherSVG("asukayama")}
     </svg>`,
 
+  // 4. 清澄白河：文青風咖啡館、窗格暖光、咖啡立牌、日式石燈籠、遠方晴空塔
   kiyosumi: `
     <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -1937,64 +1778,113 @@ const AREA_ILLUS = {
         </linearGradient>
       </defs>
       <rect width="380" height="215" fill="url(#skyKiyo)"/>
-      <g transform="translate(275, 22)" stroke="#2C3333" stroke-width="2">
-        <polygon points="10,130 18,40 24,40 32,130" fill="#FFFDF8"/>
-        <line x1="21" y1="0" x2="21" y2="40" stroke-width="2.2"/>
-        <rect x="13" y="75" width="16" height="7" rx="3" fill="#85CED1"/>
-        <rect x="16" y="52" width="10" height="6" rx="3" fill="#F7969E"/>
+      <g transform="translate(290, 14)" stroke="#2C3333" stroke-width="2">
+        <polygon points="10,148 18,44 24,44 32,148" fill="#FFFDF8"/>
+        <line x1="21" y1="0" x2="21" y2="44" stroke-width="2.2"/>
+        <rect x="13" y="82" width="16" height="7" rx="3" fill="#85CED1"/>
+        <rect x="16" y="58" width="10" height="6" rx="3" fill="#F7969E"/>
       </g>
-      <path d="M0 155 Q120 140 240 155 T380 148 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.4"/>
-      <path d="M0 172 Q95 162 200 175 T380 168 L380 215 L0 215 Z" fill="#85CED1" stroke="#2C3333" stroke-width="2.4"/>
-      <path d="M125 168 Q175 130 225 168" fill="none" stroke="#F7969E" stroke-width="10" stroke-linecap="round"/>
-      <path d="M125 168 Q175 130 225 168" fill="none" stroke="#2C3333" stroke-width="2.2" stroke-linecap="round"/>
-      <g transform="translate(30, 108)">
-        <rect x="0" y="16" width="84" height="48" rx="4" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.2"/>
-        <rect x="-6" y="8" width="96" height="12" rx="4" fill="#2A5C6A" stroke="#2C3333" stroke-width="2.2"/>
-        <rect x="14" y="30" width="26" height="22" rx="3" fill="#EDDD59" stroke="#2C3333" stroke-width="1.8"/>
-        <rect x="52" y="30" width="18" height="34" rx="2" fill="#A0785A" stroke="#2C3333" stroke-width="1.8"/>
-        <path class="steam-rise" d="M24 4 Q20 -4 26 -12" fill="none" stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round"/>
-        <path class="steam-rise s2" d="M36 4 Q32 -4 38 -12" fill="none" stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M0 158 Q130 144 260 158 T380 150 L380 215 L0 215 Z" fill="#9CE0A8" stroke="#2C3333" stroke-width="2.2"/>
+      <rect x="0" y="172" width="380" height="43" fill="#F3EFE6" stroke="#2C3333" stroke-width="2.2"/>
+      <g transform="translate(28, 72)">
+        <rect x="0" y="22" width="150" height="78" rx="5" fill="#FFFDF8" stroke="#2C3333" stroke-width="2.3"/>
+        <rect x="-8" y="12" width="166" height="16" rx="5" fill="#2A5C6A" stroke="#2C3333" stroke-width="2.2"/>
+        <text x="75" y="24" font-size="9" font-weight="900" fill="#EDDD59" text-anchor="middle" letter-spacing="1.6">KIYOSUMI COFFEE</text>
+        <rect x="14" y="40" width="68" height="44" rx="4" fill="#FCF8D2" stroke="#2C3333" stroke-width="2" class="win-glow"/>
+        <line x1="36" y1="40" x2="36" y2="84" stroke="#2C3333" stroke-width="1.5"/>
+        <line x1="59" y1="40" x2="59" y2="84" stroke="#2C3333" stroke-width="1.5"/>
+        <line x1="14" y1="62" x2="82" y2="62" stroke="#2C3333" stroke-width="1.5"/>
+        <rect x="96" y="40" width="38" height="60" rx="3" fill="#C49A7A" stroke="#2C3333" stroke-width="2"/>
+        <circle cx="104" cy="72" r="2.2" fill="#EDDD59" stroke="#2C3333" stroke-width="1.2"/>
+        <rect x="6" y="88" width="12" height="12" rx="2" fill="#F7969E" stroke="#2C3333" stroke-width="1.6"/>
+        <circle cx="12" cy="82" r="6.5" fill="#4E9E6E" stroke="#2C3333" stroke-width="1.6"/>
+        <path class="steam-rise" d="M36 6 Q32 -4 38 -12" fill="none" stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam-rise s2" d="M52 6 Q48 -4 54 -12" fill="none" stroke="#2A5C6A" stroke-width="2.2" stroke-linecap="round"/>
       </g>
-      ${COMMON_WEATHER_SVG}
+      <g transform="translate(198, 134)">
+        <polygon points="8,0 32,0 36,38 4,38" fill="#2C3333"/>
+        <rect x="11" y="6" width="18" height="22" rx="2" fill="#FFFDF8"/>
+        <text x="20" y="20" font-size="6" font-weight="900" fill="#2C3333" text-anchor="middle">CAFE</text>
+      </g>
+      <g transform="translate(248, 134)" stroke="#2C3333" stroke-width="1.8">
+        <polygon points="10,0 0,8 20,8" fill="#AAAAC4"/>
+        <rect x="4" y="8" width="12" height="10" fill="#EDDD59"/>
+        <rect x="7" y="18" width="6" height="16" fill="#AAAAC4"/>
+      </g>
+      ${getWeatherSVG("kiyosumi")}
     </svg>`,
 
+  // 5. 銀座：繁華都市夜景、彎月星空、人車貼地移動動畫（外層動畫、內層固定座標）
   ginza: `
     <svg class="illus-svg" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="skyGinza" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFE6CC"/><stop offset="100%" stop-color="#FFFDF8"/>
+        <linearGradient id="skyGinzaNight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1E3148"/><stop offset="70%" stop-color="#355273"/><stop offset="100%" stop-color="#587091"/>
         </linearGradient>
       </defs>
-      <rect width="380" height="215" fill="url(#skyGinza)"/>
-      <rect x="0" y="160" width="380" height="55" fill="#EFEFF6" stroke="#2C3333" stroke-width="2.4"/>
-      <line x1="0" y1="184" x2="380" y2="184" stroke="#2C3333" stroke-width="1.5" stroke-dasharray="10 10"/>
-      <g transform="translate(135, 36)" stroke="#2C3333" stroke-width="2.2">
+      <rect width="380" height="215" fill="url(#skyGinzaNight)"/>
+      <rect x="6" y="42" width="44" height="122" rx="3" fill="#2A4059" stroke="#182536" stroke-width="2"/>
+      <rect x="330" y="34" width="44" height="130" rx="3" fill="#2A4059" stroke="#182536" stroke-width="2"/>
+      <g fill="#EDDD59" class="win-glow">
+        <rect x="14" y="54" width="8" height="10" rx="1"/><rect x="30" y="54" width="8" height="10" rx="1"/>
+        <rect x="14" y="72" width="8" height="10" rx="1"/><rect x="30" y="88" width="8" height="10" rx="1"/>
+        <rect x="338" y="48" width="9" height="11" rx="1"/><rect x="355" y="48" width="9" height="11" rx="1"/>
+        <rect x="338" y="70" width="9" height="11" rx="1"/><rect x="355" y="92" width="9" height="11" rx="1"/>
+      </g>
+      <rect x="0" y="162" width="380" height="53" fill="#3B424E" stroke="#182536" stroke-width="2.2"/>
+      <rect x="0" y="162" width="380" height="14" fill="#A0A6B2"/>
+      <line x1="0" y1="194" x2="380" y2="194" stroke="#EDDD59" stroke-width="2.5" stroke-dasharray="14 12"/>
+      <g transform="translate(136, 36)" stroke="#182536" stroke-width="2.1">
         <rect x="18" y="0" width="68" height="38" rx="4" fill="#FFFDF8"/>
-        <circle cx="52" cy="19" r="14" fill="#EDDD59" stroke="#2C3333" stroke-width="2"/>
+        <circle cx="52" cy="19" r="14" fill="#EDDD59" stroke="#182536" stroke-width="2" class="win-glow"/>
         <line x1="52" y1="19" x2="52" y2="10" stroke-width="2" stroke-linecap="round"/>
         <line x1="52" y1="19" x2="60" y2="19" stroke-width="2" stroke-linecap="round"/>
-        <rect x="0" y="38" width="104" height="86" rx="4" fill="#FFF7FB"/>
-        <rect x="14" y="54" width="22" height="32" rx="3" fill="#85CED1"/>
-        <rect x="41" y="54" width="22" height="32" rx="3" fill="#85CED1"/>
-        <rect x="68" y="54" width="22" height="32" rx="3" fill="#85CED1"/>
-        <rect x="34" y="96" width="36" height="28" rx="2" fill="#2A5C6A"/>
+        <rect x="0" y="38" width="104" height="88" rx="4" fill="#FDECEF"/>
+        <rect x="12" y="54" width="22" height="32" rx="3" fill="#FCF8D2" class="win-glow"/>
+        <rect x="41" y="54" width="22" height="32" rx="3" fill="#FCF8D2" class="win-glow"/>
+        <rect x="70" y="54" width="22" height="32" rx="3" fill="#FCF8D2" class="win-glow"/>
+        <rect x="34" y="98" width="36" height="28" rx="2" fill="#2A5C6A"/>
       </g>
-      <g transform="translate(22, 92)" stroke="#2C3333" stroke-width="2.2">
-        <rect x="0" y="0" width="90" height="68" rx="4" fill="#FDECEF"/>
-        <rect x="12" y="24" width="66" height="32" rx="4" fill="#EDDD59" class="win-glow"/>
-        <text x="45" y="17" font-size="10" font-weight="900" fill="#2C3333" text-anchor="middle" stroke="none">LOFT</text>
+      <g transform="translate(26, 94)" stroke="#182536" stroke-width="2">
+        <rect x="0" y="0" width="96" height="68" rx="4" fill="#3D4C66"/>
+        <rect x="12" y="24" width="72" height="32" rx="4" fill="#EDDD59" class="win-glow"/>
+        <text x="48" y="17" font-size="9.5" font-weight="900" fill="#EDDD59" text-anchor="middle" stroke="none">GINZA LOFT</text>
       </g>
-      <g transform="translate(262, 92)" stroke="#2C3333" stroke-width="2.2">
-        <rect x="0" y="0" width="94" height="68" rx="4" fill="#E6F6F7"/>
-        <rect x="14" y="24" width="66" height="32" rx="4" fill="#F7969E" class="win-glow"/>
-        <text x="47" y="17" font-size="10" font-weight="900" fill="#2C3333" text-anchor="middle" stroke="none">UNIQLO</text>
+      <g transform="translate(254, 94)" stroke="#182536" stroke-width="2">
+        <rect x="0" y="0" width="96" height="68" rx="4" fill="#3D4C66"/>
+        <rect x="12" y="24" width="72" height="32" rx="4" fill="#F7969E" class="win-glow"/>
+        <text x="48" y="17" font-size="9.5" font-weight="900" fill="#FFFFFF" text-anchor="middle" stroke="none">UNIQLO</text>
       </g>
-      ${COMMON_WEATHER_SVG}
+      <!-- 散步中的購物行人（外層動畫、內層固定在人行道） -->
+      <g class="walker-move">
+        <g transform="translate(90, 149)">
+          <circle cx="0" cy="4" r="3.2" fill="#FFFDF8"/>
+          <rect x="-3" y="8" width="6" height="10" rx="2" fill="#F7969E"/>
+          <rect x="3" y="11" width="5" height="6" rx="1" fill="#EDDD59"/>
+        </g>
+      </g>
+      <!-- 駛過的車輛（外層動畫、內層固定在車道） -->
+      <g class="car-move">
+        <g transform="translate(0, 178)">
+          <rect x="4" y="6" width="38" height="13" rx="4" fill="#EDDD59" stroke="#182536" stroke-width="1.6"/>
+          <rect x="12" y="0" width="20" height="8" rx="3" fill="#E6F6F7" stroke="#182536" stroke-width="1.4"/>
+          <circle cx="12" cy="19" r="3.5" fill="#182536"/><circle cx="34" cy="19" r="3.5" fill="#182536"/>
+          <circle cx="42" cy="12" r="2" fill="#FFFDF8"/>
+        </g>
+      </g>
+      <g class="car-move c2">
+        <g transform="translate(0, 192)">
+          <rect x="4" y="6" width="36" height="12" rx="4" fill="#F7969E" stroke="#182536" stroke-width="1.6"/>
+          <rect x="11" y="1" width="18" height="7" rx="3" fill="#FFFDF8" stroke="#182536" stroke-width="1.4"/>
+          <circle cx="11" cy="18" r="3.3" fill="#182536"/><circle cx="33" cy="18" r="3.3" fill="#182536"/>
+        </g>
+      </g>
+      ${getWeatherSVG("ginza")}
     </svg>`
 };
 
 /* =========================================================
-   3. Firebase 初始化（已整合您的 firebaseConfig）
+   3. Firebase 初始化
    ========================================================= */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -2161,7 +2051,7 @@ const DEFAULT_STATE = {
   ]
 };
 
-let state = JSON.parse(localStorage.getItem("tokyo2030_v7_state") || "null") || structuredClone(DEFAULT_STATE);
+let state = JSON.parse(localStorage.getItem("tokyo2030_v11_state") || "null") || structuredClone(DEFAULT_STATE);
 let currentRole = localStorage.getItem("tokyo2030_role") || "";
 let currentDay = "d1";
 let planMode = "sunny";
@@ -2179,7 +2069,7 @@ function setSyncPill(mode, text) {
 setSyncPill("local", "本機儲存模式");
 
 function saveState() {
-  localStorage.setItem("tokyo2030_v7_state", JSON.stringify(state));
+  localStorage.setItem("tokyo2030_v11_state", JSON.stringify(state));
   if (cloudEnabled && tripDocRef) {
     setDoc(tripDocRef, state, { merge: true }).then(() => {
       setSyncPill("cloud", "Firebase 已同步");
@@ -2193,7 +2083,7 @@ if (cloudEnabled && tripDocRef) {
     if (snap.exists()) {
       const cloudData = snap.data();
       state = { ...structuredClone(DEFAULT_STATE), ...cloudData };
-      localStorage.setItem("tokyo2030_v7_state", JSON.stringify(state));
+      localStorage.setItem("tokyo2030_v11_state", JSON.stringify(state));
       renderAll();
     }
     setSyncPill("cloud", "Firebase 雲端連線中");
@@ -2266,21 +2156,22 @@ setInterval(updateCountdown, 60000);
 let currentArea = "disney";
 let currentWeatherMode = "sunny";
 
+function applyWeatherMode(mode) {
+  currentWeatherMode = mode;
+  document.getElementById("heroIllus").dataset.weather = mode;
+  const iconKey = (currentArea === "ginza" && mode === "sunny") ? "clearNight" : mode;
+  document.getElementById("wxIcon").innerHTML = WX_ICONS[iconKey] || WX_ICONS.sunny;
+  document.querySelectorAll("[data-wx]").forEach(b => b.classList.toggle("active", b.dataset.wx === mode));
+}
+
 function renderAreaIllus(areaKey) {
   currentArea = areaKey;
   const wrap = document.getElementById("heroIllus");
   wrap.innerHTML = AREA_ILLUS[areaKey] || AREA_ILLUS.disney;
-  wrap.dataset.weather = currentWeatherMode;
+  applyWeatherMode(currentWeatherMode);
   document.querySelectorAll(".area-pill").forEach(b => {
     b.classList.toggle("active", b.dataset.area === areaKey);
   });
-}
-
-function applyWeatherMode(mode) {
-  currentWeatherMode = mode;
-  document.getElementById("heroIllus").dataset.weather = mode;
-  document.getElementById("wxIcon").innerHTML = WX_ICONS[mode] || WX_ICONS.sunny;
-  document.querySelectorAll("[data-wx]").forEach(b => b.classList.toggle("active", b.dataset.wx === mode));
 }
 
 document.querySelectorAll(".area-pill").forEach(btn => {
@@ -2291,7 +2182,6 @@ document.querySelectorAll("[data-wx]").forEach(btn => {
 });
 
 renderAreaIllus("disney");
-applyWeatherMode("sunny");
 
 fetch("https://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=139.6917&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo")
   .then(r => r.json())
