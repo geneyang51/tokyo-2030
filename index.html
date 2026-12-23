@@ -704,6 +704,29 @@ details.flight-acc summary::-webkit-details-marker { display: none; }
 }
 .mode-toggle button.active { background: var(--dragonfly); color: #FFF; }
 
+/* 行程頂部新增按鈕列 */
+.it-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.it-add-btn {
+  border: 2.2px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 0 var(--border);
+}
+.it-add-btn.spot { background: var(--paper); color: var(--ink); }
+.it-add-btn.transit { background: var(--aqua-light); color: var(--dragonfly-dark); }
+
 /* Timeline cards */
 .tl-item {
   border: var(--stroke) solid var(--border);
@@ -739,6 +762,84 @@ details.flight-acc summary::-webkit-details-marker { display: none; }
 .tl-detail { font-size: 12.5px; color: #394242; margin: 2px 0; }
 .tl-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
 
+/* 交通段卡片（虛線時間軸樣式） */
+.transit-wrap {
+  position: relative;
+  padding-left: 16px;
+  margin: 8px 0;
+}
+.transit-wrap::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  border-left: 3.5px dashed var(--border);
+}
+.transit-card {
+  background: #FFF;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 3px 0 rgba(44, 51, 51, 0.08);
+}
+.transit-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.transit-badge {
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1.8px solid var(--border);
+  background: var(--aqua-light);
+  color: var(--dragonfly-dark);
+}
+.transit-badge.walk { background: #E9F7EC; color: #2B6B3F; }
+.transit-badge.car, .transit-badge.taxi { background: var(--aurora-light); color: #6B5300; }
+.transit-badge.flight { background: var(--pink-light); color: #8A2C3E; }
+.transit-detail {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* 卡片底部操作列（地圖／↑／↓／編輯／刪除） */
+.card-ops {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1.5px dashed rgba(44, 51, 51, 0.16);
+}
+.op-btn {
+  border: 1.8px solid var(--border);
+  border-radius: 999px;
+  background: #FFF;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 4px 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.op-btn.map { background: var(--aqua-light); color: var(--dragonfly-dark); }
+.op-btn.del { background: var(--pink-light); color: #A61E4D; }
+.op-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
 .btn-pill {
   display: inline-flex; align-items: center; gap: 5px;
   border: 2px solid var(--border); border-radius: 999px;
@@ -748,20 +849,6 @@ details.flight-acc summary::-webkit-details-marker { display: none; }
 }
 .btn-pill.primary { background: var(--dragonfly); color: #FFF; }
 .btn-pill.danger { color: #C92A2A; border-color: #C92A2A; }
-
-.transit-bar {
-  margin: 8px 0 8px 18px;
-  padding: 6px 10px;
-  border-left: 3px dashed var(--dragonfly);
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--dragonfly-dark);
-  background: rgba(255,255,255,0.65);
-  border-radius: 0 10px 10px 0;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
 
 /* Forms & Inputs */
 .input-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
@@ -939,6 +1026,51 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
     <button type="button" class="btn-pill primary" id="confirmRoleBtn" style="width:100%;justify-content:center;padding:10px;font-size:14px;">
       進入旅程
     </button>
+  </div>
+</div>
+
+<!-- 新增／編輯 景點或交通段彈窗 -->
+<div class="modal-backdrop" id="itModal">
+  <div class="modal-card" style="text-align:left;">
+    <h2 style="margin:0 0 10px;font-size:17px;color:var(--dragonfly-dark);" id="itModalTitle">新增景點</h2>
+    <input type="hidden" id="itEditId" />
+    <input type="hidden" id="itEditKind" value="spot" />
+
+    <!-- 景點欄位 -->
+    <div id="itSpotFields" style="display:grid;gap:8px;">
+      <input type="text" id="itSpotTime" placeholder="時間（例：10:00-12:00）" />
+      <input type="text" id="itSpotDur" placeholder="停留時間（例：2小時，選填）" />
+      <select id="itSpotCat">
+        <option value="sight">景點</option>
+        <option value="food">美食</option>
+        <option value="shop">購物</option>
+        <option value="hotel">住宿</option>
+      </select>
+      <input type="text" id="itSpotName" placeholder="景點 / 餐廳名稱" />
+      <textarea id="itSpotDetail" rows="3" placeholder="備註說明（門票、預約提醒等）"></textarea>
+      <input type="url" id="itSpotMap" placeholder="Google 地圖連結（選填）" />
+    </div>
+
+    <!-- 交通段欄位 -->
+    <div id="itTransitFields" style="display:none;gap:8px;">
+      <select id="itTrMode">
+        <option value="train">電車 / JR</option>
+        <option value="subway">地鐵</option>
+        <option value="walk">步行</option>
+        <option value="car">包車 / 自駕</option>
+        <option value="taxi">計程車</option>
+        <option value="flight">飛行</option>
+      </select>
+      <input type="text" id="itTrDur" placeholder="預估時間（例：約15分）" />
+      <input type="text" id="itTrRoute" placeholder="起迄路線（例：御徒町站 → 王子站）" />
+      <textarea id="itTrDetail" rows="2" placeholder="轉乘細節、車資或備註"></textarea>
+      <input type="url" id="itTrMap" placeholder="Google 路線連結（選填，留空將自動依路線搜尋）" />
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <button type="button" class="btn-pill" id="itModalCancel" style="flex:1;justify-content:center;padding:9px;">取消</button>
+      <button type="button" class="btn-pill primary" id="itModalSave" style="flex:1;justify-content:center;padding:9px;">儲存</button>
+    </div>
   </div>
 </div>
 
@@ -1144,6 +1276,12 @@ input:focus, select:focus, textarea:focus { border-color: var(--dragonfly); }
       </div>
       <span style="font-size:11.5px;font-weight:700;color:var(--muted);" id="dayProgressTxt">已完成 0/0</span>
     </div>
+
+    <div class="it-toolbar">
+      <button type="button" class="it-add-btn spot" id="openAddSpotBtn">＋ 新增景點</button>
+      <button type="button" class="it-add-btn transit" id="openAddTransitBtn">＋ 新增交通段</button>
+    </div>
+
     <div id="timelineContainer"></div>
 
     <div class="card" style="margin-top:16px;">
@@ -1912,7 +2050,7 @@ try {
 }
 
 /* =========================================================
-   4. 預設資料（2030/5/13–5/17 10大2小）
+   4. 預設資料（2030/5/13–5/17 10大2小，含分類交通段）
    ========================================================= */
 const TRIP_START = new Date("2030-05-13T08:25:00+08:00");
 const LOW_BUDGET_TWD = 365557;
@@ -1928,75 +2066,115 @@ const DAYS_META = [
   { id: "d5", num: "D5", date: "5/17", wk: "五", title: "銀座日系服飾・LOFT旗艦店最後衝刺 → 返台", stay: "返抵溫暖的家" }
 ];
 
-const ITINERARY_DATA = {
+const TR_LABELS = {
+  train: "電車/JR",
+  subway: "地鐵",
+  walk: "步行",
+  car: "包車/自駕",
+  taxi: "計程車",
+  flight: "飛行"
+};
+
+const DEFAULT_ITINERARY = {
   d1: {
     sunny: [
-      { id: "d1-1", time: "08:25-12:35", cat: "sight", must: true, name: "星宇 JX800（桃園T1 → 成田T2）", detail: "直飛約4h10m，建議提前2.5–3小時抵桃園機場報到；12人建議提前線上劃位。" },
-      { id: "d1-2", time: "12:35-15:00", cat: "hotel", must: false, name: "前往 MIMARU 東京 上野御徒町", detail: "Skyliner 至京成上野步行8分（約55分）或預約2台大型包車直達（最推薦）。15:00 Check-in。" },
-      { id: "d1-3", time: "15:30-16:45", cat: "shop", must: false, name: "阿美橫町商店街散步與藥妝採買", detail: "飯店步行約5分鐘，推車友善，先列清單比價購買日常藥妝。", map: "https://maps.google.com/?q=上野阿美橫町" },
-      { id: "d1-4", time: "17:00-18:45", cat: "food", must: true, name: "晚餐：燒肉上野太昌園 本店", detail: "（備選：燒肉房家 上野六丁目店）88席含包廂歡迎兒童，務必提前2–4週預約。", map: "https://maps.google.com/?q=燒肉上野太昌園+本店" },
-      { id: "d1-5", time: "19:00-20:15", cat: "shop", must: false, name: "唐吉訶德 御徒町店採買", detail: "營業09:00–01:00；帶小孩家庭可先回飯店休息，大人分批採買。", map: "https://maps.google.com/?q=唐吉訶德+御徒町店" }
+      { id: "d1-1", kind: "spot", time: "08:25-12:35", dur: "4小時10分", cat: "sight", must: true, name: "星宇 JX800（桃園T1 → 成田T2）", detail: "建議提前 2.5–3 小時抵桃園機場報到；12 人建議提前線上劃位。" },
+      { id: "d1-t1", kind: "transit", mode: "car", dur: "約55–70分", route: "成田T2 → MIMARU 上野御徒町", detail: "推薦預約 2 台大型包車直達飯店；或搭 Skyliner 至京成上野再步行 8 分鐘。" },
+      { id: "d1-2", kind: "spot", time: "14:30-15:30", dur: "1小時", cat: "hotel", name: "MIMARU 東京 上野御徒町 Check-in", detail: "辦理入住（15:00）、放行李與稍作休息。" },
+      { id: "d1-t2", kind: "transit", mode: "walk", dur: "約5分", route: "MIMARU → 阿美橫町", detail: "推車友善平面道路步行前往。" },
+      { id: "d1-3", kind: "spot", time: "15:30-16:45", dur: "1小時15分", cat: "shop", name: "阿美橫町商店街散步與藥妝採買", detail: "先列清單比價購買日常藥妝與零食。", map: "https://maps.google.com/?q=上野阿美橫町" },
+      { id: "d1-t3", kind: "transit", mode: "walk", dur: "約4分", route: "阿美橫町 → 燒肉上野太昌園", detail: "步行前往餐廳。" },
+      { id: "d1-4", kind: "spot", time: "17:00-18:45", dur: "1小時45分", cat: "food", must: true, name: "晚餐：燒肉上野太昌園 本店", detail: "（備選：燒肉房家 上野六丁目店）88席含包廂歡迎兒童，務必提前預約。", map: "https://maps.google.com/?q=燒肉上野太昌園+本店" },
+      { id: "d1-t4", kind: "transit", mode: "walk", dur: "約4分", route: "太昌園 → 唐吉訶德 御徒町店", detail: "飯後散步前往採買。" },
+      { id: "d1-5", kind: "spot", time: "19:00-20:15", dur: "1小時15分", cat: "shop", name: "唐吉訶德 御徒町店採買", detail: "營業 09:00–01:00；帶小孩家庭可先回飯店休息，大人分批採買。", map: "https://maps.google.com/?q=唐吉訶德+御徒町店" }
     ],
     rainy: [
-      { id: "d1-r1", time: "08:25-15:00", cat: "hotel", must: true, name: "抵達並直奔 MIMARU 入住休息", detail: "雨天強烈建議使用機場包車直達飯店，減少推車與行李淋濕。" },
-      { id: "d1-r2", time: "15:30-16:45", cat: "shop", must: false, name: "PARCO_ya 上野／多慶屋室內逛街", detail: "室內商場與免稅超市避雨採買。", map: "https://maps.google.com/?q=PARCO_ya上野" },
-      { id: "d1-r3", time: "17:00-20:15", cat: "food", must: true, name: "燒肉上野太昌園 → 唐吉訶德", detail: "晚餐後視雨勢短程步行至唐吉訶德御徒町店採買。" }
+      { id: "d1-r1", kind: "spot", time: "08:25-15:00", dur: "—", cat: "hotel", must: true, name: "抵達並直奔 MIMARU 入住休息", detail: "雨天建議使用機場包車直達飯店，減少推車與行李淋濕。" },
+      { id: "d1-rt1", kind: "transit", mode: "walk", dur: "約3分", route: "MIMARU → PARCO_ya 上野", detail: "短程撐傘前往室內商場。" },
+      { id: "d1-r2", kind: "spot", time: "15:30-16:45", dur: "1小時15分", cat: "shop", name: "PARCO_ya 上野／多慶屋室內逛街", detail: "室內商場與免稅超市避雨採買。", map: "https://maps.google.com/?q=PARCO_ya上野" },
+      { id: "d1-rt2", kind: "transit", mode: "walk", dur: "約5分", route: "PARCO_ya → 燒肉上野太昌園", detail: "步行前往晚餐地點。" },
+      { id: "d1-r3", kind: "spot", time: "17:00-20:15", dur: "3小時15分", cat: "food", must: true, name: "燒肉上野太昌園 → 唐吉訶德", detail: "晚餐後視雨勢短程步行至唐吉訶德御徒町店採買。" }
     ]
   },
   d2: {
     sunny: [
-      { id: "d2-1", time: "08:15-09:00", cat: "sight", must: false, name: "上野御徒町 → 舞濱站", detail: "日比谷線（仲御徒町→八丁堀）轉 JR京葉線（→舞濱）約31–45分，或搭3台計程車約30分。" },
-      { id: "d2-2", time: "09:00-12:15", cat: "sight", must: true, name: "東京迪士尼樂園（Land）上午遊玩", detail: "09:00–21:00；入園後用 App 購買 DPA（每項約¥1,000–2,500），並預約抽籤秀。", map: "https://maps.google.com/?q=東京迪士尼樂園" },
-      { id: "d2-3", time: "12:15-13:15", cat: "food", must: false, name: "午餐：園內親子友善餐廳", detail: "建議分 2–3 小組行動，避開13:00尖峰並優先使用 App Mobile Order 點餐。" },
-      { id: "d2-4", time: "13:15-17:00", cat: "sight", must: true, name: "下午遊園、日間遊行、灰姑娘城堡", detail: "小孩累了可安排室內設施或旋轉木馬緩衝體力。" },
-      { id: "d2-5", time: "17:00-18:30", cat: "food", must: false, name: "晚餐：園內或 IKSPIARI 商場", detail: "12人若想同聚，舞濱站旁的 IKSPIARI 選擇較多。", map: "https://maps.google.com/?q=IKSPIARI" },
-      { id: "d2-6", time: "18:30-20:45", cat: "sight", must: false, name: "夜間遊行／煙火 → 返回飯店", detail: "小朋友想睡可 19:00 提前離園避人潮；原路線或計程車返回 MIMARU。" }
+      { id: "d2-1", kind: "spot", time: "08:15", dur: "—", cat: "hotel", name: "MIMARU 上野御徒町出發", detail: "輕裝出發，建議帶輕便雨衣與行動電源。" },
+      { id: "d2-t1", kind: "transit", mode: "subway", dur: "約35–45分", route: "上野御徒町 → 舞濱站", detail: "日比谷線（仲御徒町→八丁堀）轉 JR京葉線至舞濱；或分乘 3 台計程車約 30 分。" },
+      { id: "d2-2", kind: "spot", time: "09:00-12:15", dur: "3小時15分", cat: "sight", must: true, name: "東京迪士尼樂園（Land）上午遊玩", detail: "入園後用 App 購買 DPA（每項約 ¥1,000–2,500），並預約抽籤秀。", map: "https://maps.google.com/?q=東京迪士尼樂園" },
+      { id: "d2-t2", kind: "transit", mode: "walk", dur: "約5–10分", route: "遊樂設施區 → 園內餐廳", detail: "園內步行，建議使用 Mobile Order 減少排隊。" },
+      { id: "d2-3", kind: "spot", time: "12:15-17:00", dur: "4小時45分", cat: "food", name: "午餐、日間遊行、灰姑娘城堡", detail: "分 2–3 小組行動，小孩累了可安排室內設施緩衝體力。" },
+      { id: "d2-t3", kind: "transit", mode: "walk", dur: "約6分", route: "園區出口 → IKSPIARI 商場", detail: "步行至舞濱站旁商場。" },
+      { id: "d2-4", kind: "spot", time: "17:00-18:30", dur: "1小時30分", cat: "food", name: "晚餐：園內或 IKSPIARI 商場", detail: "12 人若想同聚，舞濱站旁的 IKSPIARI 選擇較多。", map: "https://maps.google.com/?q=IKSPIARI" },
+      { id: "d2-t4", kind: "transit", mode: "train", dur: "約35–45分", route: "舞濱站 → MIMARU 上野御徒町", detail: "JR京葉線轉日比谷線返程，或分乘計程車直達飯店。" },
+      { id: "d2-5", kind: "spot", time: "20:45", dur: "—", cat: "hotel", name: "返抵飯店休息", detail: "視小孩體力可 19:00 提前離園避開散場人潮。" }
     ],
     rainy: [
-      { id: "d2-r1", time: "09:00-19:00", cat: "sight", must: true, name: "迪士尼雨天室內設施為主", detail: "優先攻略美女與野獸、怪獸電力公司、小熊維尼、小小世界等室內設施，備妥輕便雨衣。" },
-      { id: "d2-r2", time: "17:00-19:30", cat: "food", must: false, name: "IKSPIARI 商場室內晚餐與逛街", detail: "避開戶外雨勢，亦可順逛舞濱站旁 Bon Voyage 旅途愉快商店。" }
+      { id: "d2-rt1", kind: "transit", mode: "taxi", dur: "約30分", route: "MIMARU → 東京迪士尼樂園", detail: "雨天帶推車建議分乘 3 台計程車直達。" },
+      { id: "d2-r1", kind: "spot", time: "09:00-17:00", dur: "8小時", cat: "sight", must: true, name: "迪士尼雨天室內設施攻略", detail: "優先玩美女與野獸、怪獸電力公司、小熊維尼、小小世界等室內設施。" },
+      { id: "d2-rt2", kind: "transit", mode: "walk", dur: "約6分", route: "園區 → IKSPIARI 商場", detail: "步行至室內商場用餐。" },
+      { id: "d2-r2", kind: "spot", time: "17:00-19:30", dur: "2小時30分", cat: "food", name: "IKSPIARI 商場室內晚餐與逛街", detail: "避開戶外雨勢，亦可順逛 Bon Voyage 旅途愉快商店。" }
     ]
   },
   d3: {
     sunny: [
-      { id: "d3-1", time: "09:30-09:50", cat: "sight", must: false, name: "御徒町站 → 王子站", detail: "JR 京濱東北線直達（約15分，免轉乘），配合單軌車 10:00 開駛。" },
-      { id: "d3-2", time: "10:00-12:00", cat: "sight", must: true, name: "【私房】飛鳥山公園", detail: "免費蝸牛單軌車 アスカルゴ（10:00–16:00，可推推車）、三層樓城堡遊具、退役列車D51。", map: "https://maps.google.com/?q=飛鳥山公園" },
-      { id: "d3-3", time: "12:15-13:45", cat: "food", must: false, name: "午餐：APRON MARK 或王子站周邊", detail: "園內綠意景觀用餐，視 12 人座位狀況分桌。" },
-      { id: "d3-4", time: "14:00-16:00", cat: "sight", must: false, name: "【私房】谷根千散步（谷中銀座）", detail: "JR至日暮里站步行5分；昭和復古街景、雜貨小店、小孩吃點心。", map: "https://maps.google.com/?q=谷中銀座商店街" },
-      { id: "d3-5", time: "16:30-17:45", cat: "hotel", must: false, name: "回飯店休息放戰利品", detail: "JR山手線/京濱東北線回御徒町（約5分），小孩充電緩衝。" },
-      { id: "d3-6", time: "18:00-20:00", cat: "food", must: true, name: "晚餐：肉屋之台所（上野公園前店）", detail: "A4/A5和牛燒肉吃到飽（營業12:00–15:00、16:00–23:00），務必提前預約。", map: "https://maps.google.com/?q=肉屋の台所+上野公園前店" }
+      { id: "d3-t1", kind: "transit", mode: "train", dur: "約15分", route: "御徒町站 → 王子站", detail: "JR 京濱東北線直達（免轉乘），配合單軌車 10:00 開駛。" },
+      { id: "d3-1", kind: "spot", time: "10:00-12:00", dur: "2小時", cat: "sight", must: true, name: "【私房】飛鳥山公園", detail: "免費蝸牛單軌車 アスカルゴ（10:00–16:00，可推推車）、三層樓城堡遊具、退役列車D51。", map: "https://maps.google.com/?q=飛鳥山公園" },
+      { id: "d3-t2", kind: "transit", mode: "walk", dur: "約3分", route: "公園遊具區 → APRON MARK", detail: "園內步行。" },
+      { id: "d3-2", kind: "spot", time: "12:15-13:45", dur: "1小時30分", cat: "food", name: "午餐：APRON MARK 或王子站周邊", detail: "園內綠意景觀用餐，視 12 人座位狀況分桌。" },
+      { id: "d3-t3", kind: "transit", mode: "train", dur: "約10分", route: "王子站 → 日暮里站", detail: "JR 京濱東北線直達，再步行 5 分至谷中銀座。" },
+      { id: "d3-3", kind: "spot", time: "14:00-16:00", dur: "2小時", cat: "sight", name: "【私房】谷根千散步（谷中銀座）", detail: "昭和復古街景、雜貨小店、小孩吃點心。", map: "https://maps.google.com/?q=谷中銀座商店街" },
+      { id: "d3-t4", kind: "transit", mode: "train", dur: "約5分", route: "日暮里站 → 御徒町站", detail: "JR 山手線／京濱東北線回飯店。" },
+      { id: "d3-4", kind: "spot", time: "16:30-17:45", dur: "1小時15分", cat: "hotel", name: "回飯店休息放戰利品", detail: "小孩充電緩衝。" },
+      { id: "d3-t5", kind: "transit", mode: "walk", dur: "約8分", route: "MIMARU → 肉屋之台所", detail: "步行前往上野公園前店。" },
+      { id: "d3-5", kind: "spot", time: "18:00-20:00", dur: "2小時", cat: "food", must: true, name: "晚餐：肉屋之台所（上野公園前店）", detail: "A4/A5 和牛燒肉吃到飽，務必提前預約。", map: "https://maps.google.com/?q=肉屋の台所+上野公園前店" }
     ],
     rainy: [
-      { id: "d3-r1", time: "10:00-12:30", cat: "sight", must: true, name: "【雨天備案】紙之博物館／北區飛鳥山博物館", detail: "位於飛鳥山公園內，室內冷氣與親子展示友善。", map: "https://maps.google.com/?q=紙之博物館+東京" },
-      { id: "d3-r2", time: "14:00-16:30", cat: "shop", must: false, name: "上野丸井／Atre 上野室內逛街", detail: "雨天直接返回上野室內商場，避開谷根千戶外步行。" },
-      { id: "d3-r3", time: "18:00-20:00", cat: "food", must: true, name: "晚餐：肉屋之台所（上野公園前店）", detail: "A4/A5和牛燒肉吃到飽，務必提前預約。" }
+      { id: "d3-rt1", kind: "transit", mode: "train", dur: "約15分", route: "御徒町站 → 王子站", detail: "JR 京濱東北線直達。" },
+      { id: "d3-r1", kind: "spot", time: "10:00-12:30", dur: "2小時30分", cat: "sight", must: true, name: "紙之博物館／北區飛鳥山博物館", detail: "位於飛鳥山公園內，室內冷氣與親子展示友善。", map: "https://maps.google.com/?q=紙之博物館+東京" },
+      { id: "d3-rt2", kind: "transit", mode: "train", dur: "約15分", route: "王子站 → 上野站", detail: "JR 京濱東北線返回上野室內商場。" },
+      { id: "d3-r2", kind: "spot", time: "14:00-16:30", dur: "2小時30分", cat: "shop", name: "上野丸井／Atre 上野室內逛街", detail: "避開谷根千戶外步行。" },
+      { id: "d3-r3", kind: "spot", time: "18:00-20:00", dur: "2小時", cat: "food", must: true, name: "晚餐：肉屋之台所（上野公園前店）", detail: "A4/A5 和牛燒肉吃到飽，務必提前預約。" }
     ]
   },
   d4: {
     sunny: [
-      { id: "d4-1", time: "09:30-11:30", cat: "sight", must: true, name: "【私房】清澄庭園＆下町拍照", detail: "都營大江戶線直達清澄白河站A3出口步行3分。大人¥150、小學生以下免費。", map: "https://maps.google.com/?q=清澄庭園" },
-      { id: "d4-2", time: "11:45-13:15", cat: "food", must: false, name: "午餐：清澄白河深川飯／咖啡廳", detail: "店家較小巧，12人建議分 2–3 小組體驗。" },
-      { id: "d4-3", time: "13:30-17:00", cat: "shop", must: true, name: "晴空塔商店街（含LOFT）＆隅田公園", detail: "半藏門線直達押上（7分）。LOFT營業10:00–21:00，拍晴空塔倒影＋小孩公園放電。", map: "https://maps.google.com/?q=東京晴空塔" },
-      { id: "d4-4", time: "17:30-19:15", cat: "food", must: true, name: "晚餐：しゃぶしゃぶ溫野菜 淺草店", detail: "走過隅田川步道橋（約15分）。涮涮鍋吃到飽適合親子大人數，務必提前預約。", map: "https://maps.google.com/?q=溫野菜+淺草店" },
-      { id: "d4-5", time: "19:30-20:15", cat: "sight", must: false, name: "淺草雷門拍夜景 → 返回御徒町", detail: "夜間雷門人少好拍，銀座線直達上野廣小路站（約7分）。", map: "https://maps.google.com/?q=淺草雷門" }
+      { id: "d4-t1", kind: "transit", mode: "subway", dur: "約15–20分", route: "上野御徒町 → 清澄白河站", detail: "都營大江戶線直達，A3 出口步行 3 分。" },
+      { id: "d4-1", kind: "spot", time: "09:30-11:30", dur: "2小時", cat: "sight", must: true, name: "【私房】清澄庭園＆下町拍照", detail: "大人 ¥150、小學生以下免費。", map: "https://maps.google.com/?q=清澄庭園" },
+      { id: "d4-t2", kind: "transit", mode: "walk", dur: "約5–10分", route: "清澄庭園 → 深川飯／咖啡廳", detail: "下町散步步行前往。" },
+      { id: "d4-2", kind: "spot", time: "11:45-13:15", dur: "1小時30分", cat: "food", name: "午餐：清澄白河深川飯／咖啡廳", detail: "店家較小巧，12 人建議分 2–3 小組體驗。" },
+      { id: "d4-t3", kind: "transit", mode: "subway", dur: "約7分", route: "清澄白河 → 押上（晴空塔）", detail: "半藏門線直達（約 IC ¥178）。" },
+      { id: "d4-3", kind: "spot", time: "13:30-17:00", dur: "3小時30分", cat: "shop", must: true, name: "晴空塔商店街（含LOFT）＆隅田公園", detail: "LOFT 營業 10:00–21:00，拍晴空塔倒影＋小孩公園放電。", map: "https://maps.google.com/?q=東京晴空塔" },
+      { id: "d4-t4", kind: "transit", mode: "walk", dur: "約15分", route: "晴空塔／隅田公園 → 溫野菜淺草店", detail: "走過隅田川步道橋散步前往淺草。" },
+      { id: "d4-4", kind: "spot", time: "17:30-19:15", dur: "1小時45分", cat: "food", must: true, name: "晚餐：しゃぶしゃぶ溫野菜 淺草店", detail: "涮涮鍋吃到飽適合親子大人數，務必提前預約。", map: "https://maps.google.com/?q=溫野菜+淺草店" },
+      { id: "d4-t5", kind: "transit", mode: "subway", dur: "約7分", route: "淺草站 → 上野廣小路站", detail: "銀座線直達返回飯店附近。" },
+      { id: "d4-5", kind: "spot", time: "19:30-20:15", dur: "45分", cat: "sight", name: "淺草雷門拍夜景 → 返回御徒町", detail: "夜間雷門人少好拍。", map: "https://maps.google.com/?q=淺草雷門" }
     ],
     rainy: [
-      { id: "d4-r1", time: "10:00-12:00", cat: "sight", must: true, name: "【雨天備案】深川江戶資料館", detail: "全室內重現江戶街景，非常適合親子拍照參觀。", map: "https://maps.google.com/?q=深川江戶資料館" },
-      { id: "d4-r2", time: "14:00-17:00", cat: "sight", must: true, name: "【雨天備案】墨田水族館＆晴空街道", detail: "晴空塔室內水族館，免淋雨看企鵝與水母。", map: "https://maps.google.com/?q=墨田水族館" },
-      { id: "d4-r3", time: "17:30-19:30", cat: "food", must: true, name: "晚餐：溫野菜 淺草店", detail: "可改搭計程車或地鐵前往淺草站，避免走步道橋淋雨。" }
+      { id: "d4-rt1", kind: "transit", mode: "subway", dur: "約15–20分", route: "上野御徒町 → 清澄白河站", detail: "都營大江戶線直達。" },
+      { id: "d4-r1", kind: "spot", time: "10:00-12:00", dur: "2小時", cat: "sight", must: true, name: "深川江戶資料館", detail: "全室內重現江戶街景，適合親子參觀。", map: "https://maps.google.com/?q=深川江戶資料館" },
+      { id: "d4-rt2", kind: "transit", mode: "subway", dur: "約7分", route: "清澄白河 → 押上（晴空塔）", detail: "半藏門線直達室內商場。" },
+      { id: "d4-r2", kind: "spot", time: "14:00-17:00", dur: "3小時", cat: "sight", must: true, name: "墨田水族館＆晴空街道", detail: "晴空塔室內水族館，免淋雨看企鵝與水母。", map: "https://maps.google.com/?q=墨田水族館" },
+      { id: "d4-rt3", kind: "transit", mode: "taxi", dur: "約10分", route: "晴空塔 → 溫野菜淺草店", detail: "雨天建議搭計程車或地鐵，避免走步道橋。" },
+      { id: "d4-r3", kind: "spot", time: "17:30-19:30", dur: "2小時", cat: "food", must: true, name: "晚餐：溫野菜 淺草店", detail: "建議提前預約。" }
     ]
   },
   d5: {
     sunny: [
-      { id: "d5-1", time: "09:30-10:00", cat: "hotel", must: false, name: "退房並於飯店寄放行李", detail: "MIMARU 大廳寄放（退房11:00），確認免稅單與護照皆在身上。" },
-      { id: "d5-2", time: "10:00-11:00", cat: "shop", must: false, name: "銀座 UNIQLO TOKYO／GU 旗艦店", detail: "銀座線直達約12分，多數旗艦店 10:00–11:00 開門。", map: "https://maps.google.com/?q=UNIQLO+TOKYO+銀座" },
-      { id: "d5-3", time: "11:00-12:30", cat: "shop", must: true, name: "銀座 LOFT 旗艦店（1–5樓免稅）", detail: "週一～六 11:00–21:00（3樓退稅櫃台）。", map: "https://maps.google.com/?q=銀座LOFT" },
-      { id: "d5-4", time: "12:30-13:45", cat: "food", must: false, name: "午餐：銀座百貨美食街", detail: "多人好入座；若回程選早班機則需提前直奔機場。" },
-      { id: "d5-5", time: "14:00-17:30", cat: "sight", must: true, name: "回飯店領行李 → 成田機場返台", detail: "銀座線回御徒町領行李後，包車直達或 Skyliner（45分）。液體藥妝請務必全數托運。" }
+      { id: "d5-1", kind: "spot", time: "09:30-10:00", dur: "30分", cat: "hotel", name: "退房並於飯店寄放行李", detail: "MIMARU 大廳寄放（退房 11:00），確認免稅單與護照皆在身上。" },
+      { id: "d5-t1", kind: "transit", mode: "subway", dur: "約12分", route: "上野廣小路站 → 銀座站", detail: "銀座線直達。" },
+      { id: "d5-2", kind: "spot", time: "10:00-11:00", dur: "1小時", cat: "shop", name: "銀座 UNIQLO TOKYO／GU 旗艦店", detail: "多數旗艦店 10:00–11:00 開門。", map: "https://maps.google.com/?q=UNIQLO+TOKYO+銀座" },
+      { id: "d5-t2", kind: "transit", mode: "walk", dur: "約3分", route: "UNIQLO → 銀座 LOFT", detail: "步行前往銀座並木通。" },
+      { id: "d5-3", kind: "spot", time: "11:00-12:30", dur: "1小時30分", cat: "shop", must: true, name: "銀座 LOFT 旗艦店（1–5樓免稅）", detail: "週一～六 11:00–21:00（3樓退稅櫃台）。", map: "https://maps.google.com/?q=銀座LOFT" },
+      { id: "d5-4", kind: "spot", time: "12:30-13:45", dur: "1小時15分", cat: "food", name: "午餐：銀座百貨美食街", detail: "多人好入座；若回程選早班機則需提前直奔機場。" },
+      { id: "d5-t3", kind: "transit", mode: "subway", dur: "約12分", route: "銀座站 → MIMARU 領行李", detail: "銀座線返回上野廣小路站。" },
+      { id: "d5-t4", kind: "transit", mode: "car", dur: "約45–65分", route: "MIMARU → 成田機場", detail: "預約包車直達機場，或於京成上野搭 Skyliner（約 45 分）。" },
+      { id: "d5-5", kind: "spot", time: "16:30-20:30", dur: "—", cat: "sight", must: true, name: "成田機場報到與搭機返台", detail: "液體藥妝請務必全數托運。" }
     ],
     rainy: [
-      { id: "d5-r1", time: "10:00-13:45", cat: "shop", must: true, name: "銀座地下街連通百貨與 LOFT", detail: "善用銀座地下連通道逛三越/松屋/LOFT與美食街。" },
-      { id: "d5-r2", time: "14:00-17:30", cat: "sight", must: true, name: "領行李 → 前往成田機場返台", detail: "雨天建議預約包車直達機場。" }
+      { id: "d5-rt1", kind: "transit", mode: "subway", dur: "約12分", route: "上野廣小路站 → 銀座站", detail: "銀座線直達地下連通道。" },
+      { id: "d5-r1", kind: "spot", time: "10:00-13:45", dur: "3小時45分", cat: "shop", must: true, name: "銀座地下街連通百貨與 LOFT", detail: "善用銀座地下連通道逛三越/松屋/LOFT與美食街。" },
+      { id: "d5-rt2", kind: "transit", mode: "car", dur: "約55–70分", route: "MIMARU → 成田機場", detail: "雨天建議預約包車直達機場。" },
+      { id: "d5-r2", kind: "spot", time: "16:30-20:30", dur: "—", cat: "sight", must: true, name: "成田機場報到與搭機返台", detail: "建議起飛前 2.5–3 小時抵達機場。" }
     ]
   }
 };
@@ -2016,6 +2194,7 @@ const HOTELS_DATA = [
 
 const DEFAULT_STATE = {
   doneSteps: {},
+  itinerary: structuredClone(DEFAULT_ITINERARY),
   expenses: [],
   fxRate: DEFAULT_FX_RATE,
   fxAuto: true,
@@ -2051,7 +2230,8 @@ const DEFAULT_STATE = {
   ]
 };
 
-let state = JSON.parse(localStorage.getItem("tokyo2030_v11_state") || "null") || structuredClone(DEFAULT_STATE);
+let state = JSON.parse(localStorage.getItem("tokyo2030_v12_state") || "null") || structuredClone(DEFAULT_STATE);
+if (!state.itinerary) state.itinerary = structuredClone(DEFAULT_ITINERARY);
 let currentRole = localStorage.getItem("tokyo2030_role") || "";
 let currentDay = "d1";
 let planMode = "sunny";
@@ -2069,7 +2249,7 @@ function setSyncPill(mode, text) {
 setSyncPill("local", "本機儲存模式");
 
 function saveState() {
-  localStorage.setItem("tokyo2030_v11_state", JSON.stringify(state));
+  localStorage.setItem("tokyo2030_v12_state", JSON.stringify(state));
   if (cloudEnabled && tripDocRef) {
     setDoc(tripDocRef, state, { merge: true }).then(() => {
       setSyncPill("cloud", "Firebase 已同步");
@@ -2083,7 +2263,8 @@ if (cloudEnabled && tripDocRef) {
     if (snap.exists()) {
       const cloudData = snap.data();
       state = { ...structuredClone(DEFAULT_STATE), ...cloudData };
-      localStorage.setItem("tokyo2030_v11_state", JSON.stringify(state));
+      if (!state.itinerary) state.itinerary = structuredClone(DEFAULT_ITINERARY);
+      localStorage.setItem("tokyo2030_v12_state", JSON.stringify(state));
       renderAll();
     }
     setSyncPill("cloud", "Firebase 雲端連線中");
@@ -2238,8 +2419,14 @@ document.getElementById("fxAutoBtn").addEventListener("click", () => {
 if (state.fxAuto) fetchLiveFx();
 
 /* =========================================================
-   8. 每日行程與公費／自費記帳渲染
+   8. 每日行程（含分類交通段、新增／編輯／排序／刪除）與記帳
    ========================================================= */
+function getDayList() {
+  if (!state.itinerary[currentDay]) state.itinerary[currentDay] = { sunny: [], rainy: [] };
+  if (!state.itinerary[currentDay][planMode]) state.itinerary[currentDay][planMode] = [];
+  return state.itinerary[currentDay][planMode];
+}
+
 function renderDays() {
   const pills = document.getElementById("dayPills");
   pills.innerHTML = DAYS_META.map(d => `
@@ -2280,31 +2467,184 @@ document.querySelectorAll("#planModeToggle button").forEach(btn => {
 });
 
 function renderTimeline() {
-  const list = ITINERARY_DATA[currentDay][planMode] || [];
-  const doneCount = list.filter(item => state.doneSteps[item.id]).length;
-  document.getElementById("dayProgressTxt").textContent = `已完成 ${doneCount}/${list.length}`;
+  const list = getDayList();
+  const spots = list.filter(i => i.kind !== "transit");
+  const doneCount = spots.filter(i => state.doneSteps[i.id]).length;
+  document.getElementById("dayProgressTxt").textContent = `已完成 ${doneCount}/${spots.length}`;
 
-  document.getElementById("timelineContainer").innerHTML = list.map((item, idx) => `
-    ${idx > 0 ? `<div class="transit-bar">${SVG_ICONS.arrowDown}<span>接續移動</span></div>` : ""}
-    <div class="tl-item cat-${item.cat} ${state.doneSteps[item.id] ? "done" : ""}">
-      <div class="tl-top">
-        <div>
-          <span class="tl-time">${item.time}</span>
-          ${item.must ? `<span class="tl-tag tl-must">重點</span>` : ""}
+  document.getElementById("timelineContainer").innerHTML = list.map((item, idx) => {
+    const isFirst = idx === 0;
+    const isLast = idx === list.length - 1;
+
+    if (item.kind === "transit") {
+      const label = TR_LABELS[item.mode] || "移動";
+      const mapUrl = item.map || (item.route ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.route)}` : "");
+      return `
+        <div class="transit-wrap">
+          <div class="transit-card">
+            <div class="transit-head">
+              <span class="transit-badge ${item.mode || ""}">${label}</span>
+              ${item.dur ? `<span>${item.dur}</span>` : ""}
+              <span>${item.route || ""}</span>
+            </div>
+            ${item.detail ? `<div class="transit-detail">${item.detail}</div>` : ""}
+            <div class="card-ops">
+              ${mapUrl ? `<a href="${mapUrl}" target="_blank" rel="noopener" class="op-btn map">${SVG_ICONS.mapPin}<span>地圖路線</span></a>` : ""}
+              <button type="button" class="op-btn" ${isFirst ? "disabled" : ""} onclick="window.moveItItem('${item.id}', -1)">↑</button>
+              <button type="button" class="op-btn" ${isLast ? "disabled" : ""} onclick="window.moveItItem('${item.id}', 1)">↓</button>
+              <button type="button" class="op-btn" onclick="window.openEditIt('${item.id}')">編輯</button>
+              <button type="button" class="op-btn del" onclick="window.delItItem('${item.id}')">刪除</button>
+            </div>
+          </div>
         </div>
-        <button type="button" class="mini-btn" onclick="window.toggleStep('${item.id}')">${state.doneSteps[item.id] ? "取消完成" : "完成"}</button>
+      `;
+    }
+
+    const spotMap = item.map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name || "")}`;
+    return `
+      <div class="tl-item cat-${item.cat || "sight"} ${state.doneSteps[item.id] ? "done" : ""}" style="margin-bottom:8px;">
+        <div class="tl-top">
+          <div>
+            <span class="tl-time">${item.time || "未定時間"}</span>
+            ${item.must ? `<span class="tl-tag tl-must">重點</span>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            ${item.dur ? `<span style="font-size:11px;font-weight:700;color:var(--muted);">停留：${item.dur}</span>` : ""}
+            <button type="button" class="mini-btn" onclick="window.toggleStep('${item.id}')">${state.doneSteps[item.id] ? "取消" : "完成"}</button>
+          </div>
+        </div>
+        <div class="tl-name">${item.name || ""}</div>
+        <div class="tl-detail">${item.detail || ""}</div>
+        <div class="card-ops">
+          <a href="${spotMap}" target="_blank" rel="noopener" class="op-btn map">${SVG_ICONS.mapPin}<span>Google 地圖</span></a>
+          <button type="button" class="op-btn" ${isFirst ? "disabled" : ""} onclick="window.moveItItem('${item.id}', -1)">↑</button>
+          <button type="button" class="op-btn" ${isLast ? "disabled" : ""} onclick="window.moveItItem('${item.id}', 1)">↓</button>
+          <button type="button" class="op-btn" onclick="window.openEditIt('${item.id}')">編輯</button>
+          <button type="button" class="op-btn del" onclick="window.delItItem('${item.id}')">刪除</button>
+        </div>
       </div>
-      <div class="tl-name">${item.name}</div>
-      <div class="tl-detail">${item.detail}</div>
-      ${item.map ? `<div class="tl-actions"><a href="${item.map}" target="_blank" rel="noopener" class="btn-pill">${SVG_ICONS.mapPin}<span>Google 地圖</span></a></div>` : ""}
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
+
 window.toggleStep = (id) => {
   state.doneSteps[id] = !state.doneSteps[id];
   saveState();
   renderTimeline();
 };
+window.moveItItem = (id, dir) => {
+  const list = getDayList();
+  const idx = list.findIndex(i => i.id === id);
+  const target = idx + dir;
+  if (idx < 0 || target < 0 || target >= list.length) return;
+  [list[idx], list[target]] = [list[target], list[idx]];
+  saveState();
+  renderTimeline();
+};
+window.delItItem = (id) => {
+  const list = getDayList();
+  const idx = list.findIndex(i => i.id === id);
+  if (idx >= 0) {
+    list.splice(idx, 1);
+    saveState();
+    renderTimeline();
+  }
+};
+
+// 新增／編輯彈窗控制
+const itModal = document.getElementById("itModal");
+function setItModalKind(kind) {
+  document.getElementById("itEditKind").value = kind;
+  document.getElementById("itSpotFields").style.display = kind === "spot" ? "grid" : "none";
+  document.getElementById("itTransitFields").style.display = kind === "transit" ? "grid" : "none";
+}
+
+document.getElementById("openAddSpotBtn").addEventListener("click", () => {
+  document.getElementById("itModalTitle").textContent = "新增景點";
+  document.getElementById("itEditId").value = "";
+  setItModalKind("spot");
+  document.getElementById("itSpotTime").value = "";
+  document.getElementById("itSpotDur").value = "";
+  document.getElementById("itSpotName").value = "";
+  document.getElementById("itSpotDetail").value = "";
+  document.getElementById("itSpotMap").value = "";
+  itModal.classList.add("open");
+});
+
+document.getElementById("openAddTransitBtn").addEventListener("click", () => {
+  document.getElementById("itModalTitle").textContent = "新增交通段";
+  document.getElementById("itEditId").value = "";
+  setItModalKind("transit");
+  document.getElementById("itTrMode").value = "train";
+  document.getElementById("itTrDur").value = "";
+  document.getElementById("itTrRoute").value = "";
+  document.getElementById("itTrDetail").value = "";
+  document.getElementById("itTrMap").value = "";
+  itModal.classList.add("open");
+});
+
+window.openEditIt = (id) => {
+  const item = getDayList().find(i => i.id === id);
+  if (!item) return;
+  document.getElementById("itEditId").value = item.id;
+  if (item.kind === "transit") {
+    document.getElementById("itModalTitle").textContent = "編輯交通段";
+    setItModalKind("transit");
+    document.getElementById("itTrMode").value = item.mode || "train";
+    document.getElementById("itTrDur").value = item.dur || "";
+    document.getElementById("itTrRoute").value = item.route || "";
+    document.getElementById("itTrDetail").value = item.detail || "";
+    document.getElementById("itTrMap").value = item.map || "";
+  } else {
+    document.getElementById("itModalTitle").textContent = "編輯景點";
+    setItModalKind("spot");
+    document.getElementById("itSpotTime").value = item.time || "";
+    document.getElementById("itSpotDur").value = item.dur || "";
+    document.getElementById("itSpotCat").value = item.cat || "sight";
+    document.getElementById("itSpotName").value = item.name || "";
+    document.getElementById("itSpotDetail").value = item.detail || "";
+    document.getElementById("itSpotMap").value = item.map || "";
+  }
+  itModal.classList.add("open");
+};
+
+document.getElementById("itModalCancel").addEventListener("click", () => itModal.classList.remove("open"));
+document.getElementById("itModalSave").addEventListener("click", () => {
+  const id = document.getElementById("itEditId").value;
+  const kind = document.getElementById("itEditKind").value;
+  const list = getDayList();
+
+  const obj = kind === "transit"
+    ? {
+        id: id || ("tr-" + Date.now()),
+        kind: "transit",
+        mode: document.getElementById("itTrMode").value,
+        dur: document.getElementById("itTrDur").value.trim(),
+        route: document.getElementById("itTrRoute").value.trim(),
+        detail: document.getElementById("itTrDetail").value.trim(),
+        map: document.getElementById("itTrMap").value.trim()
+      }
+    : {
+        id: id || ("sp-" + Date.now()),
+        kind: "spot",
+        time: document.getElementById("itSpotTime").value.trim(),
+        dur: document.getElementById("itSpotDur").value.trim(),
+        cat: document.getElementById("itSpotCat").value,
+        name: document.getElementById("itSpotName").value.trim(),
+        detail: document.getElementById("itSpotDetail").value.trim(),
+        map: document.getElementById("itSpotMap").value.trim()
+      };
+
+  if (id) {
+    const idx = list.findIndex(i => i.id === id);
+    if (idx >= 0) list[idx] = { ...list[idx], ...obj };
+  } else {
+    list.push(obj);
+  }
+  saveState();
+  renderTimeline();
+  itModal.classList.remove("open");
+});
 
 function renderExpenses() {
   const dayList = state.expenses.filter(e => e.day === currentDay);
